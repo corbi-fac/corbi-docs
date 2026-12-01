@@ -4,8 +4,9 @@ Visual explainers for Corbi, published with GitHub Pages.
 
 - `index.html`: home page linking the pages
 - `architecture.html`: how Corbi works today
-- `changes.html`: what changed from 17 to 24 November, drawn over the architecture diagrams
+- `changes.html`: what changed from 24 November to 1 December, drawn over the architecture diagrams
+- `changes-2026-11-24.html`: the same for 17 to 24 November
 - `saves-and-forks.html`: proposal for going back to earlier work without bookmarks
-- `week-plan.html`: the 17–24 November work plan, as user stories, with where each landed
+- `week-plan.html`: the 17–24 November work plan, as user stories, with where each landed and what has moved since
 
 Static HTML with no build step. To publish: push to GitHub, then go to Settings → Pages and serve from the `main` branch, root folder.
