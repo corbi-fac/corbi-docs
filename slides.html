@@ -107,6 +107,15 @@ html,body{height:100%;margin:0;overflow:hidden}
 .stack{display:grid;gap:14px;align-content:start}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .divider h1{color:var(--muted)}
+.hero-slide{padding-top:3vh;padding-bottom:2vh;gap:14px}
+.fig.hero{padding:0;flex:none;display:block;position:relative}
+.fig.hero svg{width:100%;height:auto;max-height:none;min-width:0}
+.fig.hero .card{position:absolute;padding:12px 18px;box-sizing:border-box}
+.fig.hero .card h3{margin-bottom:4px}
+.corner-l{left:1.6%;top:4%;width:26%}
+.corner-r{right:1.6%;top:4%;width:17%}
+.corner-b{position:absolute;left:1.6%;bottom:3%}
+.corner-gl{left:1.2%;top:37%;width:19%}
 .gallery img{max-width:100%;max-height:62vh;object-fit:contain}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;font-size:clamp(15px,1.3vw,19px)}
@@ -132,218 +141,11 @@ html,body{height:100%;margin:0;overflow:hidden}
 </style>
 </head>
 <body>
-<section class="slide"><div class="eyebrow">1 / 3 · The team</div><h2>Corbi: a design partner for architects</h2><div class="cols"><div>
-<p class="big">From a competition brief to a massing option, then to a detailed model in Blender, built up in conversation with the architect.</p>
+<section class="slide"><div class="eyebrow">1 / 3 · The team</div><h2>Corbi</h2><div class="cols"><div>
+<p class="big">Give it a competition brief, a sketch or a sentence. It builds the massing in Blender, checks it, and changes what you ask it to change.</p>
 <p class="muted big">Anuj · Charles · Helen · Max · Victoria</p></div>
-<div class="card"><h3>A partner, not a one-shot</h3><ul><li>no prompt gets a design right first time</li><li>the architect asks, looks, adjusts; Corbi keeps up</li><li>it remembers the project, its sessions and its saved models</li></ul></div></div></section>
-<section class="slide"><div class="eyebrow">2 / 3 · Architecture</div><h2>A harness that checks its own work</h2><div class="cols wide"><figure class="fig"><svg viewBox="0 0 1250 660" role="img" aria-label="The course harness model with Corbi's parts: the user is the web app; inside the harness the agent loop is a LangGraph StateGraph, context is built by gather_info from the system prompt, scene outline, attached files and chat history, tools come from the MCP client plus local tools and a delegate tool that hands work to checked workers, guides are the system prompt with its tagging and editing rules and the tool docstrings, termination is a reply with no tool calls and no error findings, three spent fix rounds or a spent step budget, and the sensors are the scene checks after every code call and before a build saves. Tools and prompt are chosen by the run's mode. Corbi adds a run event stream and a save and persist step. Outside are the LLM, the corbi_server MCP server, Blender and the SQLite store.">
-    <defs>
-      <marker id="m-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-      <marker id="m-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-m"/></marker>
-      <marker id="m-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
-    </defs>
-    <!-- user -->
-    <rect x="600" y="14" width="180" height="64" rx="10" class="k-mcp"/>
-    <text x="690" y="40" text-anchor="middle" class="th">User</text>
-    <text x="690" y="60" text-anchor="middle" class="tx">web app · drives the agent</text>
-    <line x1="660" y1="78" x2="660" y2="118" class="e" marker-end="url(#m-a)"/>
-    <text x="652" y="104" text-anchor="end" class="tx">POST /agent/run/stream</text>
-    <line x1="720" y1="163" x2="720" y2="80" class="e" marker-end="url(#m-a)"/>
-    <text x="728" y="104" class="tx">events in the response</text>
-
-    <!-- harness frame -->
-    <rect x="380" y="120" width="620" height="520" rx="16" class="hframe"/>
-    <text x="400" y="142" class="th">Harness</text>
-    <text x="462" y="142" class="tx">harness/, inside the API process</text>
-
-    <!-- row 1 -->
-    <g>
-      <rect x="400" y="165" width="180" height="86" rx="10" class="k-h"/>
-      <text x="490" y="192" text-anchor="middle" class="th">Sensors</text>
-      <text x="490" y="210" text-anchor="middle" class="tx">scene checks after code</text>
-      <text x="490" y="226" text-anchor="middle" class="tx">and worker edits, verify</text>
-      <text x="490" y="240" text-anchor="middle" class="tx">before save · evaluators</text>
-    </g>
-    <rect x="600" y="165" width="180" height="86" rx="10" class="k-api"/>
-    <text x="690" y="192" text-anchor="middle" class="th">Run event stream</text>
-    <text x="690" y="210" text-anchor="middle" class="tx">LangGraph events</text>
-    <text x="690" y="226" text-anchor="middle" class="tx">+ progress → SSE</text>
-
-    <!-- row 2 -->
-    <rect x="400" y="290" width="180" height="86" rx="10" class="k-h"/>
-    <text x="490" y="317" text-anchor="middle" class="th">Tools</text>
-    <text x="490" y="335" text-anchor="middle" class="tx">MCP + local tools</text>
-    <text x="490" y="351" text-anchor="middle" class="tx">ToolNode · delegate</text>
-    <g><text x="490" y="365" text-anchor="middle" class="tx">filtered by mode</text></g>
-    <rect x="600" y="290" width="180" height="86" rx="10" class="k-h" style="stroke-width:2.6"/>
-    <text x="690" y="317" text-anchor="middle" class="th">Agent loop ↻</text>
-    <text x="690" y="335" text-anchor="middle" class="tx">LangGraph StateGraph</text>
-    <text x="690" y="351" text-anchor="middle" class="tx">call_llm ⇄ handle_tool</text>
-    <text x="690" y="365" text-anchor="middle" class="tx">lead ⇢ workers</text>
-    <rect x="800" y="290" width="180" height="86" rx="10" class="k-h"/>
-    <text x="890" y="317" text-anchor="middle" class="th">Context</text>
-    <g><text x="890" y="335" text-anchor="middle" class="tx">mode's prompt + scene</text></g>
-    <text x="890" y="351" text-anchor="middle" class="tx">outline + files list</text>
-    <text x="890" y="365" text-anchor="middle" class="tx">+ chats + prompt</text>
-
-    <!-- row 3 -->
-    <rect x="400" y="420" width="180" height="86" rx="10" class="k-h"/>
-    <text x="490" y="447" text-anchor="middle" class="th">MCP client</text>
-    <text x="490" y="465" text-anchor="middle" class="tx">MultiServerMCPClient</text>
-    <text x="490" y="481" text-anchor="middle" class="tx">tools loaded each run</text>
-    <rect x="600" y="420" width="180" height="98" rx="10" class="k-h"/>
-    <text x="690" y="447" text-anchor="middle" class="th">Termination</text>
-    <text x="690" y="465" text-anchor="middle" class="tx">reply has no tool_calls</text>
-    <g>
-      <text x="690" y="481" text-anchor="middle" class="tx">and no errors, or 3 fix</text>
-      <text x="690" y="495" text-anchor="middle" class="tx">rounds, or 100 steps</text>
-      <text x="690" y="509" text-anchor="middle" class="tx" style="font-size:9.5px">workers: 1 revision</text>
-    </g>
-    <rect x="800" y="420" width="180" height="86" rx="10" class="k-h"/>
-    <text x="890" y="447" text-anchor="middle" class="th">Guides</text>
-    <text x="890" y="465" text-anchor="middle" class="tx">system_prompt.py</text>
-    <g>
-      <text x="890" y="481" text-anchor="middle" class="tx">mode · tags · edits · regs</text>
-      <text x="890" y="495" text-anchor="middle" class="tx">+ tool docstrings</text>
-    </g>
-
-    <!-- row 4 -->
-    <rect x="600" y="540" width="180" height="86" rx="10" class="k-api"/>
-    <text x="690" y="567" text-anchor="middle" class="th">Save + persist</text>
-    <g><text x="690" y="585" text-anchor="middle" class="tx">build: .blend + models row</text></g>
-    <text x="690" y="601" text-anchor="middle" class="tx">then the chat rows</text>
-
-    <!-- outside -->
-    <rect x="1040" y="290" width="190" height="86" rx="10" class="k-mcp"/>
-    <text x="1135" y="317" text-anchor="middle" class="th">LLM</text>
-    <text x="1135" y="335" text-anchor="middle" class="tx">Anthropic · Gemini</text>
-    <text x="1135" y="351" text-anchor="middle" class="tx">bound to the tools</text>
-    <rect x="1040" y="540" width="190" height="86" rx="10" class="k-db"/>
-    <text x="1135" y="567" text-anchor="middle" class="th">SQLite + projects/</text>
-    <text x="1135" y="585" text-anchor="middle" class="tx">chats = memory</text>
-    <text x="1135" y="601" text-anchor="middle" class="tx">models = saves · files</text>
-    <rect x="200" y="420" width="150" height="86" rx="10" class="k-mcp"/>
-    <text x="275" y="447" text-anchor="middle" class="th">MCP server</text>
-    <text x="275" y="465" text-anchor="middle" class="tx">corbi_server</text>
-    <text x="275" y="481" text-anchor="middle" class="tx">stdio subprocess</text>
-    <rect x="20" y="420" width="150" height="86" rx="10" class="box" style="stroke-dasharray:5 4"/>
-    <text x="95" y="447" text-anchor="middle" class="th">the world</text>
-    <text x="95" y="465" text-anchor="middle" class="tx">Blender scene</text>
-    <text x="95" y="481" text-anchor="middle" class="tx">bpy over TCP</text>
-
-    <!-- edges -->
-    <line x1="690" y1="288" x2="690" y2="253" class="e" marker-end="url(#m-a)"/>
-    <line x1="490" y1="290" x2="490" y2="253" class="e-m d" marker-end="url(#m-m)"/>
-    <path d="M490 165 V154 H890 V288" class="e-m d" marker-end="url(#m-m)"/>
-    <g><text x="896" y="226" class="tx">findings</text></g>
-    <line x1="490" y1="378" x2="490" y2="418" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
-    <text x="498" y="402" class="tx">calls</text>
-    <line x1="598" y1="333" x2="582" y2="333" class="e" marker-end="url(#m-a)"/>
-    <line x1="690" y1="376" x2="690" y2="418" class="e" marker-end="url(#m-a)"/>
-    <line x1="690" y1="518" x2="690" y2="538" class="e" marker-end="url(#m-a)"/>
-    <line x1="890" y1="420" x2="890" y2="380" class="e" marker-end="url(#m-a)"/>
-    <text x="884" y="412" text-anchor="end" class="tx">feedforward</text>
-    <line x1="980" y1="320" x2="1038" y2="320" class="e" marker-end="url(#m-a)"/>
-    <line x1="1038" y1="346" x2="982" y2="346" class="e" marker-end="url(#m-a)"/>
-    <path d="M1080 540 V398 H860 V380" class="e" marker-end="url(#m-a)"/>
-    <text x="1074" y="470" text-anchor="end" class="tx">chat history</text>
-    <line x1="780" y1="583" x2="1038" y2="583" class="e" marker-end="url(#m-a)"/>
-    <text x="910" y="576" text-anchor="middle" class="tx">writes</text>
-    <line x1="398" y1="463" x2="352" y2="463" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
-    <line x1="198" y1="463" x2="172" y2="463" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
-    <path d="M600 605 H95 V508" class="e-a d" marker-end="url(#m-h)"/>
-    <text x="300" y="598" class="ta">save_file() called directly, not as a tool</text>
-  </svg></figure><div class="stack">
-<div class="card"><h3>How it evolved</h3><ul><li>planned Blender, Rhino and Revit; narrowed to Blender</li><li>instantly good at fantasy (a Santa village, castles); poor at real buildings</li><li>steered to architecture: tagged levels and categories, targeted edits, regulations search, real site footprints</li></ul></div>
-<div class="card"><h3>How it stays useful</h3><ul><li>scene measured and checked after every change</li><li>errors sent back before it saves</li><li>edits outside the target flagged</li><li>a lead splits work; code checks every worker</li></ul></div></div></div><a class="more" href="architecture.html">Full architecture →</a></section>
-<section class="slide"><div class="eyebrow">3 / 3 · Business value</div><h2>The business case, and how far we are from it</h2><div class="grid3">
-<div class="card"><h3>The case</h3><p>Before any design, an office spends days of architect time per competition reading the brief, finding the site and its limits, and testing massing by hand. Corbi does that loop with the architect steering.</p></div>
-<div class="card"><h3>Not just "ask Claude"</h3><p>It checks its own work in code, changes only what was asked, cites building regulations, works from the real site and keeps every model.</p></div>
-<div class="card"><h3>What a run costs</h3><table class="costs"><tr><td>Prompt</td><td>~$28</td></tr><tr><td>Image</td><td>~$36</td></tr><tr><td>PDF brief</td><td>~$40</td></tr></table><p class="muted" style="margin-top:6px">to a Blender model on Opus 5.5, against days of an architect's time</p></div>
-</div><figure class="fig"><svg viewBox="0 0 1130 330" role="img" aria-label="The brief-to-massing loop in eight steps with their status. Read the brief: partly built. Site and context: partly built. Planning limits: not started. Massing options: partly built. Validate against the brief: partly built. Refine in chat: built. Spatial layout: not started. Hand off as BIM: not started. Under the steps, the pieces that serve every step: building regulations search is built, architect checkpoints are not started, and evals are partly built.">
-    <defs><marker id="g-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
-
-    <rect x="16" y="40" width="122" height="96" rx="8" class="k-mcp"/>
-    <text x="77" y="64" text-anchor="middle" class="th">1 Read brief</text>
-    <text x="28" y="86" class="tx">PDF attached,</text>
-    <text x="28" y="100" class="tx">read as text</text>
-    <text x="28" y="122" class="tw">no schedule out</text>
-
-    <rect x="154" y="40" width="122" height="96" rx="8" class="k-mcp"/>
-    <text x="215" y="64" text-anchor="middle" class="th">2 Site</text>
-    <text x="166" y="86" class="tx">geocode + OSM</text>
-    <text x="166" y="100" class="tx">footprints</text>
-    <text x="166" y="122" class="tw">no boundary</text>
-
-    <rect x="292" y="40" width="122" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
-    <text x="353" y="64" text-anchor="middle" class="th">3 Planning</text>
-    <text x="304" y="86" class="tx">limits, policy,</text>
-    <text x="304" y="100" class="tx">constraints</text>
-    <text x="304" y="122" class="tw">nothing yet</text>
-
-    <rect x="430" y="40" width="122" height="96" rx="8" class="k-mcp"/>
-    <text x="491" y="64" text-anchor="middle" class="th">4 Massing</text>
-    <text x="442" y="86" class="tx">LLM writes bpy,</text>
-    <text x="442" y="100" class="tx">tagged objects</text>
-    <text x="442" y="122" class="tw">no area figures</text>
-
-    <rect x="568" y="40" width="122" height="96" rx="8" class="k-mcp"/>
-    <text x="629" y="64" text-anchor="middle" class="th">5 Validate</text>
-    <text x="580" y="86" class="tx">mesh, tag and</text>
-    <text x="580" y="100" class="tx">building checks</text>
-    <text x="580" y="122" class="tw">not vs the brief</text>
-
-    <rect x="706" y="40" width="122" height="96" rx="8" class="k-db"/>
-    <text x="767" y="64" text-anchor="middle" class="th">6 Refine</text>
-    <text x="718" y="86" class="tx">targeted edits,</text>
-    <text x="718" y="100" class="tx">workers, checks</text>
-    <text x="718" y="122" class="ta">works today</text>
-
-    <rect x="844" y="40" width="122" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
-    <text x="905" y="64" text-anchor="middle" class="th">7 Spatial</text>
-    <text x="856" y="86" class="tx">rooms in plan,</text>
-    <text x="856" y="100" class="tx">adjacency, light</text>
-    <text x="856" y="122" class="tw">nothing yet</text>
-
-    <rect x="982" y="40" width="132" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
-    <text x="1048" y="64" text-anchor="middle" class="th">8 Hand off</text>
-    <text x="994" y="86" class="tx">IFC, Rhino, Revit</text>
-    <text x="994" y="100" class="tx">only .blend now</text>
-    <text x="994" y="122" class="tw">nothing yet</text>
-
-    <line x1="138" y1="88" x2="152" y2="88" class="e" marker-end="url(#g-a)"/>
-    <line x1="276" y1="88" x2="290" y2="88" class="e" marker-end="url(#g-a)"/>
-    <line x1="414" y1="88" x2="428" y2="88" class="e" marker-end="url(#g-a)"/>
-    <line x1="552" y1="88" x2="566" y2="88" class="e" marker-end="url(#g-a)"/>
-    <line x1="690" y1="88" x2="704" y2="88" class="e" marker-end="url(#g-a)"/>
-    <line x1="828" y1="88" x2="842" y2="88" class="e" marker-end="url(#g-a)"/>
-    <line x1="966" y1="88" x2="980" y2="88" class="e" marker-end="url(#g-a)"/>
-    <path d="M767 40 V20 H491 V38" class="e-a" marker-end="url(#g-a)"/>
-    <text x="629" y="15" text-anchor="middle" class="ta">"make B two storeys lower" → rebuild, recheck</text>
-
-    <text x="16" y="174" class="th">Under every step</text>
-    <rect x="16" y="186" width="360" height="56" rx="8" class="k-db"/>
-    <text x="30" y="208" class="tl">Regulations search</text>
-    <text x="30" y="226" class="tx">Approved Documents, space standards, cited</text>
-    <rect x="392" y="186" width="360" height="56" rx="8" class="box" style="stroke-dasharray:5 4"/>
-    <text x="406" y="208" class="tl">Architect checkpoints</text>
-    <text x="406" y="226" class="tx">confirm brief data, site, building types</text>
-    <rect x="768" y="186" width="346" height="56" rx="8" class="k-mcp"/>
-    <text x="782" y="208" class="tl">Evals</text>
-    <text x="782" y="226" class="tx">scene checks scored; no brief or time evals</text>
-
-    <text x="16" y="280" class="tx">The business case is won or lost on steps 3, 4, 5 and 8: an architect needs the numbers to be right against the brief and the planning</text>
-    <text x="16" y="296" class="tx">limits, and needs the result in a tool the office already uses. Step 6, the part that works best today, only pays off once those exist.</text>
-  </svg></figure><a class="more" href="gap.html">The gap in detail →</a></section>
-<section class="slide title divider"><div class="eyebrow">Back to the demo</div><h1>Backup</h1><p class="big muted">For questions, or if the demo is slow or breaks.</p></section>
-<section class="slide"><div class="eyebrow">Backup · Results</div><h2>What we have tried</h2><figure class="fig gallery" id="gallery"><p class="muted big">Drop screenshots into <code>results/</code> and list them in <code>RESULTS</code> at the bottom of this file. They change every 5 seconds.</p></figure><p class="cap" id="gallery-cap"></p></section>
-<section class="slide"><div class="eyebrow">Backup · The gap</div><h2>What it takes to reach the business case</h2><div class="grid4">
-<div class="card"><h3>Planning links</h3><p>Limits from the brief, site designations from open planning data, local plan policy, and an envelope the massing must fit.</p></div>
-<div class="card"><h3>Useful massing</h3><p>Gross and net areas per floor, plot ratio, site coverage, several options, and the schedule checked room by room.</p></div>
-<div class="card"><h3>BIM for architects</h3><p>IFC with storeys, spaces and typed elements from the tags we already have; then Rhino and Revit.</p></div>
-<div class="card"><h3>Spatial design</h3><p>Rooms placed in plan, adjacencies, cores sized from the regulations, daylight.</p></div>
-</div><a class="more" href="gap.html">The full gap analysis →</a></section>
-<section class="slide"><div class="eyebrow">Backup · The graph</div><h2>Guards and sensors</h2><figure class="fig"><svg viewBox="0 0 1240 660" role="img" aria-label="LangGraph state machine: start_run, then gather_info, which branches on the run's mode. In build mode call_llm loops with handle_tool; after a code call handle_tool goes to check_scene, which measures the scene and returns findings to call_llm. When handle_tool has a valid delegate batch it goes to dispatch, which sends each assignment to a worker node; the workers run at most three at a time and join_workers collects their reports. After delegated edits join_workers goes to check_scene; otherwise it returns to call_llm, or to discuss_llm in discuss mode. When the LLM returns no tool calls, verify runs the checks again and sends errors back to call_llm for up to three rounds, then save, then END. If the step budget is spent, handle_tool goes straight to save. In discuss mode discuss_llm loops with discuss_tools, which hold only read-only tools and the delegate tool, and ends without verify or save. After the graph returns, the runner persists the new chat rows on both branches.">
+<div class="card"><h3>What it does today</h3><ul><li>reads PDF briefs, images and prompts</li><li>builds tagged models in Blender</li><li>measures and checks every change in code</li><li>looks up Building Regulations and the real site</li><li>keeps every save, per project</li></ul></div></div></section>
+<section class="slide hero-slide"><div class="eyebrow">2 / 3 · Architecture</div><h2>The LangGraph graph, and where it checks itself</h2><figure class="fig hero"><svg viewBox="0 0 1240 660" role="img" aria-label="LangGraph state machine: start_run, then gather_info, which branches on the run's mode. In build mode call_llm loops with handle_tool; after a code call handle_tool goes to check_scene, which measures the scene and returns findings to call_llm. When handle_tool has a valid delegate batch it goes to dispatch, which sends each assignment to a worker node; the workers run at most three at a time and join_workers collects their reports. After delegated edits join_workers goes to check_scene; otherwise it returns to call_llm, or to discuss_llm in discuss mode. When the LLM returns no tool calls, verify runs the checks again and sends errors back to call_llm for up to three rounds, then save, then END. If the step budget is spent, handle_tool goes straight to save. In discuss mode discuss_llm loops with discuss_tools, which hold only read-only tools and the delegate tool, and ends without verify or save. After the graph returns, the runner persists the new chat rows on both branches.">
     <defs>
       <marker id="h-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
       <marker id="h-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
@@ -472,7 +274,220 @@ html,body{height:100%;margin:0;overflow:hidden}
     <text x="845" y="569" text-anchor="middle" class="tx">END</text>
     <path d="M856 588 H958 V298 H970" class="e-a d" marker-end="url(#h-h)"/>
     <text x="866" y="604" class="tx">chats persisted, no save</text>
-  </svg></figure><a class="more" href="architecture.html#checks">How the checks work →</a></section>
+  </svg>
+<div class="card corner-gl"><h3>Guards and sensors</h3><p>The scene is measured after every code call and again before saving. Errors go back to the model, up to three times.</p></div>
+<a class="more corner-b" href="architecture.html#graph">Full architecture →</a></figure></section>
+<section class="slide"><div class="eyebrow">3 / 3 · Business value</div><h2>The business case, and how far we are from it</h2><div class="grid3">
+<div class="card"><h3>The case</h3><p>A competition starts with days of reading the brief, finding the site and its limits, and testing massing by hand. That's the work Corbi takes on.</p></div>
+<div class="card"><h3>What a run costs</h3><table class="costs"><tr><td>Prompt</td><td>~$28</td></tr><tr><td>Image</td><td>~$36</td></tr><tr><td>PDF brief</td><td>~$40</td></tr></table><p class="muted" style="margin-top:6px">to a Blender model on Opus 5.5</p></div>
+<div class="card"><h3>Closing the gap</h3><ul><li>brief requirements as typed state</li><li>area, site and envelope checks in the fix loop</li><li>options built by parallel workers</li><li>Jev for the calls code can't make</li><li>evals on six real briefs</li></ul></div>
+</div><figure class="fig"><svg viewBox="0 0 1130 330" role="img" aria-label="The brief-to-massing loop in eight steps with their status. Read the brief: partly built. Site and context: partly built. Planning limits: not started. Massing options: partly built. Validate against the brief: partly built. Refine in chat: built. Spatial layout: not started. Hand off as BIM: not started. Under the steps, the pieces that serve every step: building regulations search is built, architect checkpoints are not started, and evals are partly built.">
+    <defs><marker id="g-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+
+    <rect x="16" y="40" width="122" height="96" rx="8" class="k-mcp"/>
+    <text x="77" y="64" text-anchor="middle" class="th">1 Read brief</text>
+    <text x="28" y="86" class="tx">PDF attached,</text>
+    <text x="28" y="100" class="tx">read as text</text>
+    <text x="28" y="122" class="tw">no schedule out</text>
+
+    <rect x="154" y="40" width="122" height="96" rx="8" class="k-mcp"/>
+    <text x="215" y="64" text-anchor="middle" class="th">2 Site</text>
+    <text x="166" y="86" class="tx">geocode + OSM</text>
+    <text x="166" y="100" class="tx">footprints</text>
+    <text x="166" y="122" class="tw">no boundary</text>
+
+    <rect x="292" y="40" width="122" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
+    <text x="353" y="64" text-anchor="middle" class="th">3 Planning</text>
+    <text x="304" y="86" class="tx">limits, policy,</text>
+    <text x="304" y="100" class="tx">constraints</text>
+    <text x="304" y="122" class="tw">nothing yet</text>
+
+    <rect x="430" y="40" width="122" height="96" rx="8" class="k-mcp"/>
+    <text x="491" y="64" text-anchor="middle" class="th">4 Massing</text>
+    <text x="442" y="86" class="tx">LLM writes bpy,</text>
+    <text x="442" y="100" class="tx">tagged objects</text>
+    <text x="442" y="122" class="tw">no area figures</text>
+
+    <rect x="568" y="40" width="122" height="96" rx="8" class="k-mcp"/>
+    <text x="629" y="64" text-anchor="middle" class="th">5 Validate</text>
+    <text x="580" y="86" class="tx">mesh, tag and</text>
+    <text x="580" y="100" class="tx">building checks</text>
+    <text x="580" y="122" class="tw">not vs the brief</text>
+
+    <rect x="706" y="40" width="122" height="96" rx="8" class="k-db"/>
+    <text x="767" y="64" text-anchor="middle" class="th">6 Refine</text>
+    <text x="718" y="86" class="tx">targeted edits,</text>
+    <text x="718" y="100" class="tx">workers, checks</text>
+    <text x="718" y="122" class="ta">works today</text>
+
+    <rect x="844" y="40" width="122" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
+    <text x="905" y="64" text-anchor="middle" class="th">7 Spatial</text>
+    <text x="856" y="86" class="tx">rooms in plan,</text>
+    <text x="856" y="100" class="tx">adjacency, light</text>
+    <text x="856" y="122" class="tw">nothing yet</text>
+
+    <rect x="982" y="40" width="132" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
+    <text x="1048" y="64" text-anchor="middle" class="th">8 Hand off</text>
+    <text x="994" y="86" class="tx">IFC, Rhino, Revit</text>
+    <text x="994" y="100" class="tx">only .blend now</text>
+    <text x="994" y="122" class="tw">nothing yet</text>
+
+    <line x1="138" y1="88" x2="152" y2="88" class="e" marker-end="url(#g-a)"/>
+    <line x1="276" y1="88" x2="290" y2="88" class="e" marker-end="url(#g-a)"/>
+    <line x1="414" y1="88" x2="428" y2="88" class="e" marker-end="url(#g-a)"/>
+    <line x1="552" y1="88" x2="566" y2="88" class="e" marker-end="url(#g-a)"/>
+    <line x1="690" y1="88" x2="704" y2="88" class="e" marker-end="url(#g-a)"/>
+    <line x1="828" y1="88" x2="842" y2="88" class="e" marker-end="url(#g-a)"/>
+    <line x1="966" y1="88" x2="980" y2="88" class="e" marker-end="url(#g-a)"/>
+    <path d="M767 40 V20 H491 V38" class="e-a" marker-end="url(#g-a)"/>
+    <text x="629" y="15" text-anchor="middle" class="ta">"make B two storeys lower" → rebuild, recheck</text>
+
+    <text x="16" y="174" class="th">Under every step</text>
+    <rect x="16" y="186" width="360" height="56" rx="8" class="k-db"/>
+    <text x="30" y="208" class="tl">Regulations search</text>
+    <text x="30" y="226" class="tx">Approved Documents, space standards, cited</text>
+    <rect x="392" y="186" width="360" height="56" rx="8" class="box" style="stroke-dasharray:5 4"/>
+    <text x="406" y="208" class="tl">Architect checkpoints</text>
+    <text x="406" y="226" class="tx">confirm brief data, site, building types</text>
+    <rect x="768" y="186" width="346" height="56" rx="8" class="k-mcp"/>
+    <text x="782" y="208" class="tl">Evals</text>
+    <text x="782" y="226" class="tx">scene checks scored; no brief or time evals</text>
+
+    <text x="16" y="280" class="tx">The business case is won or lost on steps 3, 4, 5 and 8: an architect needs the numbers to be right against the brief and the planning</text>
+    <text x="16" y="296" class="tx">limits, and needs the result in a tool the office already uses. Step 6, the part that works best today, only pays off once those exist.</text>
+  </svg></figure><a class="more" href="gap.html#harness">The plan in detail →</a></section>
+<section class="slide title divider"><div class="eyebrow">Back to the demo</div><h1>Backup</h1><p class="big muted">For questions, or if the demo is slow or breaks.</p></section>
+<section class="slide"><div class="eyebrow">Backup · Results</div><h2>What we have tried</h2><figure class="fig gallery" id="gallery"><p class="muted big">Drop screenshots into <code>results/</code> and list them in <code>RESULTS</code> at the bottom of this file. They change every 5 seconds.</p></figure><p class="cap" id="gallery-cap"></p></section>
+<section class="slide"><div class="eyebrow">Backup · The gap</div><h2>What it takes to reach the business case</h2><div class="grid4">
+<div class="card"><h3>Planning links</h3><p>Limits from the brief, site designations from open planning data, local plan policy, and an envelope the massing must fit.</p></div>
+<div class="card"><h3>Useful massing</h3><p>Gross and net areas per floor, plot ratio, site coverage, several options, and the schedule checked room by room.</p></div>
+<div class="card"><h3>BIM for architects</h3><p>IFC with storeys, spaces and typed elements from the tags we already have; then Rhino and Revit.</p></div>
+<div class="card"><h3>Spatial design</h3><p>Rooms placed in plan, adjacencies, cores sized from the regulations, daylight.</p></div>
+</div><a class="more" href="gap.html">The full gap analysis →</a></section>
+<section class="slide"><div class="eyebrow">Backup · The harness</div><h2>The harness, mapped to the course model</h2><figure class="fig"><svg viewBox="0 0 1250 660" role="img" aria-label="The course harness model with Corbi's parts: the user is the web app; inside the harness the agent loop is a LangGraph StateGraph, context is built by gather_info from the system prompt, scene outline, attached files and chat history, tools come from the MCP client plus local tools and a delegate tool that hands work to checked workers, guides are the system prompt with its tagging and editing rules and the tool docstrings, termination is a reply with no tool calls and no error findings, three spent fix rounds or a spent step budget, and the sensors are the scene checks after every code call and before a build saves. Tools and prompt are chosen by the run's mode. Corbi adds a run event stream and a save and persist step. Outside are the LLM, the corbi_server MCP server, Blender and the SQLite store.">
+    <defs>
+      <marker id="m-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+      <marker id="m-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-m"/></marker>
+      <marker id="m-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
+    </defs>
+    <!-- user -->
+    <rect x="600" y="14" width="180" height="64" rx="10" class="k-mcp"/>
+    <text x="690" y="40" text-anchor="middle" class="th">User</text>
+    <text x="690" y="60" text-anchor="middle" class="tx">web app · drives the agent</text>
+    <line x1="660" y1="78" x2="660" y2="118" class="e" marker-end="url(#m-a)"/>
+    <text x="652" y="104" text-anchor="end" class="tx">POST /agent/run/stream</text>
+    <line x1="720" y1="163" x2="720" y2="80" class="e" marker-end="url(#m-a)"/>
+    <text x="728" y="104" class="tx">events in the response</text>
+
+    <!-- harness frame -->
+    <rect x="380" y="120" width="620" height="520" rx="16" class="hframe"/>
+    <text x="400" y="142" class="th">Harness</text>
+    <text x="462" y="142" class="tx">harness/, inside the API process</text>
+
+    <!-- row 1 -->
+    <g>
+      <rect x="400" y="165" width="180" height="86" rx="10" class="k-h"/>
+      <text x="490" y="192" text-anchor="middle" class="th">Sensors</text>
+      <text x="490" y="210" text-anchor="middle" class="tx">scene checks after code</text>
+      <text x="490" y="226" text-anchor="middle" class="tx">and worker edits, verify</text>
+      <text x="490" y="240" text-anchor="middle" class="tx">before save · evaluators</text>
+    </g>
+    <rect x="600" y="165" width="180" height="86" rx="10" class="k-api"/>
+    <text x="690" y="192" text-anchor="middle" class="th">Run event stream</text>
+    <text x="690" y="210" text-anchor="middle" class="tx">LangGraph events</text>
+    <text x="690" y="226" text-anchor="middle" class="tx">+ progress → SSE</text>
+
+    <!-- row 2 -->
+    <rect x="400" y="290" width="180" height="86" rx="10" class="k-h"/>
+    <text x="490" y="317" text-anchor="middle" class="th">Tools</text>
+    <text x="490" y="335" text-anchor="middle" class="tx">MCP + local tools</text>
+    <text x="490" y="351" text-anchor="middle" class="tx">ToolNode · delegate</text>
+    <g><text x="490" y="365" text-anchor="middle" class="tx">filtered by mode</text></g>
+    <rect x="600" y="290" width="180" height="86" rx="10" class="k-h" style="stroke-width:2.6"/>
+    <text x="690" y="317" text-anchor="middle" class="th">Agent loop ↻</text>
+    <text x="690" y="335" text-anchor="middle" class="tx">LangGraph StateGraph</text>
+    <text x="690" y="351" text-anchor="middle" class="tx">call_llm ⇄ handle_tool</text>
+    <text x="690" y="365" text-anchor="middle" class="tx">lead ⇢ workers</text>
+    <rect x="800" y="290" width="180" height="86" rx="10" class="k-h"/>
+    <text x="890" y="317" text-anchor="middle" class="th">Context</text>
+    <g><text x="890" y="335" text-anchor="middle" class="tx">mode's prompt + scene</text></g>
+    <text x="890" y="351" text-anchor="middle" class="tx">outline + files list</text>
+    <text x="890" y="365" text-anchor="middle" class="tx">+ chats + prompt</text>
+
+    <!-- row 3 -->
+    <rect x="400" y="420" width="180" height="86" rx="10" class="k-h"/>
+    <text x="490" y="447" text-anchor="middle" class="th">MCP client</text>
+    <text x="490" y="465" text-anchor="middle" class="tx">MultiServerMCPClient</text>
+    <text x="490" y="481" text-anchor="middle" class="tx">tools loaded each run</text>
+    <rect x="600" y="420" width="180" height="98" rx="10" class="k-h"/>
+    <text x="690" y="447" text-anchor="middle" class="th">Termination</text>
+    <text x="690" y="465" text-anchor="middle" class="tx">reply has no tool_calls</text>
+    <g>
+      <text x="690" y="481" text-anchor="middle" class="tx">and no errors, or 3 fix</text>
+      <text x="690" y="495" text-anchor="middle" class="tx">rounds, or 100 steps</text>
+      <text x="690" y="509" text-anchor="middle" class="tx" style="font-size:9.5px">workers: 1 revision</text>
+    </g>
+    <rect x="800" y="420" width="180" height="86" rx="10" class="k-h"/>
+    <text x="890" y="447" text-anchor="middle" class="th">Guides</text>
+    <text x="890" y="465" text-anchor="middle" class="tx">system_prompt.py</text>
+    <g>
+      <text x="890" y="481" text-anchor="middle" class="tx">mode · tags · edits · regs</text>
+      <text x="890" y="495" text-anchor="middle" class="tx">+ tool docstrings</text>
+    </g>
+
+    <!-- row 4 -->
+    <rect x="600" y="540" width="180" height="86" rx="10" class="k-api"/>
+    <text x="690" y="567" text-anchor="middle" class="th">Save + persist</text>
+    <g><text x="690" y="585" text-anchor="middle" class="tx">build: .blend + models row</text></g>
+    <text x="690" y="601" text-anchor="middle" class="tx">then the chat rows</text>
+
+    <!-- outside -->
+    <rect x="1040" y="290" width="190" height="86" rx="10" class="k-mcp"/>
+    <text x="1135" y="317" text-anchor="middle" class="th">LLM</text>
+    <text x="1135" y="335" text-anchor="middle" class="tx">Anthropic · Gemini</text>
+    <text x="1135" y="351" text-anchor="middle" class="tx">bound to the tools</text>
+    <rect x="1040" y="540" width="190" height="86" rx="10" class="k-db"/>
+    <text x="1135" y="567" text-anchor="middle" class="th">SQLite + projects/</text>
+    <text x="1135" y="585" text-anchor="middle" class="tx">chats = memory</text>
+    <text x="1135" y="601" text-anchor="middle" class="tx">models = saves · files</text>
+    <rect x="200" y="420" width="150" height="86" rx="10" class="k-mcp"/>
+    <text x="275" y="447" text-anchor="middle" class="th">MCP server</text>
+    <text x="275" y="465" text-anchor="middle" class="tx">corbi_server</text>
+    <text x="275" y="481" text-anchor="middle" class="tx">stdio subprocess</text>
+    <rect x="20" y="420" width="150" height="86" rx="10" class="box" style="stroke-dasharray:5 4"/>
+    <text x="95" y="447" text-anchor="middle" class="th">the world</text>
+    <text x="95" y="465" text-anchor="middle" class="tx">Blender scene</text>
+    <text x="95" y="481" text-anchor="middle" class="tx">bpy over TCP</text>
+
+    <!-- edges -->
+    <line x1="690" y1="288" x2="690" y2="253" class="e" marker-end="url(#m-a)"/>
+    <line x1="490" y1="290" x2="490" y2="253" class="e-m d" marker-end="url(#m-m)"/>
+    <path d="M490 165 V154 H890 V288" class="e-m d" marker-end="url(#m-m)"/>
+    <g><text x="896" y="226" class="tx">findings</text></g>
+    <line x1="490" y1="378" x2="490" y2="418" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
+    <text x="498" y="402" class="tx">calls</text>
+    <line x1="598" y1="333" x2="582" y2="333" class="e" marker-end="url(#m-a)"/>
+    <line x1="690" y1="376" x2="690" y2="418" class="e" marker-end="url(#m-a)"/>
+    <line x1="690" y1="518" x2="690" y2="538" class="e" marker-end="url(#m-a)"/>
+    <line x1="890" y1="420" x2="890" y2="380" class="e" marker-end="url(#m-a)"/>
+    <text x="884" y="412" text-anchor="end" class="tx">feedforward</text>
+    <line x1="980" y1="320" x2="1038" y2="320" class="e" marker-end="url(#m-a)"/>
+    <line x1="1038" y1="346" x2="982" y2="346" class="e" marker-end="url(#m-a)"/>
+    <path d="M1080 540 V398 H860 V380" class="e" marker-end="url(#m-a)"/>
+    <text x="1074" y="470" text-anchor="end" class="tx">chat history</text>
+    <line x1="780" y1="583" x2="1038" y2="583" class="e" marker-end="url(#m-a)"/>
+    <text x="910" y="576" text-anchor="middle" class="tx">writes</text>
+    <line x1="398" y1="463" x2="352" y2="463" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
+    <line x1="198" y1="463" x2="172" y2="463" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
+    <path d="M600 605 H95 V508" class="e-a d" marker-end="url(#m-h)"/>
+    <text x="300" y="598" class="ta">save_file() called directly, not as a tool</text>
+  </svg></figure><a class="more" href="architecture.html#harness">The harness in detail →</a></section>
+<section class="slide"><div class="eyebrow">Backup · Evals</div><h2>How we would measure it</h2><div class="grid4">
+<div class="card"><h3>Brief reading</h3><p>Answer files for the six briefs, written by an architect. Areas within 5%, limits exact.</p></div>
+<div class="card"><h3>Options</h3><p>Every brief gets at least one option that passes the area, site and envelope checks.</p></div>
+<div class="card"><h3>Judged with Jev</h3><p>Typed calls with a confidence score, cheap enough to run on every case. Pinned version, measured against a hand-labelled set first.</p></div>
+<div class="card"><h3>Time and cost</h3><p>Brief to options against an architect's own estimate, and cost per run from the token counts.</p></div>
+</div><a class="more" href="gap.html#evals">Evals in detail →</a></section>
 <section class="slide"><div class="eyebrow">Backup · Delegation</div><h2>A lead, workers, and code that checks them</h2><figure class="fig"><svg viewBox="0 0 1100 400" role="img" aria-label="The lead's call_llm makes one delegate call. handle_tool runs prepare_batch, which checks the call is alone, validates the assignments, keeps the run to six workers and reserves disjoint scene scopes; a failure comes back to the lead as an error tool result. A valid batch goes to dispatch, which sends one job per assignment to a worker subgraph. Inside it attempt asks a fresh model with no tools, and evaluate checks the reply in code. A failed check goes back to attempt once with the finding; a pass is accepted and a second failure is unresolved. join_workers releases the scopes and returns one delegate tool result with every report in assignment order; after scene edits the run measures the scene first. Every status change is streamed to the browser as a worker-progress event.">
     <defs>
       <marker id="w-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
@@ -561,7 +576,7 @@ html,body{height:100%;margin:0;overflow:hidden}
 <div class="card"><h3>Iteration is the product</h3><p>The value is in the edit, check, fix loop, not the first answer.</p></div>
 <div class="card"><h3>Narrow to go deep</h3><p>Three 3D apps was too wide. One app done properly taught us what the others will need.</p></div>
 <div class="card"><h3>Runs cost real money</h3><p>$28 to $40 per build on the strongest model, so cost belongs in the design.</p></div>
-<div class="card"><h3>Fantasy is easy, buildings are not</h3><p>The gap to the business case is numbers, planning and hand-off, not imagination.</p></div></div></section>
+<div class="card"><h3>Fantasy is the simpler case</h3><p>Game-style models came out well early because they are easier to model. Buildings need exact numbers, planning and hand-off.</p></div></div></section>
 <section class="slide title"><div class="eyebrow">Thank you</div><h1>Questions</h1>
 <div class="links"><a href="architecture.html">Architecture</a><a href="changes.html">What changed this week</a><a href="gap.html">From here to the business case</a></div></section>
 <div class="count" id="count"></div>
