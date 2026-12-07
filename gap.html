@@ -272,6 +272,48 @@ figcaption b { color: var(--ink); font-weight: 600; }
   <p>Step 1 builds on parts that already work: the snapshot, the tags and the fix loop. It turns the current scene checks into checks against the brief, which is the first thing an architect would ask for.</p>
 </section>
 
+<!-- 5. HARNESS -->
+<section id="harness">
+  <div class="sec-head"><div class="eyebrow">05 · The harness side</div><h2>What the harness needs to carry the use case</h2></div>
+  <p>Most of the gap is new nodes and new sensors in a graph that already works. The fix loop, the scene snapshot, the workers and the run stream stay as they are. Each piece below plugs into a part that exists today.</p>
+  <div class="notes">
+    <div class="note"><h3>Brief requirements as typed state</h3><p>A node reads the brief into a Pydantic model: room types with net areas and counts, limits with the page they came from. It goes into graph state, so every later node and check reads the same numbers. The architect confirms it at a LangGraph <code>interrupt</code>, which needs a checkpointer. Corbi has none yet.</p></div>
+    <div class="note"><h3>A massing model Corbi owns</h3><p>Volumes, floors and room areas, held in state and drawn in Blender, not only in Blender. Generators for slab, courtyard and tower on podium become tools the model calls with settings. The model still writes <code>bpy</code> for the detail on top, through the same tagged, checked path as now.</p></div>
+    <div class="note"><h3>Brief checks as sensors</h3><p>Area schedule, site fit and planning envelope take the same shape as the scene checks: snapshot in, findings out, plain arithmetic. They run in <code>check_scene</code> and <code>verify</code>, so a missing 200 m² goes back to the model the same way a floating slab does now.</p></div>
+    <div class="note"><h3>Options as parallel workers</h3><p>One worker per option, each building its own building in its own tagged slice. Scene editors already own disjoint slices and Blender already verifies their edits. What's missing is a worker type that builds a whole option, and a way to keep options side by side.</p></div>
+    <div class="note"><h3>Typed judgements code can't make</h3><p>Some checks have no arithmetic answer. Is "multi-purpose hall" the same room type as "assembly space"? Is this line in the brief a hard limit or a preference? Did the edit do what the architect asked? Jev, TypeSafe AI's decision model, answers questions like these as a typed value with a confidence score. Code answers what it can first, and Jev takes only the rest.</p></div>
+    <div class="note"><h3>Planning data as tools</h3><p>Site designations from open planning data, and local plan PDFs indexed into the docs search that already holds the Building Regulations. Both are read-only lookups, so they belong in both modes and fit the facade rule that a tool is listed only while its service answers.</p></div>
+  </div>
+</section>
+
+<!-- 6. EVALS -->
+<section id="evals">
+  <div class="sec-head"><div class="eyebrow">06 · Evals</div><h2>How we'd measure it against the business case</h2></div>
+  <p>Today's evals score the scene: tags legal, errors at save, findings fixed. They say whether Corbi built something sound, not whether it built what the brief asked for. These are the evals that would.</p>
+  <div class="status">
+    <div class="col"><span class="chip half">Brief reading</span><ul>
+      <li>Six real briefs are in the repo, two with full room-area tables</li>
+      <li>An architect writes answer files: rooms, areas, limits, with the key numbers written before seeing Corbi's draft</li>
+      <li>Score: fields within tolerance, areas ±5%, limits exact</li>
+    </ul></div>
+    <div class="col"><span class="chip no">Options</span><ul>
+      <li>Every brief gets at least one option that passes the area, site and envelope checks</li>
+      <li>At least three distinct building types per brief</li>
+      <li>Runs with a scripted model in CI, a live one on demand, as the scene evals do now</li>
+    </ul></div>
+    <div class="col"><span class="chip no">Judged with Jev</span><ul>
+      <li>Room-name matching, limit-or-preference, and "did it do what was asked" on every follow-up turn</li>
+      <li>Cheap enough to run on every eval case, not a sample</li>
+      <li>Pin the model version, set a confidence threshold, and measure against a hand-labelled set before trusting it; TypeSafe's accuracy and cost figures are its own</li>
+    </ul></div>
+    <div class="col"><span class="chip half">Time and cost</span><ul>
+      <li>Brief to options, timed, next to an architect's own estimate for the same brief</li>
+      <li>Cost per run from the token counts the run already reports: about $28 to $40 on Opus 5.5 today</li>
+      <li>Same run on a smaller model for workers, to see what that costs in quality</li>
+    </ul></div>
+  </div>
+</section>
+
 </div>
 </body>
 </html>
