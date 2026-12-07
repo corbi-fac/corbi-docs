@@ -113,33 +113,33 @@ ul.gone li code { text-decoration: line-through; }
 <nav style="max-width:1240px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 0;font:500 13px 'IBM Plex Mono',ui-monospace,monospace"><a href="./" style="color:inherit;opacity:.7">← Corbi docs</a></nav>
 <div class="wrap">
 <header>
-  <div class="eyebrow">Corbi · 24 Nov → 1 Dec 2026 · <span class="mono">main</span> at <span class="mono">9d868cf</span> vs <span class="mono">1a4e87a</span></div>
+  <div class="eyebrow">Corbi · 1 → 7 Dec 2026 · <span class="mono">main</span> at <span class="mono">1a4e87a</span> vs <span class="mono">2988c9d</span></div>
   <h1>What Changed This Week</h1>
-  <p class="lede">The architecture diagrams as they stand today, with everything that was already there on 24 November greyed out. What is in colour is new or changed this week; what was taken out is listed in red under each diagram.</p>
+  <p class="lede">The architecture diagrams as they stand today, with everything that was already there on 1 December greyed out. What is in colour is new or changed this week; what was taken out is listed in red under each diagram. The headline is delegation: the agent can now split work between workers whose answers are checked by code before it uses them.</p>
   <div class="legend">
-    <span><i style="border-color:var(--muted);background:var(--line);opacity:.6"></i>unchanged since 24 Nov</span>
+    <span><i style="border-color:var(--muted);background:var(--line);opacity:.6"></i>unchanged since 1 Dec</span>
     <span><i style="border-color:var(--accent);background:var(--h-t)"></i>new or changed this week</span>
     <span><i style="border-color:var(--cut);border-style:dashed"></i>removed this week</span>
   </div>
-  <p>The current picture without the highlighting is on the <a href="architecture.html" style="color:var(--accent)">architecture page</a>. The week before, 17 to 24 November, is kept on <a href="changes-2026-11-24.html" style="color:var(--accent)">its own page</a>.</p>
+  <p>The current picture without the highlighting is on the <a href="architecture.html" style="color:var(--accent)">architecture page</a>. Earlier weeks are kept as they were: <a href="changes-2026-12-01.html" style="color:var(--accent)">24 November to 1 December</a> and <a href="changes-2026-11-24.html" style="color:var(--accent)">17 to 24 November</a>.</p>
 </header>
 
 <section>
   <div class="sec-head"><div class="eyebrow">In short</div><h2>Five changes that matter</h2></div>
   <div class="notes">
-    <div class="note n-note"><h3>Corbi checks what it builds</h3><p>After every code call the scene is measured and checked in Python: units, meshes, tags and the building. The model sees the findings and fixes the errors. Before a run saves, a last check sends errors back for up to three rounds.</p></div>
-    <div class="note n-note"><h3>A follow-up changes only what it aimed at</h3><p>Each turn is compared with the scene it started from. An object changed outside the turn's filters is an error, and the architect gets a "Changes this turn" line.</p></div>
-    <div class="note n-note"><h3>Discuss or Build</h3><p>A switch next to the prompt box. A discuss run has only tools that read, on its own branch of the graph, with no check and no save (ADR-012).</p></div>
-    <div class="note n-note"><h3>Blender's own add-on, and its docs</h3><p>Corbi talks to Blender through the official Blender Lab MCP add-on, installed from the app. The agent can search the Blender API reference and manual, and a wrong <code>bpy</code> name comes back with the closest real ones.</p></div>
-    <div class="note n-note"><h3>Evals and database scripts</h3><p>Four eval suites run the compiled graph and upload to LangSmith. <code>bun run db:*</code> covers migrations, and a reset backs up before it wipes.</p></div>
+    <div class="note n-note"><h3>Orchestrator and workers</h3><p>The model talking to the user is now a lead. With one <code>delegate</code> call it can hand up to six independent assignments to workers, three at a time, each a fresh model that sees only its assignment. The lead gets back short reports, not transcripts (#265).</p></div>
+    <div class="note n-note"><h3>Every worker answer is checked by code</h3><p>An evaluator in code checks each reply. A failure goes back to the worker once with the reason; a second failure is reported as unresolved. That is evaluator–optimiser inside each worker, next to <code>verify</code>, which already did it for the whole run.</p></div>
+    <div class="note n-note"><h3>Scene editors own a slice of the scene</h3><p>In build mode a worker can create, move and delete boxes, but only in its own tagged slice, through a fixed script that Blender verifies and rolls back on failure. A spike showed Blender queues simultaneous calls (#292, #264).</p></div>
+    <div class="note n-note"><h3>Research tools</h3><p>Regulations search with citations and a project jurisdiction, web search, OpenStreetMap site buildings, Poly Haven models, and a camera render so the model can see its work.</p></div>
+    <div class="note n-note"><h3>Models belong to the project</h3><p>A model is saved under its project with a slug, and a save continues the model open in Blender. Everything moved to a <code>projects/</code> folder at the repo root, migrated on start (#273).</p></div>
   </div>
 </section>
 
 <!-- 1. SYSTEM -->
 <section>
-  <div class="sec-head"><div class="eyebrow">01 · System</div><h2>A checks package, a docs server and Blender's own add-on</h2></div>
+  <div class="sec-head"><div class="eyebrow">01 · System</div><h2>Workers in the harness, web services outside it</h2></div>
   <figure class="diff"><div class="scroll">
-  <svg viewBox="0 0 1130 575" role="img" aria-label="The browser posts a prompt to /agent/run/stream and reads the run's events from the same response; other calls are plain REST. Inside FastAPI, routes call controllers and repositories in services/; the run controller streams the LangGraph harness, which calls the LLM, loads tools through the MCP client, and saves files. The harness runs the pure checks in scene_checks/ over a measured snapshot. The MCP client spawns the corbi_server subprocess, which talks to the official Blender MCP add-on over TCP and runs the Blender docs server as its own process. Repositories write SQLite; the file stores write .blend copies and uploaded attachments to the data directory.">
+  <svg viewBox="0 0 1130 575" role="img" aria-label="The browser posts a prompt to /agent/run/stream and reads the run's events from the same response; other calls are plain REST. Inside FastAPI, routes call controllers and repositories in services/; the run controller streams the LangGraph harness, which calls the LLM, loads tools through the MCP client, and saves files. The harness runs the pure checks in scene_checks/ over a measured snapshot. The MCP client spawns the corbi_server subprocess, which talks to the official Blender MCP add-on over TCP and runs the Blender docs server as its own process. The facade also reaches OpenStreetMap and Poly Haven, and the harness can call a web search provider. Repositories write SQLite; the file stores write .blend copies and uploaded attachments under the projects folder.">
     <defs>
       <marker id="o-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
       <marker id="o-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-m"/></marker>
@@ -153,9 +153,9 @@ ul.gone li code { text-decoration: line-through; }
     <text x="34" y="127" class="ts">proxies /api → :8000</text>
     <text x="34" y="156" class="tl">ProjectSidebar</text><text x="34" y="170" class="tx">projects, rename, delete</text>
     <text x="34" y="194" class="tl">SessionSidebar</text><text x="34" y="208" class="tx">every session, titled</text>
-    <text x="34" y="232" class="tl">Thread</text><g class="n"><text x="34" y="246" class="tx">chat · Stop · mode switch</text></g>
+    <text x="34" y="232" class="tl">Thread</text><g><g class="n"><text x="34" y="246" class="tx">chat · workers · findings</text></g></g>
     <text x="34" y="270" class="tl">useConversations</text><text x="34" y="284" class="tx">one run stream per session</text>
-    <text x="34" y="308" class="tl">ModelSelector · Programs</text>
+    <g class="n"><text x="34" y="308" class="tl">Settings · project models</text></g>
     <text x="34" y="332" class="tl">lib/api ← contract</text>
 
     <!-- browser ↔ routes -->
@@ -174,7 +174,7 @@ ul.gone li code { text-decoration: line-through; }
     <text x="364" y="92" class="th">routes/</text>
     <text x="364" y="110" class="tx">run · init · projects</text>
     <text x="364" y="124" class="tx">sessions · programs</text>
-    <text x="364" y="138" class="tx">ai-models</text>
+    <g class="n"><text x="364" y="138" class="tx">ai-models · knowledge</text></g>
 
     <rect x="350" y="172" width="150" height="56" rx="6" class="k-api"/>
     <text x="364" y="194" class="th">controllers/</text>
@@ -188,25 +188,25 @@ ul.gone li code { text-decoration: line-through; }
 
     <rect x="530" y="70" width="300" height="158" rx="8" class="k-h"/>
     <text x="546" y="94" class="th">harness/ · LangGraph StateGraph</text>
-    <g class="n">
+    <g>
       <text x="546" y="118" class="ts">gather_info → build | discuss</text>
       <text x="546" y="136" class="ts">call_llm ⇄ handle_tool → check_scene</text>
-      <text x="546" y="154" class="ts">→ verify → save → END · 100 steps</text>
+      <g class="n"><text x="546" y="154" class="ts">⇢ dispatch → workers → join</text></g>
     </g>
-    <text x="546" y="182" class="tx">HarnessRuntime bound per request</text>
-    <text x="546" y="196" class="tx">by ContextVar: db, model, tools,</text>
-    <text x="546" y="210" class="tx">progress callback, data dir</text>
+    <text x="546" y="182" class="tx">→ verify → save → END · 100 steps</text>
+    <g class="n"><text x="546" y="196" class="tx">HarnessRuntime per request: db, model,</text>
+    <text x="546" y="210" class="tx">tools, progress, worker slots + reports</text></g>
 
     <rect x="530" y="250" width="150" height="70" rx="6" class="k-h"/>
     <text x="544" y="270" class="th">harness helpers</text>
-    <text x="544" y="286" class="tx">gather_info · chat</text>
-    <text x="544" y="299" class="tx">model · attachments</text>
-    <g class="n"><text x="544" y="312" class="tx">session_title · modes</text></g>
+    <g class="n"><text x="544" y="286" class="tx">delegation · workers</text>
+    <text x="544" y="299" class="tx">knowledge · web_search</text></g>
+    <g><g class="n"><text x="544" y="312" class="tx">uploads · models · modes</text></g></g>
 
     <rect x="350" y="340" width="150" height="80" rx="6" class="k-api"/>
     <text x="364" y="360" class="th">system/</text>
     <text x="364" y="378" class="tx">detect · launch</text>
-    <g class="n"><text x="364" y="392" class="tx">install add-on + docs</text></g>
+    <g><text x="364" y="392" class="tx">install add-on + docs</text></g>
     <text x="364" y="406" class="tx">Blender·Rhino·Revit</text>
 
     <rect x="530" y="340" width="150" height="80" rx="6" class="k-api"/>
@@ -232,7 +232,7 @@ ul.gone li code { text-decoration: line-through; }
     <text x="686" y="333" text-anchor="end" class="ta" style="font-size:10px">save</text>
     <path d="M830 200 H841 V352 H832" class="e" marker-end="url(#o-a)"/>
     <text x="836" y="333" text-anchor="end" class="tx">load_tools · calls</text>
-    <g class="n">
+    <g>
       <rect x="700" y="250" width="130" height="70" rx="6" class="k-h"/>
       <text x="714" y="270" class="th">scene_checks/</text>
       <text x="714" y="286" class="tx">tags · meshes</text>
@@ -245,11 +245,11 @@ ul.gone li code { text-decoration: line-through; }
     <rect x="900" y="70" width="210" height="70" rx="8" class="k-llm"/>
     <text x="914" y="94" class="th">LLM provider</text>
     <text x="914" y="112" class="ts">Anthropic · Gemini</text>
-    <text x="914" y="128" class="tx">chat model + small title model</text>
+    <g class="n"><text x="914" y="128" class="tx">lead, workers, small title model</text></g>
     <line x1="830" y1="105" x2="898" y2="105" class="e" marker-start="url(#o-a)" marker-end="url(#o-a)"/>
     <text x="865" y="98" text-anchor="middle" class="tx">stream</text>
 
-    <g class="n">
+    <g>
       <rect x="900" y="152" width="210" height="62" rx="8" class="k-mcp"/>
       <text x="914" y="174" class="th">Blender docs server</text>
       <text x="914" y="191" class="ts">uv subprocess per docs call</text>
@@ -264,10 +264,10 @@ ul.gone li code { text-decoration: line-through; }
 
     <rect x="900" y="360" width="210" height="110" rx="8" class="k-mcp"/>
     <text x="914" y="384" class="th">Blender</text>
-    <g class="n"><text x="914" y="402" class="ts">Blender Lab MCP add-on</text></g>
+    <g><text x="914" y="402" class="ts">Blender Lab MCP add-on</text></g>
     <text x="914" y="418" class="ts">127.0.0.1:9876</text>
     <text x="914" y="440" class="tx">runs bpy code</text>
-    <g class="n"><text x="1002" y="440" class="tx">· Blender 5.1+</text></g>
+    <g><text x="1002" y="440" class="tx">· Blender 5.1+</text></g>
     <text x="914" y="454" class="tx">writes .blend to tmp</text>
     <line x1="1005" y1="300" x2="1005" y2="358" class="e" marker-end="url(#o-a)"/>
     <text x="1011" y="333" class="tx">JSON over TCP</text>
@@ -282,157 +282,33 @@ ul.gone li code { text-decoration: line-through; }
     <path d="M350 300 H340 V488" class="e" marker-end="url(#o-a)"/>
 
     <rect x="580" y="490" width="250" height="66" rx="8" class="k-db"/>
-    <text x="594" y="512" class="th">data dir</text>
-    <text x="594" y="530" class="ts">models/{session_id}/*.blend</text>
-    <text x="594" y="545" class="ts">attachments/{session_id}/</text>
+    <g class="n"><text x="594" y="512" class="th">projects/ folder</text>
+    <text x="594" y="530" class="ts">{id}-{slug}/models/{slug}/</text>
+    <text x="594" y="545" class="ts">attachments · uploads · knowledge</text></g>
     <line x1="605" y1="420" x2="605" y2="488" class="e-a" marker-end="url(#o-h)"/>
+
+    <g class="n"><rect x="900" y="490" width="210" height="66" rx="8" class="k-mcp" style="stroke-dasharray:5 4"/>
+    <text x="914" y="512" class="th">Web services</text>
+    <text x="914" y="530" class="ts">OSM · Poly Haven (facade)</text>
+    <text x="914" y="545" class="ts">Tavily | Brave (harness)</text>
+    <path d="M1110 265 H1122 V523 H1112" class="e-m d" marker-end="url(#o-m)"/>
+    <text x="1118" y="478" text-anchor="end" class="tx">HTTPS</text></g>
   </svg></div>
   <figcaption>
     <ul class="gone">
-      <li>the community "MCP for Blender" add-on as Corbi's socket into Blender; the startup script now switches it off and enables the official add-on (#191, #205)</li>
-      <li>the tag probe that ran inside Blender after each code call; tags are now checked in <code>scene_checks/</code></li>
-      <li><code>docs/reference/DATABASE.md</code> and <code>DATABASE-API.md</code>, moved to <code>docs/wiki/</code> (#279)</li>
-      <li>the ticket and review scripts under <code>.claude/skills/</code>, moved to <code>scripts/</code>, with agent config in <code>.agents/</code> (#275)</li>
+      <li>the data directory at <code>apps/api/data/</code>; the database and files now live in <code>projects/</code> at the repo root and are moved across on the first start (#273)</li>
+      <li>"the run failed" as the only message for an unexpected error; the <code>error</code> event now names the likely cause (#155)</li>
     </ul>
-    Also new but not drawn: <code>workflow/</code> holds the two check nodes and the LangSmith run scores, and <code>db/cli.py</code> backs the <code>bun run db:*</code> scripts (#143).
-  </figcaption>
+    <b>Two new event fields:</b> <code>worker-progress</code> events carry each worker's status, and <code>finish</code> carries the run's input and output token totals, which the chat shows on hover (#319). The web app also gained a Settings dialog with the knowledge base switch, and a project page listing the project's models.</figcaption>
   </figure>
 </section>
 
-<!-- 2. HARNESS MODEL -->
+<!-- 2. LANGGRAPH -->
 <section>
-  <div class="sec-head"><div class="eyebrow">02 · Harness</div><h2>The course's harness model: Sensors is filled in</h2></div>
+  <div class="sec-head"><div class="eyebrow">02 · LangGraph</div><h2>Nine nodes became twelve</h2></div>
+  <p><code>dispatch</code>, <code>worker</code> and <code>join_workers</code> are new. Both the build and the discuss branch can reach them; after scene edits the join goes to <code>check_scene</code>, otherwise straight back to the lead. Each <code>worker</code> runs its own small compiled graph, the first subgraph in Corbi.</p>
   <figure class="diff"><div class="scroll">
-  <svg viewBox="0 0 1250 660" role="img" aria-label="The course harness model with Corbi's parts: the user is the web app; inside the harness the agent loop is a LangGraph StateGraph, context is built by gather_info from the system prompt, scene outline, attached files and chat history, tools come from the MCP client plus read_attachment, guides are the system prompt with its tagging and editing rules and the tool docstrings, termination is a reply with no tool calls and no error findings, three spent fix rounds or a spent step budget, and the sensors are the scene checks after every code call and before a build saves. Tools and prompt are chosen by the run's mode. Corbi adds a run event stream and a save and persist step. Outside are the LLM, the corbi_server MCP server, Blender and the SQLite store.">
-    <defs>
-      <marker id="m-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-      <marker id="m-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-m"/></marker>
-      <marker id="m-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
-    </defs>
-    <!-- user -->
-    <rect x="600" y="14" width="180" height="64" rx="10" class="k-mcp"/>
-    <text x="690" y="40" text-anchor="middle" class="th">User</text>
-    <text x="690" y="60" text-anchor="middle" class="tx">web app · drives the agent</text>
-    <line x1="660" y1="78" x2="660" y2="118" class="e" marker-end="url(#m-a)"/>
-    <text x="652" y="104" text-anchor="end" class="tx">POST /agent/run/stream</text>
-    <line x1="720" y1="163" x2="720" y2="80" class="e" marker-end="url(#m-a)"/>
-    <text x="728" y="104" class="tx">events in the response</text>
-
-    <!-- harness frame -->
-    <rect x="380" y="120" width="620" height="520" rx="16" class="hframe"/>
-    <text x="400" y="142" class="th">Harness</text>
-    <text x="462" y="142" class="tx">harness/, inside the API process</text>
-
-    <!-- row 1 -->
-    <g class="n">
-      <rect x="400" y="165" width="180" height="86" rx="10" class="k-h"/>
-      <text x="490" y="192" text-anchor="middle" class="th">Sensors</text>
-      <text x="490" y="210" text-anchor="middle" class="tx">scene checks after each</text>
-      <text x="490" y="226" text-anchor="middle" class="tx">code call, and verify</text>
-      <text x="490" y="240" text-anchor="middle" class="tx">before a build saves</text>
-    </g>
-    <rect x="600" y="165" width="180" height="86" rx="10" class="k-api"/>
-    <text x="690" y="192" text-anchor="middle" class="th">Run event stream</text>
-    <text x="690" y="210" text-anchor="middle" class="tx">LangGraph events</text>
-    <text x="690" y="226" text-anchor="middle" class="tx">+ progress → SSE</text>
-
-    <!-- row 2 -->
-    <rect x="400" y="290" width="180" height="86" rx="10" class="k-h"/>
-    <text x="490" y="317" text-anchor="middle" class="th">Tools</text>
-    <text x="490" y="335" text-anchor="middle" class="tx">MCP + read_attachment</text>
-    <text x="490" y="351" text-anchor="middle" class="tx">run by ToolNode</text>
-    <g class="n"><text x="490" y="365" text-anchor="middle" class="tx">filtered by mode</text></g>
-    <rect x="600" y="290" width="180" height="86" rx="10" class="k-h" style="stroke-width:2.6"/>
-    <text x="690" y="317" text-anchor="middle" class="th">Agent loop ↻</text>
-    <text x="690" y="335" text-anchor="middle" class="tx">LangGraph StateGraph</text>
-    <text x="690" y="351" text-anchor="middle" class="tx">call_llm ⇄ handle_tool</text>
-    <rect x="800" y="290" width="180" height="86" rx="10" class="k-h"/>
-    <text x="890" y="317" text-anchor="middle" class="th">Context</text>
-    <g class="n"><text x="890" y="335" text-anchor="middle" class="tx">mode's prompt + scene</text></g>
-    <text x="890" y="351" text-anchor="middle" class="tx">outline + files list</text>
-    <text x="890" y="365" text-anchor="middle" class="tx">+ chats + prompt</text>
-
-    <!-- row 3 -->
-    <rect x="400" y="420" width="180" height="86" rx="10" class="k-h"/>
-    <text x="490" y="447" text-anchor="middle" class="th">MCP client</text>
-    <text x="490" y="465" text-anchor="middle" class="tx">MultiServerMCPClient</text>
-    <text x="490" y="481" text-anchor="middle" class="tx">tools loaded each run</text>
-    <rect x="600" y="420" width="180" height="86" rx="10" class="k-h"/>
-    <text x="690" y="447" text-anchor="middle" class="th">Termination</text>
-    <text x="690" y="465" text-anchor="middle" class="tx">reply has no tool_calls</text>
-    <g class="n">
-      <text x="690" y="481" text-anchor="middle" class="tx">and no errors, or 3 fix</text>
-      <text x="690" y="495" text-anchor="middle" class="tx">rounds, or 100 steps</text>
-    </g>
-    <rect x="800" y="420" width="180" height="86" rx="10" class="k-h"/>
-    <text x="890" y="447" text-anchor="middle" class="th">Guides</text>
-    <text x="890" y="465" text-anchor="middle" class="tx">system_prompt.py</text>
-    <g class="n">
-      <text x="890" y="481" text-anchor="middle" class="tx">tags · edits · API lookup</text>
-      <text x="890" y="495" text-anchor="middle" class="tx">docs search · name hints</text>
-    </g>
-
-    <!-- row 4 -->
-    <rect x="600" y="540" width="180" height="86" rx="10" class="k-api"/>
-    <text x="690" y="567" text-anchor="middle" class="th">Save + persist</text>
-    <g class="n"><text x="690" y="585" text-anchor="middle" class="tx">build: .blend + models row</text></g>
-    <text x="690" y="601" text-anchor="middle" class="tx">then the chat rows</text>
-
-    <!-- outside -->
-    <rect x="1040" y="290" width="190" height="86" rx="10" class="k-mcp"/>
-    <text x="1135" y="317" text-anchor="middle" class="th">LLM</text>
-    <text x="1135" y="335" text-anchor="middle" class="tx">Anthropic · Gemini</text>
-    <text x="1135" y="351" text-anchor="middle" class="tx">bound to the tools</text>
-    <rect x="1040" y="540" width="190" height="86" rx="10" class="k-db"/>
-    <text x="1135" y="567" text-anchor="middle" class="th">SQLite + data dir</text>
-    <text x="1135" y="585" text-anchor="middle" class="tx">chats = memory</text>
-    <text x="1135" y="601" text-anchor="middle" class="tx">models = saves · files</text>
-    <rect x="200" y="420" width="150" height="86" rx="10" class="k-mcp"/>
-    <text x="275" y="447" text-anchor="middle" class="th">MCP server</text>
-    <text x="275" y="465" text-anchor="middle" class="tx">corbi_server</text>
-    <text x="275" y="481" text-anchor="middle" class="tx">stdio subprocess</text>
-    <rect x="20" y="420" width="150" height="86" rx="10" class="box" style="stroke-dasharray:5 4"/>
-    <text x="95" y="447" text-anchor="middle" class="th">the world</text>
-    <text x="95" y="465" text-anchor="middle" class="tx">Blender scene</text>
-    <text x="95" y="481" text-anchor="middle" class="tx">bpy over TCP</text>
-
-    <!-- edges -->
-    <line x1="690" y1="288" x2="690" y2="253" class="e" marker-end="url(#m-a)"/>
-    <line x1="490" y1="290" x2="490" y2="253" class="e-m d" marker-end="url(#m-m)"/>
-    <path d="M490 165 V154 H890 V288" class="e-m d" marker-end="url(#m-m)"/>
-    <g class="n"><text x="896" y="226" class="tx">findings</text></g>
-    <line x1="490" y1="378" x2="490" y2="418" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
-    <text x="498" y="402" class="tx">calls</text>
-    <line x1="598" y1="333" x2="582" y2="333" class="e" marker-end="url(#m-a)"/>
-    <line x1="690" y1="376" x2="690" y2="418" class="e" marker-end="url(#m-a)"/>
-    <line x1="690" y1="506" x2="690" y2="538" class="e" marker-end="url(#m-a)"/>
-    <line x1="890" y1="420" x2="890" y2="380" class="e" marker-end="url(#m-a)"/>
-    <text x="884" y="412" text-anchor="end" class="tx">feedforward</text>
-    <line x1="980" y1="320" x2="1038" y2="320" class="e" marker-end="url(#m-a)"/>
-    <line x1="1038" y1="346" x2="982" y2="346" class="e" marker-end="url(#m-a)"/>
-    <path d="M1080 540 V398 H860 V380" class="e" marker-end="url(#m-a)"/>
-    <text x="1074" y="470" text-anchor="end" class="tx">chat history</text>
-    <line x1="780" y1="583" x2="1038" y2="583" class="e" marker-end="url(#m-a)"/>
-    <text x="910" y="576" text-anchor="middle" class="tx">writes</text>
-    <line x1="398" y1="463" x2="352" y2="463" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
-    <line x1="198" y1="463" x2="172" y2="463" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
-    <path d="M600 605 H95 V508" class="e-a d" marker-end="url(#m-h)"/>
-    <text x="300" y="598" class="ta">save_file() called directly, not as a tool</text>
-  </svg></div>
-  <figcaption>
-    <ul class="gone">
-      <li><code>Sensors · partial</code>: the tag report (<code>untagged_objects</code>, <code>untagged_total</code>) added to each <code>execute_blender_code</code> result</li>
-    </ul>
-    Sensors now covers geometry as well as tags, Termination waits for the checks, and the run's mode picks the prompt section and the tools.
-  </figcaption>
-  </figure>
-</section>
-
-<!-- 3. LANGGRAPH -->
-<section>
-  <div class="sec-head"><div class="eyebrow">03 · LangGraph</div><h2>Five nodes became nine</h2></div>
-  <figure class="diff"><div class="scroll">
-  <svg viewBox="0 0 1240 575" role="img" aria-label="LangGraph state machine: start_run, then gather_info, which branches on the run's mode. In build mode call_llm loops with handle_tool; after a code call handle_tool goes to check_scene, which measures the scene and returns findings to call_llm. When the LLM returns no tool calls, verify runs the checks again and sends errors back to call_llm for up to three rounds, then save, then END. If the step budget is spent, handle_tool goes straight to save. In discuss mode discuss_llm loops with discuss_tools, which hold only read-only tools, and ends without verify or save. After the graph returns, the runner persists the new chat rows on both branches.">
+  <svg viewBox="0 0 1240 660" role="img" aria-label="LangGraph state machine: start_run, then gather_info, which branches on the run's mode. In build mode call_llm loops with handle_tool; after a code call handle_tool goes to check_scene, which measures the scene and returns findings to call_llm. When handle_tool has a valid delegate batch it goes to dispatch, which sends each assignment to a worker node; the workers run at most three at a time and join_workers collects their reports. After delegated edits join_workers goes to check_scene; otherwise it returns to call_llm, or to discuss_llm in discuss mode. When the LLM returns no tool calls, verify runs the checks again and sends errors back to call_llm for up to three rounds, then save, then END. If the step budget is spent, handle_tool goes straight to save. In discuss mode discuss_llm loops with discuss_tools, which hold only read-only tools and the delegate tool, and ends without verify or save. After the graph returns, the runner persists the new chat rows on both branches.">
     <defs>
       <marker id="h-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
       <marker id="h-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
@@ -441,31 +317,30 @@ ul.gone li code { text-decoration: line-through; }
     <rect x="80" y="38" width="66" height="20" rx="4" class="tag"/><text x="86" y="52" class="ta">User I/O</text>
     <rect x="250" y="38" width="122" height="20" rx="4" class="tag"/><text x="256" y="52" class="ta">Context + Guides</text>
     <rect x="430" y="38" width="122" height="20" rx="4" class="tag"/><text x="436" y="52" class="ta">Agent loop ↔ LLM</text>
-    <g class="n"><rect x="660" y="38" width="152" height="20" rx="4" class="tag"/><text x="666" y="52" class="ta">Sensors + Termination</text></g>
+    <rect x="660" y="38" width="152" height="20" rx="4" class="tag"/><text x="666" y="52" class="ta">Sensors + Termination</text>
     <rect x="880" y="38" width="86" height="20" rx="4" class="tag-c"/><text x="886" y="52" class="tapi">Corbi: save</text>
     <rect x="1015" y="38" width="90" height="20" rx="4" class="tag"/><text x="1021" y="52" class="ta">Termination</text>
-    <rect x="430" y="368" width="136" height="20" rx="4" class="tag"/><text x="436" y="382" class="ta">Tools + MCP client</text>
-    <g class="n"><rect x="620" y="368" width="62" height="20" rx="4" class="tag"/><text x="626" y="382" class="ta">Sensors</text></g>
-    <rect x="972" y="368" width="110" height="20" rx="4" class="tag-c"/><text x="978" y="382" class="tapi">Corbi: persist</text>
+    <rect x="290" y="212" width="136" height="20" rx="4" class="tag"/><text x="296" y="226" class="ta">Tools + MCP client</text>
+    <rect x="690" y="242" width="62" height="20" rx="4" class="tag"/><text x="696" y="256" class="ta">Sensors</text>
+    <rect x="972" y="242" width="110" height="20" rx="4" class="tag-c"/><text x="978" y="256" class="tapi">Corbi: persist</text>
+    <g class="n"><rect x="290" y="420" width="128" height="20" rx="4" class="tag-c"/><text x="296" y="434" class="tapi">Corbi: delegation</text></g>
 
     <!-- annotations -->
     <text x="80" y="134" class="tx">progress: "Waiting..."</text>
     <text x="250" y="74" class="tx">read chats · load_tools()</text>
-    <g class="n"><text x="250" y="89" class="tx">keep the mode's tools</text></g>
-    <text x="250" y="104" class="tx">scene outline probe</text>
-    <g class="n"><text x="250" y="119" class="tx">baseline snapshot</text></g>
+    <g class="n"><text x="250" y="89" class="tx">+ local tools + delegate</text></g>
+    <text x="250" y="104" class="tx">keep the mode's tools</text>
+    <text x="250" y="119" class="tx">scene outline · baseline</text>
     <text x="250" y="134" class="tx">bind model, build prompt</text>
     <text x="430" y="119" class="tx">model.ainvoke(messages)</text>
     <text x="430" y="134" class="tx">streams text-delta</text>
-    <g class="n">
-      <text x="660" y="86" class="ta">code call this turn?</text>
-      <text x="660" y="102" class="tx">measure_scene + run_checks</text>
-      <text x="660" y="118" class="tx">+ out-of-target changes</text>
-      <text x="660" y="134" class="tx">errors → hidden fix message</text>
-    </g>
+    <g class="n"><text x="660" y="86" class="ta">code or edits this turn?</text></g>
+    <text x="660" y="102" class="tx">measure_scene + run_checks</text>
+    <text x="660" y="118" class="tx">+ out-of-target changes</text>
+    <text x="660" y="134" class="tx">errors → hidden fix message</text>
     <text x="880" y="86" class="ta">Blender reachable?</text>
     <text x="880" y="102" class="tx">save_file → tmp .blend</text>
-    <text x="880" y="118" class="tx">ModelStore copies it</text>
+    <g class="n"><text x="880" y="118" class="tx">copied under the model's slug</text></g>
     <text x="880" y="134" class="tx">models row + commit</text>
 
     <!-- build row -->
@@ -476,18 +351,16 @@ ul.gone li code { text-decoration: line-through; }
     <line x1="210" y1="178" x2="248" y2="178" class="e" marker-end="url(#h-a)"/>
     <rect x="250" y="150" width="140" height="56" rx="8" class="k-h"/><text x="320" y="183" text-anchor="middle" class="tl">gather_info</text>
     <line x1="390" y1="178" x2="428" y2="178" class="e" marker-end="url(#h-a)"/>
-    <g class="n"><text x="409" y="171" text-anchor="middle" class="ta" style="font-size:10.5px">build</text></g>
+    <text x="409" y="171" text-anchor="middle" class="ta" style="font-size:10.5px">build</text>
     <rect x="430" y="150" width="130" height="56" rx="8" class="k-h"/><text x="495" y="183" text-anchor="middle" class="tl">call_llm</text>
-    <g class="n">
-      <line x1="560" y1="166" x2="658" y2="166" class="e" marker-end="url(#h-a)"/>
-      <text x="609" y="160" text-anchor="middle" class="tx">no tool_calls</text>
-      <line x1="660" y1="192" x2="562" y2="192" class="e-a" marker-end="url(#h-h)"/>
-      <text x="609" y="209" text-anchor="middle" class="ta" style="font-size:10.5px">fix errors ≤3×</text>
-      <rect x="660" y="150" width="130" height="56" rx="8" class="k-h" style="stroke-width:2.4"/><text x="725" y="183" text-anchor="middle" class="tl">verify</text>
-      <line x1="790" y1="178" x2="878" y2="178" class="e" marker-end="url(#h-a)"/>
-      <text x="834" y="171" text-anchor="middle" class="tx">no errors,</text>
-      <text x="834" y="194" text-anchor="middle" class="tx">or 3 rounds</text>
-    </g>
+    <line x1="560" y1="166" x2="658" y2="166" class="e" marker-end="url(#h-a)"/>
+    <text x="609" y="160" text-anchor="middle" class="tx">no tool_calls</text>
+    <line x1="660" y1="192" x2="562" y2="192" class="e-a" marker-end="url(#h-h)"/>
+    <text x="609" y="209" text-anchor="middle" class="ta" style="font-size:10.5px">fix errors ≤3×</text>
+    <rect x="660" y="150" width="130" height="56" rx="8" class="k-h" style="stroke-width:2.4"/><text x="725" y="183" text-anchor="middle" class="tl">verify</text>
+    <line x1="790" y1="178" x2="878" y2="178" class="e" marker-end="url(#h-a)"/>
+    <text x="834" y="171" text-anchor="middle" class="tx">no errors,</text>
+    <text x="834" y="194" text-anchor="middle" class="tx">or 3 rounds</text>
     <rect x="880" y="150" width="130" height="56" rx="8" class="k-h" style="stroke-width:2.4"/><text x="945" y="183" text-anchor="middle" class="tl">save</text>
     <line x1="1010" y1="178" x2="1046" y2="178" class="e" marker-end="url(#h-a)"/>
     <circle cx="1060" cy="178" r="11" class="box" style="stroke:var(--ink);stroke-width:2"/><circle cx="1060" cy="178" r="5" class="k-ink"/>
@@ -499,63 +372,186 @@ ul.gone li code { text-decoration: line-through; }
     <!-- tool row -->
     <rect x="430" y="270" width="130" height="56" rx="8" class="k-mcp"/><text x="495" y="303" text-anchor="middle" class="tl">handle_tool</text>
     <line x1="455" y1="206" x2="455" y2="268" class="e" marker-end="url(#h-a)"/>
-    <text x="447" y="242" text-anchor="end" class="tx">tool_calls</text>
+    <text x="447" y="256" text-anchor="end" class="tx">tool_calls</text>
     <line x1="490" y1="270" x2="490" y2="208" class="e" marker-end="url(#h-a)"/>
     <text x="496" y="232" class="tx">results</text>
-    <text x="420" y="290" text-anchor="end" class="tx">progress per call</text>
-    <text x="420" y="305" text-anchor="end" class="tx">ToolNode → tools</text>
-    <text x="420" y="320" text-anchor="end" class="tx">or "Not run" when the</text>
-    <text x="420" y="335" text-anchor="end" class="tx">budget is spent</text>
+    <text x="420" y="286" text-anchor="end" class="tx">progress per call</text>
+    <text x="420" y="300" text-anchor="end" class="tx">ToolNode → tools</text>
+    <text x="420" y="314" text-anchor="end" class="tx">"Not run" when the</text>
+    <text x="420" y="328" text-anchor="end" class="tx">budget is spent</text>
     <path d="M495 326 V350 H945 V208" class="e-a d" marker-end="url(#h-h)"/>
     <text x="770" y="344" class="ta">fewer than 5 steps left</text>
-    <g class="n">
-      <line x1="560" y1="298" x2="618" y2="298" class="e" marker-end="url(#h-a)"/>
-      <text x="589" y="291" text-anchor="middle" class="tx">ran code</text>
-      <rect x="620" y="270" width="130" height="56" rx="8" class="k-h"/><text x="685" y="303" text-anchor="middle" class="tl">check_scene</text>
-      <path d="M640 270 V250 H550 V208" class="e" marker-end="url(#h-a)"/>
-      <text x="557" y="244" class="tx">findings + diff</text>
-      <text x="620" y="404" class="tx">measure_scene → run_checks</text>
-      <text x="620" y="419" class="tx">hidden findings + diff message</text>
-    </g>
+    <line x1="560" y1="298" x2="618" y2="298" class="e" marker-end="url(#h-a)"/>
+    <text x="589" y="291" text-anchor="middle" class="tx">ran code</text>
+    <rect x="620" y="270" width="130" height="56" rx="8" class="k-h"/><text x="685" y="303" text-anchor="middle" class="tl">check_scene</text>
+    <path d="M640 270 V250 H550 V208" class="e" marker-end="url(#h-a)"/>
+    <text x="557" y="244" class="tx">findings + diff</text>
+    <text x="760" y="286" class="tx">measure_scene → run_checks</text>
+    <text x="760" y="300" class="tx">hidden findings + diff</text>
 
     <rect x="972" y="270" width="175" height="56" rx="8" class="k-db" style="stroke-width:2.4"/>
     <text x="1059" y="295" text-anchor="middle" class="tl">persist chats</text>
     <text x="1059" y="312" text-anchor="middle" class="tx">after the graph returns</text>
     <line x1="1060" y1="189" x2="1060" y2="268" class="e-a d" marker-end="url(#h-h)"/>
     <text x="972" y="344" class="tx">user · assistant · tool rows</text>
-    <g class="n"><text x="972" y="359" class="tx">hidden check messages too</text></g>
+    <text x="972" y="359" class="tx">hidden check messages too</text>
+
+    <!-- delegation row -->
+    <g class="n"><line x1="470" y1="326" x2="470" y2="408" class="e" marker-end="url(#h-a)"/>
+    <text x="478" y="384" class="tx">valid delegate batch</text>
+    <rect x="430" y="410" width="130" height="56" rx="8" class="k-h"/><text x="495" y="443" text-anchor="middle" class="tl">dispatch</text>
+    <line x1="560" y1="438" x2="618" y2="438" class="e" marker-end="url(#h-a)"/>
+    <text x="589" y="431" text-anchor="middle" class="tx">Send ×n</text>
+    <rect x="632" y="398" width="130" height="56" rx="8" class="k-h" style="opacity:.45"/>
+    <rect x="626" y="404" width="130" height="56" rx="8" class="k-h" style="opacity:.7"/>
+    <rect x="620" y="410" width="130" height="56" rx="8" class="k-h" style="stroke-width:2.4"/>
+    <text x="685" y="436" text-anchor="middle" class="tl">worker</text>
+    <text x="685" y="452" text-anchor="middle" class="tx">attempt ⇄ evaluate</text>
+    <line x1="762" y1="438" x2="808" y2="438" class="e" marker-end="url(#h-a)"/>
+    <rect x="810" y="410" width="130" height="56" rx="8" class="k-h"/><text x="875" y="443" text-anchor="middle" class="tl">join_workers</text>
+    <path d="M840 410 V372 H735 V328" class="e" marker-end="url(#h-a)"/>
+    <text x="848" y="392" class="ta" style="font-size:10.5px">delegated edits</text>
+    <text x="430" y="482" class="tx">one job per assignment</text>
+    <text x="620" y="482" class="tx">≤3 at once · own graph</text>
+    <text x="810" y="482" class="tx">reports → one tool result</text>
+    <text x="810" y="497" class="tx">no edits → call_llm,</text>
+    <text x="810" y="511" class="tx">or discuss_llm in discuss</text></g>
 
     <!-- discuss row -->
-    <g class="n">
-      <path d="M262 206 V508 H428" class="e" marker-end="url(#h-a)"/>
-      <text x="270" y="501" class="ta" style="font-size:10.5px">discuss</text>
-      <rect x="430" y="448" width="140" height="20" rx="4" class="tag-c"/><text x="436" y="462" class="tapi">Corbi: discuss mode</text>
-      <rect x="430" y="480" width="130" height="56" rx="8" class="k-h"/><text x="495" y="513" text-anchor="middle" class="tl">discuss_llm</text>
-      <line x1="560" y1="496" x2="618" y2="496" class="e" marker-end="url(#h-a)"/>
-      <text x="589" y="490" text-anchor="middle" class="tx">calls</text>
-      <line x1="620" y1="520" x2="562" y2="520" class="e" marker-end="url(#h-a)"/>
-      <text x="589" y="534" text-anchor="middle" class="tx">results</text>
-      <rect x="620" y="480" width="130" height="56" rx="8" class="k-mcp"/><text x="685" y="513" text-anchor="middle" class="tl">discuss_tools</text>
-      <line x1="750" y1="508" x2="832" y2="508" class="e" marker-end="url(#h-a)"/>
-      <text x="791" y="501" text-anchor="middle" class="tx">step limit</text>
-      <path d="M495 536 V556 H845 V521" class="e" marker-end="url(#h-a)"/>
-      <text x="630" y="550" class="tx">no tool_calls: no verify, no save</text>
-      <circle cx="845" cy="508" r="11" class="box" style="stroke:var(--ink);stroke-width:2"/><circle cx="845" cy="508" r="5" class="k-ink"/>
-      <text x="845" y="489" text-anchor="middle" class="tx">END</text>
-      <path d="M856 508 H958 V298 H970" class="e-a d" marker-end="url(#h-h)"/>
-      <text x="866" y="524" class="tx">chats persisted, no save</text>
-    </g>
+    <path d="M262 206 V588 H428" class="e" marker-end="url(#h-a)"/>
+    <text x="270" y="581" class="ta" style="font-size:10.5px">discuss</text>
+    <rect x="430" y="528" width="140" height="20" rx="4" class="tag-c"/><text x="436" y="542" class="tapi">Corbi: discuss mode</text>
+    <rect x="430" y="560" width="130" height="56" rx="8" class="k-h"/><text x="495" y="593" text-anchor="middle" class="tl">discuss_llm</text>
+    <line x1="560" y1="576" x2="618" y2="576" class="e" marker-end="url(#h-a)"/>
+    <text x="589" y="570" text-anchor="middle" class="tx">calls</text>
+    <line x1="620" y1="600" x2="562" y2="600" class="e" marker-end="url(#h-a)"/>
+    <text x="589" y="614" text-anchor="middle" class="tx">results</text>
+    <rect x="620" y="560" width="130" height="56" rx="8" class="k-mcp"/><text x="685" y="593" text-anchor="middle" class="tl">discuss_tools</text>
+    <g class="n"><path d="M640 560 V520 H520 V468" class="e" marker-end="url(#h-a)"/>
+    <text x="582" y="514" text-anchor="middle" class="tx">delegate</text></g>
+    <line x1="750" y1="588" x2="832" y2="588" class="e" marker-end="url(#h-a)"/>
+    <text x="791" y="581" text-anchor="middle" class="tx">step limit</text>
+    <path d="M495 616 V636 H845 V601" class="e" marker-end="url(#h-a)"/>
+    <text x="630" y="630" class="tx">no tool_calls: no verify, no save</text>
+    <circle cx="845" cy="588" r="11" class="box" style="stroke:var(--ink);stroke-width:2"/><circle cx="845" cy="588" r="5" class="k-ink"/>
+    <text x="845" y="569" text-anchor="middle" class="tx">END</text>
+    <path d="M856 588 H958 V298 H970" class="e-a d" marker-end="url(#h-h)"/>
+    <text x="866" y="604" class="tx">chats persisted, no save</text>
   </svg></div>
   <figcaption>
     <ul class="gone">
-      <li>the edge straight from <code>call_llm</code> to <code>save</code>; a finished build turn now passes through <code>verify</code></li>
-      <li>the single edge from <code>gather_info</code> to <code>call_llm</code>; it is now a branch on the run's mode</li>
+      <li>"There are no subgraphs": each worker is now one</li>
     </ul>
-    New nodes: <code>check_scene</code> (#216, #219), <code>verify</code> (#217, #233), <code>discuss_llm</code> and <code>discuss_tools</code> (#229). The step margin moved from 4 to 5 so a fix round always fits inside the 100-step limit.
-  </figcaption>
+    <code>verify</code> now also runs on a turn that had delegated edits, and a delegation needs 8 steps left instead of 5, since dispatch, worker and join use three.</figcaption>
   </figure>
-  <figure class="narrow diff"><div class="scroll">
-  <svg viewBox="0 0 820 262" role="img" aria-label="corbi_server list_tools: if Blender answers on its socket, the facade lists get_scene_info, find_objects, measure_scene, execute_blender_code and save_file, plus search_api_docs, get_python_api_docs and search_manual_docs once the docs server is installed; otherwise it lists no tools. When the session has attachments, gather_info also adds read_attachment.">
+</section>
+
+<!-- 3. DELEGATION -->
+<section>
+  <div class="sec-head"><div class="eyebrow">03 · Entirely new</div><h2>Orchestrator, workers and evaluators</h2></div>
+  <p>The model that talks to the user is now a <b>lead</b>. It can answer directly, or hand independent pieces of work to <b>workers</b> through one <code>delegate</code> tool call. That is the orchestrator–workers pattern. Each worker's answer is then checked by code before the lead sees it, and a failed check goes back to the worker once with the reason. That is the evaluator–optimiser pattern, and Corbi runs it at two levels: inside each worker, and over the whole run, where <code>verify</code> sends scene errors back to the lead. The code is in <code>harness/delegation.py</code>, <code>workers.py</code>, <code>edit_worker.py</code> and <code>scene_edits.py</code>.</p>
+  <figure><div class="scroll">
+  <svg viewBox="0 0 1100 400" role="img" aria-label="The lead's call_llm makes one delegate call. handle_tool runs prepare_batch, which checks the call is alone, validates the assignments, keeps the run to six workers and reserves disjoint scene scopes; a failure comes back to the lead as an error tool result. A valid batch goes to dispatch, which sends one job per assignment to a worker subgraph. Inside it attempt asks a fresh model with no tools, and evaluate checks the reply in code. A failed check goes back to attempt once with the finding; a pass is accepted and a second failure is unresolved. join_workers releases the scopes and returns one delegate tool result with every report in assignment order; after scene edits the run measures the scene first. Every status change is streamed to the browser as a worker-progress event.">
+    <defs>
+      <marker id="w-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+      <marker id="w-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
+      <marker id="w-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-m"/></marker>
+    </defs>
+
+    <!-- lead -->
+    <rect x="20" y="150" width="110" height="60" rx="8" class="k-h" style="stroke-width:2.4"/>
+    <text x="75" y="176" text-anchor="middle" class="tl">call_llm</text>
+    <text x="75" y="194" text-anchor="middle" class="tx">the lead</text>
+    <line x1="130" y1="170" x2="188" y2="170" class="e" marker-end="url(#w-a)"/>
+    <text x="159" y="163" text-anchor="middle" class="tx">delegate</text>
+
+    <!-- prepare -->
+    <rect x="190" y="130" width="180" height="100" rx="8" class="k-mcp"/>
+    <text x="280" y="152" text-anchor="middle" class="tl">handle_tool</text>
+    <text x="204" y="172" class="tx">prepare_batch:</text>
+    <text x="204" y="187" class="tx">· the only call this turn</text>
+    <text x="204" y="201" class="tx">· schema · ≤6 per run</text>
+    <text x="204" y="215" class="tx">· scopes disjoint, reserved</text>
+    <path d="M280 230 V262 H110 V212" class="e-m d" marker-end="url(#w-m)"/>
+    <text x="195" y="256" text-anchor="middle" class="tx">invalid: error tool result</text>
+
+    <line x1="370" y1="180" x2="408" y2="180" class="e" marker-end="url(#w-a)"/>
+    <rect x="410" y="150" width="110" height="60" rx="8" class="k-h"/>
+    <text x="465" y="176" text-anchor="middle" class="tl">dispatch</text>
+    <text x="465" y="194" text-anchor="middle" class="tx">status: queued</text>
+    <line x1="520" y1="180" x2="578" y2="180" class="e" marker-end="url(#w-a)"/>
+    <text x="549" y="173" text-anchor="middle" class="tx">Send</text>
+
+    <!-- worker subgraph -->
+    <rect x="592" y="32" width="380" height="296" rx="12" class="hframe" style="opacity:.5"/>
+    <rect x="586" y="38" width="380" height="296" rx="12" class="hframe" style="opacity:.75"/>
+    <rect x="580" y="44" width="380" height="296" rx="12" class="hframe"/>
+    <text x="596" y="66" class="th">worker subgraph</text>
+    <text x="728" y="66" class="tx">one per assignment · ≤3 at once</text>
+
+    <rect x="600" y="150" width="140" height="60" rx="8" class="k-llm"/>
+    <text x="670" y="176" text-anchor="middle" class="tl">attempt</text>
+    <text x="670" y="194" text-anchor="middle" class="tx">status: working</text>
+    <text x="600" y="96" class="tx">a fresh model, no tools</text>
+    <text x="600" y="110" class="tx">its instructions + one JSON</text>
+    <text x="600" y="124" class="tx">context: objective, source…</text>
+
+    <line x1="740" y1="166" x2="798" y2="166" class="e" marker-end="url(#w-a)"/>
+    <text x="769" y="159" text-anchor="middle" class="tx">reply</text>
+    <rect x="800" y="150" width="140" height="60" rx="8" class="k-h" style="stroke-width:2.4"/>
+    <text x="870" y="176" text-anchor="middle" class="tl">evaluate</text>
+    <text x="870" y="194" text-anchor="middle" class="tx">status: checking</text>
+    <text x="800" y="96" class="ta">checked in code</text>
+    <text x="800" y="110" class="tx">quote: found verbatim?</text>
+    <text x="800" y="124" class="tx">edits: Blender verified?</text>
+    <line x1="800" y1="196" x2="742" y2="196" class="e-a" marker-end="url(#w-h)"/>
+    <text x="769" y="226" text-anchor="middle" class="ta" style="font-size:10.5px">finding → revise, ≤1×</text>
+
+    <path d="M810 210 V240 H700 V268" class="e" marker-end="url(#w-a)"/>
+    <rect x="600" y="270" width="140" height="44" rx="8" class="box" style="stroke:var(--warn)"/>
+    <text x="670" y="290" text-anchor="middle" class="tl">unresolved</text>
+    <text x="670" y="305" text-anchor="middle" class="tx">failed twice, or errored</text>
+    <text x="706" y="258" class="tx">fails again</text>
+    <line x1="900" y1="210" x2="900" y2="268" class="e" marker-end="url(#w-a)"/>
+    <rect x="800" y="270" width="140" height="44" rx="8" class="k-db"/>
+    <text x="870" y="290" text-anchor="middle" class="tl">accepted</text>
+    <text x="870" y="305" text-anchor="middle" class="tx">result + finding</text>
+    <text x="906" y="244" class="tx">pass</text>
+
+    <!-- join -->
+    <line x1="960" y1="230" x2="988" y2="230" class="e" marker-end="url(#w-a)"/>
+    <rect x="990" y="200" width="100" height="60" rx="8" class="k-h"/>
+    <text x="1040" y="226" text-anchor="middle" class="tl">join_</text>
+    <text x="1040" y="242" text-anchor="middle" class="tl">workers</text>
+    <path d="M1040 260 V370 H60 V212" class="e" marker-end="url(#w-a)"/>
+    <text x="560" y="362" text-anchor="middle" class="tx">one delegate tool result: every report, in assignment order · scopes released</text>
+    <text x="560" y="388" text-anchor="middle" class="ta" style="font-size:10.5px">after scene edits: check_scene first, then back to the lead</text>
+
+    <!-- events -->
+    <text x="990" y="110" class="tx">every status</text>
+    <text x="990" y="124" class="tx">change streams</text>
+    <text x="990" y="138" class="tx">worker-progress</text>
+    <text x="990" y="152" class="tx">to the browser</text>
+  </svg></div>
+  <figcaption><b>The lead decides, the harness enforces.</b> The <code>delegate</code> call must be the only tool call in its turn and carry every assignment in one batch. A run gets at most 6 assignments in total, at most 3 workers run at once, and each assignment gets one revision. <b>A worker sees only its assignment:</b> a fresh model with no tools and no chat history, so it can't wander. Its tokens are not streamed to the chat; the browser gets <code>worker-progress</code> events instead (queued, working, checking, revising, accepted, unresolved, and stopped when the user presses Stop), and the reply's token count includes the workers. <b>The lead gets reports, not transcripts:</b> each report carries the worker's type, assignment, status, the evaluator's finding and the checked result.</figcaption>
+  </figure>
+
+  <div class="notes">
+    <div class="note"><h3>Two kinds of worker</h3><p><b><code>prompt_evidence</code></b> returns one passage, quoted word for word from the user's prompt, and its check is that the passage really is in the prompt (at most 1,000 characters). It is in both modes. <b><code>scene_editor</code></b> changes part of the Blender scene. It is only offered in build mode, and only when <code>execute_blender_code</code>, <code>find_objects</code> and <code>measure_scene</code> are bound.</p></div>
+    <div class="note"><h3>Editors own disjoint slices</h3><p>The lead gives each editor a scope of ownership tags (<code>level</code>, <code>building</code>, <code>category</code>, at least one) and one <b>shared frame</b> for the batch: grid, footprint, datum and floor heights. Two scopes overlap when every tag they share has the same value, and overlapping scopes are refused before anything runs. The check also covers other runs editing at the same time, and the scopes are released when the workers join. Shared or dependent edits stay with the lead.</p></div>
+    <div class="note"><h3>An editor never writes code</h3><p>It sees its objective, the frame, its scope and the objects <code>find_objects</code> returns for that scope, and replies with JSON: up to 24 edits of three kinds, <code>create_box</code>, <code>move</code> (to an absolute position) and <code>delete</code>. Corbi validates the plan, then runs its own fixed script in Blender with the plan passed as data. New boxes take the scope's tags.</p></div>
+    <div class="note"><h3>Blender checks the edits in the same call</h3><p>The script first refuses names already in use, objects outside the scope or missing, linked or instanced roots, and objects that other data depends on. It then applies every edit and reads each one back: tags, position, and size for a new box. If any check fails it undoes the whole plan and returns the reason, which the worker gets as its finding. A write Blender doesn't confirm is reported unresolved and never replayed, since replaying could make a change twice.</p></div>
+    <div class="note"><h3>Then the whole scene is checked</h3><p>Once editors have joined, the run goes to <code>check_scene</code> before the lead continues, and <code>verify</code> runs before the save as it does after code calls. A move or delete that a worker made and Blender verified is not counted as an out-of-target change. Checks that span slices, such as overlapping massing between two editors' work, are caught there.</p></div>
+    <div class="note"><h3>Blender queues simultaneous calls</h3><p>A spike sent two reads and two writes to one Blender at the same time. Both reads answered, and the second write started only after the first had finished and saw its change. Workers can therefore think in parallel while their writes land one after another.</p></div>
+    <div class="note"><h3>One card in the chat</h3><p>A delegated run shows one worker card under the prompt, with each worker's type, assignment and status. A worker expands to show its result and the evaluator's finding. Workers with the same assignment stay apart because each has its own id. Reopening a session rebuilds the card from the saved <code>delegate</code> tool result.</p></div>
+  </div>
+</section>
+
+<!-- 4. TOOLS -->
+<section>
+  <div class="sec-head"><div class="eyebrow">04 · Tools</div><h2>Fourteen new tools and a delegate</h2></div>
+  <figure class="diff narrow"><div class="scroll">
+  <svg viewBox="0 0 820 462" role="img" aria-label="corbi_server list_tools: if Blender answers on its socket, the facade lists get_scene_info, find_objects, measure_scene, render_camera_view, execute_blender_code and save_file, plus the three docs tools once the docs server is installed, plus the OpenStreetMap and Poly Haven tools whose service answers; otherwise it lists no tools. gather_info then adds local tools: read_attachment when the session has attachments, the architecture docs tools when a knowledge index exists, the project uploads and project models tools for a session in a project, web_search when a search key is set, and always a delegate tool.">
     <defs><marker id="t-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
     <rect x="20" y="60" width="150" height="50" rx="8" class="k-h"/><text x="95" y="90" text-anchor="middle" class="tl">gather_info</text>
     <line x1="170" y1="85" x2="218" y2="85" class="e" marker-end="url(#t-a)"/>
@@ -563,101 +559,65 @@ ul.gone li code { text-decoration: line-through; }
     <path d="M300 45 L380 85 L300 125 L220 85 Z" class="k-mcp"/>
     <text x="300" y="82" text-anchor="middle" class="tx">Blender</text><text x="300" y="95" text-anchor="middle" class="tx">answers?</text>
     <path d="M380 85 H420 V50 H448" class="e" marker-end="url(#t-a)"/><text x="400" y="44" class="tx">yes</text>
-    <path d="M380 85 H420 V172 H448" class="e" marker-end="url(#t-a)"/><text x="400" y="189" class="tx">no</text>
-    <rect x="450" y="14" width="350" height="72" rx="6" class="k-mcp"/>
+    <path d="M380 85 H420 V229 H448" class="e" marker-end="url(#t-a)"/><text x="400" y="246" class="tx">no</text>
+    <rect x="450" y="14" width="350" height="90" rx="6" class="k-mcp"/>
     <text x="464" y="36" class="tl">get_scene_info · find_objects</text>
     <text x="464" y="54" class="tl">execute_blender_code · save_file</text>
     <text x="786" y="36" text-anchor="end" class="tw">bpy from the LLM</text>
-    <g class="n">
-      <text x="464" y="72" class="tl">measure_scene</text>
-      <text x="786" y="72" text-anchor="end" class="tx">read by the scene checks</text>
-      <rect x="450" y="94" width="350" height="46" rx="6" class="k-mcp"/>
-      <text x="464" y="113" class="tl">search_api_docs · get_python_api_docs</text>
-      <text x="464" y="131" class="tl">search_manual_docs</text>
-      <text x="786" y="131" text-anchor="end" class="tx">if docs server installed</text>
-    </g>
-    <rect x="450" y="150" width="350" height="44" rx="6" class="box"/>
-    <text x="464" y="177" class="tl">[ ]  no Blender tools</text>
-    <path d="M95 110 V230 H448" class="e" marker-end="url(#t-a)"/>
-    <text x="110" y="224" class="tx">session has attachments</text>
-    <rect x="450" y="210" width="350" height="40" rx="6" class="k-h"/>
-    <text x="464" y="235" class="tl">+ read_attachment</text>
-    <text x="786" y="235" text-anchor="end" class="tx">local tool, this session only</text>
+    <text x="464" y="72" class="tl">measure_scene</text>
+    <text x="786" y="72" text-anchor="end" class="tx">read by the scene checks</text>
+    <g class="n"><text x="464" y="90" class="tl">render_camera_view</text>
+    <text x="786" y="90" text-anchor="end" class="tx">PNG from a camera</text></g>
+    <rect x="450" y="110" width="350" height="40" rx="6" class="k-mcp"/>
+    <text x="464" y="128" class="tl">search_api_docs · get_python_api_docs</text>
+    <text x="464" y="143" class="tl">search_manual_docs</text>
+    <text x="786" y="143" text-anchor="end" class="tx">if docs server installed</text>
+    <g class="n"><rect x="450" y="156" width="350" height="56" rx="6" class="k-mcp"/>
+    <text x="464" y="174" class="tl">geocode_address · get_site_buildings</text>
+    <text x="464" y="190" class="tl">search_/download_poly_haven_model</text>
+    <text x="464" y="205" class="tx">each only while OSM or Poly Haven answers</text></g>
+    <rect x="450" y="218" width="350" height="22" rx="6" class="box"/>
+    <text x="464" y="234" class="tl">[ ]  no tools from the facade</text>
+
+    <path d="M95 110 V272 H448" class="e" marker-end="url(#t-a)"/>
+    <text x="104" y="266" class="tx">then local tools, in the API process</text>
+    <rect x="450" y="256" width="350" height="190" rx="6" class="k-h"/>
+    <text x="464" y="278" class="tl">read_attachment</text>
+    <text x="786" y="278" text-anchor="end" class="tx">session has attachments</text>
+    <g class="n"><text x="464" y="302" class="tl">search_/list_architecture_docs</text>
+    <text x="464" y="318" class="tl">render_architecture_doc_page</text>
+    <text x="786" y="302" text-anchor="end" class="tx">knowledge index</text>
+    <text x="786" y="318" text-anchor="end" class="tx">exists</text>
+    <text x="464" y="342" class="tl">list_/read_project_upload(s)</text>
+    <text x="464" y="358" class="tl">list_/open_/close_project_model</text>
+    <text x="786" y="342" text-anchor="end" class="tx">session in a</text>
+    <text x="786" y="358" text-anchor="end" class="tx">project</text>
+    <text x="464" y="382" class="tl">web_search</text>
+    <text x="786" y="382" text-anchor="end" class="tx">Tavily or Brave key set</text>
+    <text x="464" y="406" class="tl">delegate</text>
+    <text x="786" y="406" text-anchor="end" class="tx">always</text>
+    <text x="464" y="422" class="tx">prompt_evidence workers, plus scene_editor</text>
+    <text x="464" y="436" class="tx">in build mode when the scene tools are bound</text></g>
   </svg></div>
-  <figcaption>Four more tools on the facade: <code>measure_scene</code> for the checks (#212) and the three docs tools (#206). Discuss mode keeps only the tools that read.</figcaption>
-  </figure>
-</section>
-
-<!-- 4. SEQUENCE -->
-<section>
-  <div class="sec-head"><div class="eyebrow">04 · One prompt</div><h2>Measuring after each code call and before the save</h2></div>
-  <figure class="diff"><div class="scroll">
-  <svg viewBox="0 0 1010 754" role="img" aria-label="Sequence of one build run: web posts the prompt and mode to the stream endpoint; on a session's first prompt the API asks the small model for a title alongside the run; the harness streams progress, reads chats and attachments, lists tools, reads the scene outline and measures a baseline; it loops LLM and tool calls while streaming text and tool events, measuring the scene after each code call; when the model is done, verify measures again and sends errors back for up to three rounds; the harness streams the turn's changes and open findings, saves the Blender file and its row, persists chat rows, then the stream ends with finish.">
-    <defs>
-      <marker id="q-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-      <marker id="q-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
-    </defs>
-    <rect x="15" y="16" width="110" height="38" rx="6" class="k-web"/><text x="70" y="40" text-anchor="middle" class="tl">Web</text>
-    <rect x="175" y="16" width="110" height="38" rx="6" class="k-api"/><text x="230" y="40" text-anchor="middle" class="tl">API</text>
-    <rect x="345" y="16" width="110" height="38" rx="6" class="k-h"/><text x="400" y="40" text-anchor="middle" class="tl">Harness</text>
-    <rect x="515" y="16" width="110" height="38" rx="6" class="k-llm"/><text x="570" y="40" text-anchor="middle" class="tl">LLM</text>
-    <rect x="680" y="16" width="140" height="38" rx="6" class="k-mcp"/><text x="750" y="40" text-anchor="middle" class="tl">MCP → Blender</text>
-    <rect x="865" y="16" width="130" height="38" rx="6" class="k-db"/><text x="930" y="40" text-anchor="middle" class="tl">SQLite + files</text>
-    <line x1="70" y1="54" x2="70" y2="746" class="life"/><line x1="230" y1="54" x2="230" y2="746" class="life"/>
-    <line x1="400" y1="54" x2="400" y2="746" class="life"/><line x1="570" y1="54" x2="570" y2="746" class="life"/>
-    <line x1="750" y1="54" x2="750" y2="746" class="life"/><line x1="930" y1="54" x2="930" y2="746" class="life"/>
-
-    <rect x="80" y="262" width="686" height="230" rx="6" class="band"/>
-    <text x="760" y="276" text-anchor="end" class="ta">loop while tool_calls</text>
-
-    <line x1="70" y1="90" x2="228" y2="90" class="e" marker-end="url(#q-a)"/>
-    <text x="150" y="84" text-anchor="middle" class="tx">POST …/run/stream</text>
-    <g class="n"><text x="150" y="104" text-anchor="middle" class="ta" style="font-size:10.5px">mode: build</text></g>
-    <line x1="230" y1="120" x2="398" y2="120" class="e" marker-end="url(#q-a)"/><text x="315" y="114" text-anchor="middle" class="tx">bind runtime · start task</text>
-    <line x1="230" y1="150" x2="568" y2="150" class="e-m d" marker-end="url(#q-a)"/><text x="315" y="144" text-anchor="middle" class="tx">first prompt only: title</text>
-    <line x1="400" y1="180" x2="72" y2="180" class="e d" marker-end="url(#q-a)"/><text x="235" y="174" text-anchor="middle" class="tx">progress "Waiting..."</text>
-    <line x1="400" y1="210" x2="928" y2="210" class="e" marker-end="url(#q-a)"/><text x="665" y="204" text-anchor="middle" class="tx">read chats + attachments</text>
-    <line x1="400" y1="240" x2="748" y2="240" class="e" marker-end="url(#q-a)"/><text x="530" y="234" text-anchor="middle" class="tx">list_tools · scene outline</text>
-    <g class="n"><text x="672" y="234" text-anchor="middle" class="ta" style="font-size:10.5px">· baseline</text></g>
-
-    <line x1="400" y1="294" x2="568" y2="294" class="e" marker-end="url(#q-a)"/><text x="485" y="288" class="tx" text-anchor="middle">system + history + prompt</text>
-    <line x1="570" y1="320" x2="402" y2="320" class="e d" marker-end="url(#q-a)"/><text x="485" y="314" text-anchor="middle" class="tx">text + tool_calls</text>
-    <line x1="400" y1="346" x2="72" y2="346" class="e d" marker-end="url(#q-a)"/><text x="235" y="340" text-anchor="middle" class="tx">text-delta · tool-call-start</text>
-    <line x1="400" y1="372" x2="748" y2="372" class="e" marker-end="url(#q-a)"/><text x="660" y="366" text-anchor="middle" class="tx">execute_blender_code + filters</text>
-    <line x1="750" y1="398" x2="402" y2="398" class="e d" marker-end="url(#q-a)"/><text x="575" y="392" text-anchor="middle" class="tx">result,</text>
-    <g class="n"><text x="672" y="392" text-anchor="middle" class="ta" style="font-size:10.5px">or error + name hint</text></g>
-    <line x1="400" y1="424" x2="72" y2="424" class="e d" marker-end="url(#q-a)"/><text x="235" y="418" text-anchor="middle" class="tx">tool-call-end</text>
-    <g class="n">
-      <line x1="400" y1="450" x2="748" y2="450" class="e" marker-end="url(#q-a)"/><text x="575" y="444" text-anchor="middle" class="ta" style="font-size:10.5px">check_scene: measure_scene</text>
-      <line x1="750" y1="476" x2="402" y2="476" class="e d" marker-end="url(#q-a)"/><text x="575" y="470" text-anchor="middle" class="ta" style="font-size:10.5px">snapshot → findings + diff</text>
-    </g>
-
-    <line x1="570" y1="518" x2="402" y2="518" class="e d" marker-end="url(#q-a)"/><text x="485" y="512" text-anchor="middle" class="tx">final text</text>
-    <g class="n">
-      <line x1="400" y1="548" x2="748" y2="548" class="e" marker-end="url(#q-a)"/><text x="575" y="542" text-anchor="middle" class="ta" style="font-size:10.5px">verify: measure_scene</text>
-      <line x1="400" y1="578" x2="568" y2="578" class="e-a" marker-end="url(#q-h)"/><text x="485" y="572" text-anchor="middle" class="ta" style="font-size:10.5px">errors → fix, ≤3 rounds</text>
-      <line x1="400" y1="608" x2="72" y2="608" class="e d" marker-end="url(#q-a)"/><text x="235" y="602" text-anchor="middle" class="ta" style="font-size:10.5px">Changes this turn · open findings</text>
-    </g>
-    <line x1="400" y1="638" x2="748" y2="638" class="e-a" marker-end="url(#q-h)"/><text x="575" y="632" text-anchor="middle" class="ta">save_file(tmp)</text>
-    <line x1="400" y1="668" x2="928" y2="668" class="e-a" marker-end="url(#q-h)"/><text x="840" y="662" text-anchor="middle" class="ta">① copy .blend + models row</text>
-    <line x1="400" y1="698" x2="928" y2="698" class="e-a" marker-end="url(#q-h)"/><text x="840" y="692" text-anchor="middle" class="ta">② chats rows</text>
-    <line x1="400" y1="732" x2="72" y2="732" class="e d" marker-end="url(#q-a)"/><text x="235" y="726" text-anchor="middle" class="tx">session-title · finish</text>
-  </svg></div>
-  <figcaption>Seven new steps in a build run: the mode in the request, a baseline measurement, a measurement and a findings message after each code call, then the final check, its fix rounds and the summary the architect sees.</figcaption>
+  <figcaption>
+    <ul class="gone">
+      <li>tool names and tool rules in the system prompt; they now live in each tool's docstring, and the Blender sections of the prompt are left out when no scene tools are bound (#263)</li>
+      <li>TurboSquid as a model source: it has no search or download API, so Poly Haven is used instead (#294)</li>
+    </ul></figcaption>
   </figure>
 </section>
 
 <!-- 5. STORAGE -->
 <section>
-  <div class="sec-head"><div class="eyebrow">05 · Storage</div><h2>One new column</h2></div>
+  <div class="sec-head"><div class="eyebrow">05 · Storage</div><h2>Models move from the session to the project</h2></div>
   <figure class="diff"><div class="scroll">
-  <svg viewBox="0 0 1040 450" role="img" aria-label="projects has many sessions; a session has many chats, many models and many attachments; each models row points to a .blend file and each attachments row to an uploaded file in the data directory. sessions.name is the session's title, and chats.hidden marks a message the model reads but the chat does not show.">
+  <svg viewBox="0 0 1040 450" role="img" aria-label="projects has many sessions and owns its models; a session has many chats and many attachments and is noted on the models it saved; each models row points to a .blend file and each attachments row to an uploaded file in the projects folder. sessions.name is the session's title, and chats.hidden marks a message the model reads but the chat does not show.">
     <defs><marker id="d-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
     <rect x="20" y="40" width="170" height="106" rx="6" class="k-db"/>
     <rect x="20" y="40" width="170" height="26" rx="6" class="k-db"/>
     <text x="32" y="58" class="th">projects</text>
     <text x="32" y="86" class="tl">id</text><text x="32" y="104" class="tl">name</text>
-    <text x="32" y="122" class="ts">created_at</text><text x="32" y="140" class="ts">updated_at</text>
+    <g class="n"><text x="32" y="122" class="tl">jurisdiction</text></g><text x="32" y="140" class="ts">created_at · updated_at</text>
 
     <rect x="250" y="40" width="210" height="106" rx="6" class="k-db"/>
     <rect x="250" y="40" width="210" height="26" rx="6" class="k-db"/>
@@ -674,17 +634,17 @@ ul.gone li code { text-decoration: line-through; }
     <text x="552" y="96" class="tl">content</text>
     <text x="552" y="114" class="tl">tool_calls</text><text x="640" y="114" class="tx">JSON</text>
     <text x="552" y="132" class="tl">tool_call_id</text>
-    <g class="n"><text x="646" y="132" class="ta">· hidden</text></g>
+    <g><text x="646" y="132" class="ta">· hidden</text></g>
     <text x="552" y="150" class="ts">created_at</text>
 
     <rect x="540" y="172" width="220" height="124" rx="6" class="k-db"/>
     <rect x="540" y="172" width="220" height="26" rx="6" class="k-db"/>
     <text x="552" y="190" class="th">models</text>
-    <text x="552" y="218" class="tl">id · session_id</text>
+    <g class="n"><text x="552" y="218" class="tl">id · project_id</text></g><g class="n"><text x="672" y="218" class="ta">· slug</text></g>
     <text x="552" y="236" class="tl">format</text><text x="608" y="236" class="tx">blend</text>
     <text x="552" y="254" class="tl">path</text><text x="592" y="254" class="tx">unique</text>
     <text x="552" y="272" class="tl">sha256 · size_bytes</text>
-    <text x="552" y="290" class="ts">created_at</text>
+    <g class="n"><text x="552" y="290" class="tl">session_id</text><text x="634" y="290" class="tx">nullable</text></g>
 
     <rect x="540" y="312" width="220" height="124" rx="6" class="k-db"/>
     <rect x="540" y="312" width="220" height="26" rx="6" class="k-db"/>
@@ -695,54 +655,58 @@ ul.gone li code { text-decoration: line-through; }
     <text x="552" y="412" class="tl">sha256 · size_bytes</text>
     <text x="552" y="430" class="ts">created_at</text>
 
-    <rect x="830" y="250" width="200" height="100" rx="6" class="box" style="stroke-dasharray:5 4"/>
-    <text x="844" y="272" class="th">data dir (disk)</text>
-    <text x="844" y="292" class="tx">models/{session_id}/</text>
-    <text x="844" y="306" class="tx">{project}-{UTC}.blend</text>
-    <text x="844" y="326" class="tx">attachments/{session_id}/</text>
-    <text x="844" y="340" class="tx">{uuid}.pdf|png|jpg</text>
+    <g class="n"><rect x="818" y="214" width="216" height="186" rx="6" class="box" style="stroke-dasharray:5 4"/>
+    <text x="832" y="236" class="th">projects/ (disk)</text>
+    <text x="832" y="256" class="tx">corbi.sqlite · settings.json</text>
+    <text x="832" y="270" class="tx">knowledge.sqlite · docs/</text>
+    <text x="832" y="290" class="tx">{id}-{slug}/</text>
+    <text x="842" y="304" class="tx">models/{slug}/</text>
+    <text x="852" y="318" class="tx">{slug}-{UTC}.blend</text>
+    <text x="842" y="332" class="tx">uploads/</text>
+    <text x="832" y="352" class="tx">attachments/{session_id}/</text>
+    <text x="842" y="366" class="tx">{uuid}.pdf|png|jpg</text>
+    <text x="832" y="386" class="tx">recovery/ · assets/</text></g>
 
     <line x1="190" y1="94" x2="248" y2="94" class="e" marker-end="url(#d-a)"/><text x="219" y="87" text-anchor="middle" class="tx">1 : n</text>
     <path d="M460 76 H495 V60 H538" class="e" marker-end="url(#d-a)"/><text x="506" y="54" class="tx">1 : n</text>
     <path d="M460 112 H505 V234 H538" class="e" marker-end="url(#d-a)"/><text x="508" y="228" class="tx">1 : n</text>
     <path d="M460 130 H515 V374 H538" class="e" marker-end="url(#d-a)"/><text x="508" y="368" class="tx">1 : n</text>
-    <path d="M760 260 H795 V290 H828" class="e d" marker-end="url(#d-a)"/><text x="777" y="254" text-anchor="middle" class="tx">path</text>
-    <path d="M760 394 H795 V330 H828" class="e d" marker-end="url(#d-a)"/><text x="777" y="410" text-anchor="middle" class="tx">path</text>
+    <path d="M760 260 H795 V312 H816" class="e d" marker-end="url(#d-a)"/><text x="777" y="254" text-anchor="middle" class="tx">path</text>
+    <g class="n"><path d="M105 146 V270 H538" class="e" marker-end="url(#d-a)"/><text x="200" y="264" class="tx">1 : n · owns</text></g>
+    <path d="M760 394 H795 V360 H816" class="e d" marker-end="url(#d-a)"/><text x="777" y="410" text-anchor="middle" class="tx">path</text>
   </svg></div>
-  <figcaption><code>chats.hidden</code> (migration <code>0005_chats_hidden</code>) marks the scene check messages: stored and reloaded for the model, skipped by the chat panel. The API now refuses to start on a database revision the code does not have, and <code>bun run db:reset</code> backs up the database, saved models and attachments before starting fresh (#143).</figcaption>
+  <figcaption>
+    <ul class="gone">
+      <li><code>models.session_id</code> as a required <code>ON DELETE CASCADE</code> key; it is now nullable and set to null when the session is deleted, so the model stays with the project</li>
+      <li><code>models/{session_id}/{project}-{UTC}.blend</code>; files are now saved at <code>{id}-{slug}/models/{slug}/{slug}-{UTC}.blend</code></li>
+    </ul>
+    A save continues the model open in Blender, whose slug is stored on the scene, and a new scene starts a new slug. Opening or closing a model keeps unsaved work in <code>recovery/</code> first. A project can have a jurisdiction, <code>uk-england</code> or <code>us</code>.</figcaption>
   </figure>
 </section>
 
-<!-- 6. CHECKS -->
+<!-- 6. RESEARCH -->
 <section>
-  <div class="sec-head"><div class="eyebrow">06 · Entirely new</div><h2>Scene checks: how Corbi checks what it built</h2></div>
+  <div class="sec-head"><div class="eyebrow">06 · Entirely new</div><h2>Looking things up</h2></div>
   <div class="notes">
-    <div class="note n-note"><h3>Tags are checked with everything else</h3><p>The tag probe inside Blender is gone. Seven tag checks now read the measured snapshot: missing or unknown tags, invalid values, a category that doesn't fit the object type, host problems, gaps between levels, and <code>building</code> set on only some objects.</p></div>
-    <div class="note n-note"><h3>Measured once, checked in Python</h3><p><code>measure_scene</code> returns a snapshot: the unit system, and for each object its tags, world-space bounds, scale and mesh stats, taken from the evaluated mesh with modifiers applied. At most 200 objects are measured, and <code>truncated</code> says when more were left out. Every check is <code>(snapshot) → findings</code>.</p></div>
-    <div class="note n-note"><h3>What is checked</h3><p><b>Units:</b> metric, one unit is one metre. <b>Meshes</b> (9 checks): unapplied scale, empty meshes, non-manifold edges, open solids, inside-out volumes, zero-area faces, loose and duplicate vertices, non-planar n-gons. <b>Tags</b> (7). <b>Building</b> (13): level against height, below ground, floating, overlapping massing, stacked copies, openings outside their host, objects outside the site, floor-to-floor height, door size, wall and slab thickness.</p></div>
-    <div class="note n-note"><h3>A finding names its fix</h3><p>Each finding carries the check's id, the object, a severity (error, warning or info) and a hint that says what to change. A finding is keyed on its check and object, so one that is only partly fixed stays the same open finding.</p></div>
-    <div class="note n-note"><h3>After every code call</h3><p><code>check_scene</code> measures the scene and sends the model one message: how many findings are open per check, the new ones first, at most 10 listed, or that nothing changed. It also lists what the call added, deleted, moved or retagged since the last measurement. The first call is compared with a baseline taken in <code>gather_info</code>.</p></div>
-    <div class="note n-note"><h3>Before a run saves</h3><p><code>verify</code> runs on a turn that called <code>execute_blender_code</code>. It measures again, and while any finding is an error it sends the errors back to the model, for at most 3 rounds and only while 5 or more steps are left. Then the run saves anyway. Findings still open are streamed to the chat and stored as an assistant message.</p></div>
-    <div class="note n-note"><h3>Changes outside the target</h3><p><code>verify</code> also compares the scene with the start of the turn. An object that was already there, was deleted, moved or retagged, and matched none of the filters the turn's code calls used is an <code>out_of_target_change</code> error. A call with no filters can touch anything, so then nothing is out of target. The architect gets one line, "Changes this turn", with counts and the first names.</p></div>
-    <div class="note n-note"><h3>Hidden from the chat, kept for the model</h3><p>The check messages are stored in <code>chats</code> with <code>hidden</code> set. Later turns load them again for the model, and the chat panel skips them. If a measurement fails, the model is told the checks could not run and the run carries on.</p></div>
-    <div class="note n-note"><h3>Scored and evaluated</h3><p>With LangSmith tracing on, a run that reaches the final check is scored on its root run: <code>tags_legal</code>, <code>integrity_errors_at_save</code>, <code>findings_raised</code>, <code>findings_fixed</code>, <code>remediation_rounds</code>. Four eval suites run the compiled graph: stored snapshots, public briefs, discuss mode, and follow-up changes. The scripted ones run in <code>bun run test</code> with no key and no Blender; the live ones are opt-in through <code>bun run eval:live</code>. CI uploads the snapshot suite on pushes to <code>main</code>.</p></div>
+    <div class="note"><h3>Regulations, looked up and cited</h3><p>Architecture documents (building regulations and reference guides, Markdown and PDF) are indexed into <code>knowledge.sqlite</code>: local embeddings in <code>sqlite-vec</code> plus a keyword index, merged by rank. Indexing is started from Settings, which also switches the tools on. <code>search_architecture_docs</code> filters by jurisdiction, kind and category, <code>list_architecture_docs</code> lists the sources, and <code>render_architecture_doc_page</code> shows a PDF page so the model can read a diagram. Both modes have them.</p></div>
+    <div class="note"><h3>A project has a jurisdiction</h3><p>A project can be set to <code>uk-england</code> or <code>us</code> in its settings. With the docs tools bound, the prompt tells the model to cite the matching standard and section, and to keep to that jurisdiction's codes.</p></div>
+    <div class="note"><h3>The site and stock models</h3><p><code>geocode_address</code> finds a place on OpenStreetMap and <code>get_site_buildings</code> returns the footprints around it in metres from that point, with heights from tags or storeys. <code>search_poly_haven_models</code> and <code>download_poly_haven_model</code> fetch free CC0 models such as trees and benches, which the model imports at real size with <code>execute_blender_code</code>. TurboSquid was dropped: it has no search or download API.</p></div>
+    <div class="note"><h3>Web search and seeing the model</h3><p><code>web_search</code> sends one query to Tavily, or Brave if only that key is set, and returns titles, links and snippets. It never fetches a page the model picks. <code>render_camera_view</code> renders a PNG from a scene camera so the model can look at what it built. Both are read-only and in both modes.</p></div>
+    <div class="note"><h3>Project files the agent can reach</h3><p>Files dropped into the project's <code>uploads/</code> folder can be listed and read. <code>list_project_models</code> lists the project's saved models, and in build mode <code>open_project_model</code> and <code>close_project_model</code> switch what Blender has open, after keeping any unsaved work in <code>recovery/</code>.</p></div>
   </div>
 </section>
 
-<!-- 7. MODES AND BRIDGE -->
+<!-- 7. SMALLER -->
 <section>
-  <div class="sec-head"><div class="eyebrow">07 · Entirely new</div><h2>Modes and the Blender bridge</h2></div>
+  <div class="sec-head"><div class="eyebrow">07 · Smaller changes</div><h2>In the chat and in the repo</h2></div>
   <div class="notes">
-    <div class="note n-note"><h3>Discuss or Build</h3><p>A switch next to the prompt box sets the mode for each session, and Build is the default. It travels as <code>mode</code> in the run request; any other value is a 422. The user picks the mode: no model call decides it (ADR-012).</p></div>
-    <div class="note n-note"><h3>A mode is one definition</h3><p><code>harness/modes.py</code> gives each mode its prompt section and the names of the tools it may use. The tools are filtered once, in <code>gather_info</code>. Discuss has no <code>verify</code> and no <code>save</code>, so it leaves no model file. Its messages are stored like any other run's, so a later build run reads what was agreed.</p></div>
-    <div class="note n-note"><h3>The official Blender add-on</h3><p>Corbi now reaches Blender through the official Blender Lab MCP add-on, pinned at 1.0.3, which needs Blender 5.1 or later. Install downloads the release, refuses it unless its sha256 matches, unpacks it into Blender's extensions folder and writes a startup script. On each Blender start the script switches off the community "MCP for Blender" add-on if it is on, enables the official one and starts its server on <code>BLENDER_MCP_PORT</code> (9876 by default). One step stays manual: Allow Online Access in Blender's preferences.</p></div>
-    <div class="note n-note"><h3>GPL code stays outside</h3><p>The add-on and the docs server are GPL-3.0-or-later. Corbi never commits, ships or imports them: they are downloaded onto the user's machine at install time, and the docs server runs as a separate program. Only the add-on's socket is used; the facade still decides which tools the model sees.</p></div>
-    <div class="note n-note"><h3>Docs search</h3><p>Install also fetches the official docs server, which holds the Blender Python API reference and the manual. The facade runs it as its own <code>uv</code> process for each call and lists <code>search_api_docs</code>, <code>get_python_api_docs</code> and <code>search_manual_docs</code> once it is installed. The prompt tells the model to look up any <code>bpy</code> name it isn't sure exists in this Blender version.</p></div>
-    <div class="note n-note"><h3>Hints on a wrong name</h3><p>When a code call fails on an operator, an operator keyword or a <code>bpy.types</code> name that doesn't exist, a read-only probe asks the running Blender for the closest real names and adds one <code>Hint:</code> line to the error. The failed code is never run again.</p></div>
-    <div class="note n-note"><h3>Detailed models, edited in place</h3><p>The system prompt now asks for a detailed model made of separate, tagged walls, slabs, openings, cores, stairs and roofs, never a single block. A follow-up edits the objects it concerns and leaves the rest as it is, without rebuilding or adding a second copy.</p></div>
+    <div class="note n-note"><h3>Clearer chat</h3><p>A failed run says why (#155). A reply shows its token count on hover (#319). The scene findings left open at the end of a run sit behind a toggle (#303). A long chat has one scrollbar again (#318), and the logo shows in the sidebar (#299).</p></div>
+    <div class="note n-note"><h3>Competition briefs</h3><p>Six real competition briefs, five in the UK, are in <code>docs/briefs/</code> with their sites, room areas and planning limits, for testing how Corbi reads a brief (#296).</p></div>
+    <div class="note n-note"><h3>Windows and other agents</h3><p><code>bun run dev</code> reads <code>apps/api/.env</code> on Windows too (#323). Antigravity and Gemini get the same pre-edit guard, skills and <code>/ticket-loop</code> as Claude Code (#289).</p></div>
   </div>
 </section>
 
 </div>
+
 </body>
 </html>
