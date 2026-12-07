@@ -113,7 +113,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </header>
 
 <!-- 1. SYSTEM -->
-<section>
+<section id="system">
   <div class="sec-head"><div class="eyebrow">01 · System</div><h2>Processes and who talks to whom</h2></div>
   <figure><div class="scroll">
   <svg viewBox="0 0 1130 575" role="img" aria-label="The browser posts a prompt to /agent/run/stream and reads the run's events from the same response; other calls are plain REST. Inside FastAPI, routes call controllers and repositories in services/; the run controller streams the LangGraph harness, which calls the LLM, loads tools through the MCP client, and saves files. The harness runs the pure checks in scene_checks/ over a measured snapshot. The MCP client spawns the corbi_server subprocess, which talks to the official Blender MCP add-on over TCP and runs the Blender docs server as its own process. The facade also reaches OpenStreetMap and Poly Haven, and the harness can call a web search provider. Repositories write SQLite; the file stores write .blend copies and uploaded attachments under the projects folder.">
@@ -276,7 +276,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </section>
 
 <!-- 2. HARNESS MODEL -->
-<section>
+<section id="harness">
   <div class="sec-head"><div class="eyebrow">02 · Harness</div><h2>The course's harness model, filled in with Corbi's parts</h2></div>
   <figure><div class="scroll">
   <svg viewBox="0 0 1250 660" role="img" aria-label="The course harness model with Corbi's parts: the user is the web app; inside the harness the agent loop is a LangGraph StateGraph, context is built by gather_info from the system prompt, scene outline, attached files and chat history, tools come from the MCP client plus local tools and a delegate tool that hands work to checked workers, guides are the system prompt with its tagging and editing rules and the tool docstrings, termination is a reply with no tool calls and no error findings, three spent fix rounds or a spent step budget, and the sensors are the scene checks after every code call and before a build saves. Tools and prompt are chosen by the run's mode. Corbi adds a run event stream and a save and persist step. Outside are the LLM, the corbi_server MCP server, Blender and the SQLite store.">
@@ -362,7 +362,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
     <text x="1135" y="335" text-anchor="middle" class="tx">Anthropic · Gemini</text>
     <text x="1135" y="351" text-anchor="middle" class="tx">bound to the tools</text>
     <rect x="1040" y="540" width="190" height="86" rx="10" class="k-db"/>
-    <text x="1135" y="567" text-anchor="middle" class="th">SQLite + data dir</text>
+    <text x="1135" y="567" text-anchor="middle" class="th">SQLite + projects/</text>
     <text x="1135" y="585" text-anchor="middle" class="tx">chats = memory</text>
     <text x="1135" y="601" text-anchor="middle" class="tx">models = saves · files</text>
     <rect x="200" y="420" width="150" height="86" rx="10" class="k-mcp"/>
@@ -409,7 +409,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </section>
 
 <!-- 3. HARNESS -->
-<section>
+<section id="graph">
   <div class="sec-head"><div class="eyebrow">03 · LangGraph</div><h2>The LangGraph graph, which is the whole state machine</h2></div>
   <p>The state machine is a LangGraph <code>StateGraph</code> compiled in <code>harness_state_machine.py</code>, and these twelve nodes are the entire graph. The nodes are small classes and functions in <code>harness/states/</code>, <code>harness/delegation.py</code> and <code>workflow/</code>. After <code>gather_info</code> the graph branches on the run's mode: <b>build</b> takes the top path, <b>discuss</b> the bottom one. Both branches can <b>delegate</b>: <code>dispatch</code> sends each assignment to its own <code>worker</code> node with LangGraph's <code>Send</code>, each worker runs a small compiled graph of its own, and <code>join_workers</code> hands their reports back to the lead. There is still no checkpointer. The run is driven by <code>astream_events</code>, and each LangGraph event is mapped to a run-stream event as it happens. Writing the chat rows happens outside the graph, after it returns. The tags show which box of the harness model each node implements.</p>
   <figure><div class="scroll">
@@ -600,7 +600,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </section>
 
 <!-- 4. DELEGATION -->
-<section>
+<section id="delegation">
   <div class="sec-head"><div class="eyebrow">04 · Delegation</div><h2>Orchestrator, workers and evaluators</h2></div>
   <p>The model that talks to the user is now a <b>lead</b>. It can answer directly, or hand independent pieces of work to <b>workers</b> through one <code>delegate</code> tool call. That is the orchestrator–workers pattern. Each worker's answer is then checked by code before the lead sees it, and a failed check goes back to the worker once with the reason. That is the evaluator–optimiser pattern, and Corbi runs it at two levels: inside each worker, and over the whole run, where <code>verify</code> sends scene errors back to the lead. The code is in <code>harness/delegation.py</code>, <code>workers.py</code>, <code>edit_worker.py</code> and <code>scene_edits.py</code>.</p>
   <figure><div class="scroll">
@@ -701,7 +701,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </section>
 
 <!-- 5. SEQUENCE -->
-<section>
+<section id="prompt">
   <div class="sec-head"><div class="eyebrow">05 · One prompt</div><h2>A build prompt from the browser to Blender and back</h2></div>
   <figure><div class="scroll">
   <svg viewBox="0 0 1010 754" role="img" aria-label="Sequence of one build run: web posts the prompt and mode to the stream endpoint; on a session's first prompt the API asks the small model for a title alongside the run; the harness streams progress, reads chats and attachments, lists tools, reads the scene outline and measures a baseline; it loops LLM and tool calls while streaming text and tool events, measuring the scene after each code call; when the model is done, verify measures again and sends errors back for up to three rounds; the harness streams the turn's changes and open findings, saves the Blender file and its row, persists chat rows, then the stream ends with finish.">
@@ -760,7 +760,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </section>
 
 <!-- 6. TAGS -->
-<section>
+<section id="tags">
   <div class="sec-head"><div class="eyebrow">06 · Tags</div><h2>How the agent finds and edits what it built</h2></div>
   <p>Every object the agent makes in Blender carries a small, fixed set of custom properties. The tags give the model a way to describe the scene and to pick out exactly the objects a follow-up prompt is about, without guessing object names. The tag set lives in <code>mcp/blender_tags.py</code>.</p>
   <div class="notes">
@@ -772,7 +772,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </section>
 
 <!-- 7. CHECKS -->
-<section>
+<section id="checks">
   <div class="sec-head"><div class="eyebrow">07 · Scene checks</div><h2>How Corbi checks what it built</h2></div>
   <p>The sensors are deterministic. One probe measures the Blender scene into plain numbers, and Python functions in <code>scene_checks/</code> read those numbers and nothing else. The checks never touch Blender, so tests run them on stored scenes with no 3D app and no live model.</p>
   <div class="notes">
@@ -788,7 +788,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </section>
 
 <!-- 8. MODES AND BRIDGE -->
-<section>
+<section id="modes">
   <div class="sec-head"><div class="eyebrow">08 · Modes, research and the Blender bridge</div><h2>Talking an idea through, looking things up, and how Corbi reaches Blender</h2></div>
   <div class="notes">
     <div class="note"><h3>Discuss or Build</h3><p>A switch next to the prompt box sets the mode for each session, and Build is the default. It travels as <code>mode</code> in the run request; any other value is a 422. The user picks the mode: no model call decides it.</p></div>
@@ -807,7 +807,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </section>
 
 <!-- 9. DATA -->
-<section>
+<section id="storage">
   <div class="sec-head"><div class="eyebrow">09 · Storage</div><h2>Five tables and a projects folder</h2></div>
   <figure><div class="scroll">
   <svg viewBox="0 0 1040 450" role="img" aria-label="projects has many sessions and owns its models; a session has many chats and many attachments and is noted on the models it saved; each models row points to a .blend file and each attachments row to an uploaded file in the projects folder. sessions.name is the session's title, and chats.hidden marks a message the model reads but the chat does not show.">
@@ -879,7 +879,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </section>
 
 <!-- 10. CHANGES -->
-<section>
+<section id="changes">
   <div class="sec-head"><div class="eyebrow">10 · Since 1 December</div><h2>What changed in the last week</h2></div>
   <p>The same diagrams with only this week's parts in colour are on the <a href="changes.html" style="color:var(--accent)">changes page</a>.</p>
   <div class="status">
