@@ -4,7 +4,7 @@ window.CorbiDeck.registerSlide({
 <div class="eyebrow">The harness</div>
 <h2>The harness, mapped to the course model</h2>
 <figure class="fig hero">
-  <svg viewBox="0 0 1240 580" role="img" aria-label="The course harness model with Corbi's parts: the user is the web app; inside the harness the agent loop is a LangGraph StateGraph, context is built by gather_info from the system prompt, scene outline, attached files and chat history, tools come from the MCP client plus local tools and a delegate tool that hands work to checked workers, guides are the system prompt with its tagging and editing rules and the tool docstrings, termination is a reply with no tool calls and no error findings, three spent fix rounds or a spent step budget, and the sensors are the scene checks after every code call and before a build saves. Corbi adds a run event stream and a save and persist step. Outside on the left are the Blender world and corbi_server MCP server; on the right are the LLM and SQLite store.">
+  <svg viewBox="0 0 1245 580" role="img" aria-label="The course harness model with Corbi's parts: the user is the web app; inside the harness the agent loop is a LangGraph StateGraph, context is built by gather_info from the system prompt, scene outline, attached files and chat history, tools come from the MCP client plus local tools and a delegate tool that hands work to checked workers, guides are the system prompt with its tagging and editing rules and the tool docstrings, termination is a reply with no tool calls and no error findings, three spent fix rounds or a spent step budget, and the sensors are the scene checks after every code call and before a build saves. Corbi adds a run event stream and a save and persist step. Outside on the left are the Blender world and corbi_server MCP server; on the right are the LLM and SQLite store.">
     <defs>
       <marker id="m-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
       <marker id="m-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-m"/></marker>
@@ -48,10 +48,12 @@ window.CorbiDeck.registerSlide({
     <text x="284" y="334" class="tx">• Subagent delegation</text>
     <text x="284" y="350" class="tx">• Read-only in discuss</text>
 
-    <rect x="495" y="272" width="200" height="94" rx="10" class="k-h" style="stroke-width:2.6"/>
-    <text x="595" y="298" text-anchor="middle" class="th">Agent loop ↻</text>
-    <text x="509" y="320" class="tx">• Plan → run tools → check</text>
-    <text x="509" y="338" class="tx">• Delegates parallel tasks</text>
+    <rect x="498" y="254" width="214" height="106" rx="10" class="k-h" style="opacity:.45"/>
+    <rect x="492" y="260" width="214" height="106" rx="10" class="k-h" style="opacity:.7"/>
+    <rect x="486" y="266" width="214" height="106" rx="10" class="k-h" style="stroke-width:2.8"/>
+    <text x="593" y="295" text-anchor="middle" class="th" style="font-size:15px;">Agent loop ↻</text>
+    <text x="502" y="320" class="tx">• Plan → run tools → check</text>
+    <text x="502" y="340" class="tx">• Delegates parallel tasks</text>
 
     <rect x="715" y="272" width="200" height="94" rx="10" class="k-h"/>
     <text x="815" y="298" text-anchor="middle" class="th">Guides</text>
@@ -91,18 +93,18 @@ window.CorbiDeck.registerSlide({
     <text x="34" y="478" class="tx">• Local subprocesses</text>
 
     <!-- outside right -->
-    <rect x="980" y="272" width="240" height="94" rx="10" class="k-mcp"/>
-    <text x="1100" y="302" text-anchor="middle" class="th">LLM</text>
+    <rect x="980" y="272" width="220" height="94" rx="10" class="k-mcp"/>
+    <text x="1090" y="302" text-anchor="middle" class="th">LLM</text>
     <text x="996" y="324" class="tx">• Anthropic · Gemini</text>
     <text x="996" y="342" class="tx">• Prompt caching enabled</text>
 
-    <rect x="980" y="408" width="240" height="94" rx="10" class="k-db"/>
-    <text x="1100" y="438" text-anchor="middle" class="th">SQLite + projects/</text>
+    <rect x="980" y="408" width="220" height="94" rx="10" class="k-db"/>
+    <text x="1090" y="438" text-anchor="middle" class="th">SQLite + projects/</text>
     <text x="996" y="460" class="tx">• Projects, chats &amp; sessions</text>
     <text x="996" y="478" class="tx">• Saved .blend versions</text>
 
     <!-- edges -->
-    <line x1="595" y1="270" x2="595" y2="234" class="e" marker-end="url(#m-a)"/>
+    <line x1="595" y1="254" x2="595" y2="234" class="e" marker-end="url(#m-a)"/>
     <line x1="370" y1="270" x2="370" y2="234" class="e-m d" marker-end="url(#m-m)"/>
     <line x1="470" y1="185" x2="493" y2="185" class="e-m d"/>
     <path d="M370 232 V252 H775 V234" class="e-m d" marker-end="url(#m-m)"/>
@@ -110,18 +112,18 @@ window.CorbiDeck.registerSlide({
 
     <line x1="370" y1="368" x2="370" y2="406" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
     <text x="380" y="392" class="tx">calls</text>
-    <line x1="493" y1="319" x2="472" y2="319" class="e" marker-end="url(#m-a)"/>
-    <line x1="595" y1="366" x2="595" y2="406" class="e" marker-end="url(#m-a)"/>
+    <line x1="484" y1="319" x2="472" y2="319" class="e" marker-end="url(#m-a)"/>
+    <line x1="595" y1="372" x2="595" y2="406" class="e" marker-end="url(#m-a)"/>
     <line x1="695" y1="455" x2="713" y2="455" class="e" marker-end="url(#m-a)"/>
     <line x1="815" y1="272" x2="815" y2="234" class="e" marker-end="url(#m-a)"/>
     <text x="823" y="256" class="tx">rules</text>
-    <path d="M695 296 H705 V208 H713" class="e" marker-end="url(#m-a)"/>
+    <path d="M695 296 H706 V208 H713" class="e" marker-end="url(#m-a)"/>
 
-    <line x1="695" y1="335" x2="978" y2="335" class="e" marker-end="url(#m-a)"/>
-    <line x1="978" y1="305" x2="697" y2="305" class="e" marker-end="url(#m-a)"/>
+    <path d="M660 372 V384 H960 V335 H978" class="e" marker-end="url(#m-a)"/>
+    <path d="M978 305 H948 V396 H640 V374" class="e" marker-end="url(#m-a)"/>
 
-    <path d="M1100 408 V185 H917" class="e" marker-end="url(#m-a)"/>
-    <text x="1108" y="248" class="tx">chat history</text>
+    <path d="M1200 455 H1224 V185 H917" class="e" marker-end="url(#m-a)"/>
+    <text x="1080" y="177" text-anchor="middle" class="tx">chat history</text>
     <line x1="915" y1="455" x2="978" y2="455" class="e" marker-end="url(#m-a)"/>
     <text x="946" y="447" text-anchor="middle" class="tx">writes</text>
 
