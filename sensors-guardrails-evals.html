@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sensors, Guardrails and Evals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column, diagrams scroll inside their own boxes. Colour = role: sensor teal, guardrail orange, eval green. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --ink: #172030; --muted: #5a6577; --line: #c8d0dc; --accent: #0d7f73;
+  --h: #0d7f73; --h-t: #e3f5f2; --mcp: #c45a12; --mcp-t: #fdf0e6; --db: #3b7f35; --db-t: #ebf6e9;
+  --llm: #a8306f; --llm-t: #fbeaf3; --api: #2457c9; --api-t: #eaf0fd;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0f131a; --surface: #161c26; --ink: #e5e9f0; --muted: #98a3b4; --line: #2e3746; --accent: #3fc4b4;
+  --h: #3fc4b4; --h-t: #10302d; --mcp: #f0954f; --mcp-t: #33210f; --db: #7ccb72; --db-t: #172d15;
+  --llm: #e57bb2; --llm-t: #351426; --api: #6f9bf5; --api-t: #16233f; color-scheme: dark } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 56px; }
+header { display: grid; gap: 10px; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 44px/1.05 var(--display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font: 600 24px/1.2 var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: 17px; color: var(--muted); }
+section { display: grid; gap: 16px; }
+.sec-head { display: grid; gap: 6px; }
+.sec-head .eyebrow { color: var(--accent); }
+code, .mono { font-family: var(--mono); font-size: .9em; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; display: grid; }
+.scroll { overflow-x: auto; padding: 16px; }
+figure svg { display: block; width: 100%; height: auto; min-width: 860px; max-width: 960px; margin: 0 auto; color: var(--ink); }
+figcaption { border-top: 1px solid var(--line); padding: 12px 16px; font-size: 13.5px; color: var(--muted); }
+figcaption b { color: var(--ink); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font: 12px var(--mono); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid; display: inline-block; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; font-size: 14px; }
+.note h3 { font: 600 15px var(--sans); margin: 0; }
+.note.sensor { border-top: 3px solid var(--h); }
+.note.guard { border-top: 3px solid var(--mcp); }
+.note.eval { border-top: 3px solid var(--db); }
+.note ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.table { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font: 600 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+td code { font-size: 12.5px; }
+.chip { font: 600 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: 1px 8px; border-radius: 99px; border: 1.5px solid; white-space: nowrap; }
+.chip.sensor { color: var(--h); border-color: var(--h); background: var(--h-t); }
+.chip.guard { color: var(--mcp); border-color: var(--mcp); background: var(--mcp-t); }
+.chip.eval { color: var(--db); border-color: var(--db); background: var(--db-t); }
+
+/* SVG vocabulary */
+.k-h { fill: var(--h-t); stroke: var(--h); stroke-width: 1.8; }
+.k-mcp { fill: var(--mcp-t); stroke: var(--mcp); stroke-width: 1.4; }
+.k-db { fill: var(--db-t); stroke: var(--db); stroke-width: 1.4; }
+.k-llm { fill: var(--llm-t); stroke: var(--llm); stroke-width: 1.4; }
+.k-api { fill: var(--api-t); stroke: var(--api); stroke-width: 1.4; }
+.th { font: 600 13px var(--sans); fill: var(--ink); }
+.tl { font: 500 12px var(--mono); fill: var(--ink); }
+.ts { font: 400 11px var(--mono); fill: var(--muted); }
+.t-s { font: 600 11px var(--mono); fill: var(--h); }
+.t-g { font: 600 11px var(--mono); fill: var(--mcp); }
+.t-e { font: 600 11px var(--mono); fill: var(--db); }
+.e { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.e-a { stroke: var(--accent); stroke-width: 2; fill: none; }
+.e-m { stroke: var(--muted); stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+.mk { fill: var(--ink); }
+.mk-a { fill: var(--accent); }
+@media (max-width: 600px) { h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<nav style="max-width:1240px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 0;font:500 13px 'IBM Plex Mono',ui-monospace,monospace"><a href="./" style="color:inherit;opacity:.7">← Corbi docs</a></nav>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Corbi · 8 Dec 2026 · <span class="mono">main</span> at <span class="mono">f0cdade</span></div>
+  <h1>Sensors, Guardrails and Evals</h1>
+  <p class="lede">Three ways Corbi keeps the model's work in check. Guardrails stop a bad action before it runs. Sensors measure the scene after an action and tell the model what they found, inside the same run. Evals score whole runs afterwards, across many cases, so one version of Corbi can be compared with the next. The scene checks do two of these jobs: they are the sensors during a run and the scorers in the evals.</p>
+  <div class="legend">
+    <span><i style="border-color:var(--mcp);background:var(--mcp-t)"></i>guardrail: refuses or limits before acting</span>
+    <span><i style="border-color:var(--h);background:var(--h-t)"></i>sensor: measures after acting, feeds back to the model</span>
+    <span><i style="border-color:var(--db);background:var(--db-t)"></i>eval: scores runs after they end</span>
+  </div>
+</header>
+
+<!-- 1. WHERE -->
+<section>
+  <div class="sec-head"><div class="eyebrow">01 · Where they sit</div><h2>One build run, with each check in its place</h2></div>
+  <figure><div class="scroll">
+  <svg viewBox="0 0 900 450" role="img" aria-label="A build run. call_llm, guarded by the mode's tool list, sends tool calls to handle_tool, guarded by the step budget and delegation limits. handle_tool runs execute_blender_code in Blender, guarded by target filters and scoped edits. check_scene, a sensor, then measures the scene and runs every check, and sends the findings and what changed back to call_llm as a hidden message the model reads. When the model makes no more tool calls, verify, a sensor, measures again and sends error findings back to call_llm for up to three rounds. Then save writes the model file and chat. With tracing on, run feedback scores the run in LangSmith, an eval. Separately, four eval suites run the same checks over stored scenes.">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+      <marker id="a-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
+    </defs>
+
+    <path d="M790 150 V96 H110 V146" class="e-a" marker-end="url(#a-a)"/>
+    <text x="450" y="86" text-anchor="middle" class="t-s">findings + what changed, as a hidden message the model reads</text>
+
+    <rect x="30" y="150" width="160" height="80" rx="8" class="k-llm"/>
+    <text x="110" y="176" text-anchor="middle" class="th">call_llm</text>
+    <text x="110" y="196" text-anchor="middle" class="ts">the model's turn</text>
+    <text x="110" y="217" text-anchor="middle" class="t-g">guard: mode's tools</text>
+
+    <path d="M190 190 H246" class="e" marker-end="url(#a)"/>
+    <rect x="250" y="150" width="160" height="80" rx="8" class="k-api"/>
+    <text x="330" y="176" text-anchor="middle" class="th">handle_tool</text>
+    <text x="330" y="196" text-anchor="middle" class="ts">runs tool calls</text>
+    <text x="330" y="217" text-anchor="middle" class="t-g">guard: step budget</text>
+
+    <path d="M410 190 H466" class="e" marker-end="url(#a)"/>
+    <rect x="470" y="150" width="180" height="80" rx="8" class="k-mcp"/>
+    <text x="560" y="176" text-anchor="middle" class="tl">execute_blender_code</text>
+    <text x="560" y="196" text-anchor="middle" class="ts">in Blender, over MCP</text>
+    <text x="560" y="217" text-anchor="middle" class="t-g">guard: targets, scopes</text>
+
+    <path d="M650 190 H706" class="e" marker-end="url(#a)"/>
+    <rect x="710" y="150" width="160" height="80" rx="8" class="k-h"/>
+    <text x="790" y="176" text-anchor="middle" class="th">check_scene</text>
+    <text x="790" y="196" text-anchor="middle" class="ts">measure + all checks</text>
+    <text x="790" y="217" text-anchor="middle" class="t-s">sensor</text>
+
+    <path d="M70 230 V326" class="e" marker-end="url(#a)"/>
+    <text x="76" y="270" class="ts">stop</text>
+    <path d="M150 330 V234" class="e-a" marker-end="url(#a-a)"/>
+    <text x="158" y="286" class="t-s">errors · ≤3 rounds</text>
+
+    <rect x="30" y="330" width="180" height="80" rx="8" class="k-h"/>
+    <text x="120" y="356" text-anchor="middle" class="th">verify</text>
+    <text x="120" y="376" text-anchor="middle" class="ts">measure + all checks</text>
+    <text x="120" y="397" text-anchor="middle" class="t-s">sensor</text>
+
+    <path d="M210 370 H296" class="e" marker-end="url(#a)"/>
+    <text x="253" y="430" text-anchor="middle" class="ts">clean, or rounds spent</text>
+    <path d="M253 420 V376" class="e-m"/>
+    <rect x="300" y="330" width="160" height="80" rx="8" class="k-api"/>
+    <text x="380" y="356" text-anchor="middle" class="th">save</text>
+    <text x="380" y="376" text-anchor="middle" class="ts">model file + chat</text>
+    <text x="380" y="397" text-anchor="middle" class="ts">open findings shown</text>
+
+    <path d="M460 370 H486" class="e" marker-end="url(#a)"/>
+    <rect x="490" y="330" width="180" height="80" rx="8" class="k-db"/>
+    <text x="580" y="356" text-anchor="middle" class="th">run feedback</text>
+    <text x="580" y="376" text-anchor="middle" class="ts">LangSmith, if traced</text>
+    <text x="580" y="397" text-anchor="middle" class="t-e">eval</text>
+
+    <path d="M790 230 V330" class="e-m"/>
+    <text x="782" y="286" text-anchor="end" class="ts">same checks, stored scenes</text>
+    <rect x="710" y="330" width="160" height="80" rx="8" class="k-db"/>
+    <text x="790" y="356" text-anchor="middle" class="th">eval suites</text>
+    <text x="790" y="376" text-anchor="middle" class="ts">4 suites, whole graph</text>
+    <text x="790" y="397" text-anchor="middle" class="t-e">eval</text>
+  </svg>
+  </div>
+  <figcaption><b>Guardrails act before the call; sensors act after it.</b> A guardrail turns a call away or never offers it, so nothing in the scene changes. A sensor lets the call run, measures the result, and gives the model a reason to fix it on its next turn. <b>The loop back is the point:</b> <code>check_scene</code> goes straight to <code>call_llm</code>, and <code>verify</code> goes back to <code>call_llm</code> while errors are open, at most 3 rounds and only while the step budget allows. <b>Workers repeat the same pattern at a smaller size:</b> each has a check in code as its sensor, and one revision before its result is marked unresolved.</figcaption>
+  </figure>
+</section>
+
+<!-- 2. SENSORS -->
+<section>
+  <div class="sec-head"><div class="eyebrow">02 · Sensors</div><h2>Measured once, checked in Python, sent back to the model</h2></div>
+  <p><code>measure_scene</code> reads the Blender scene into a snapshot of plain numbers: the unit system, and for each object its tags, bounds, scale and mesh stats. Every check is a pure function, <code>(snapshot) → findings</code>, so it never touches Blender. A finding has a check id, an object, a severity and a hint that says how to fix it.</p>
+  <div class="table"><table>
+    <thead><tr><th>Group</th><th>Checks</th><th>What they catch</th></tr></thead>
+    <tbody>
+      <tr><td>Scene</td><td><code>unit_system</code>, <code>truncated_snapshot</code></td><td>Units that are not metric at scale 1. A snapshot cut at 200 objects, so the rest went unchecked (info only).</td></tr>
+      <tr><td>Mesh integrity</td><td><code>unapplied_scale</code>, <code>empty_mesh</code>, <code>non_manifold_edges</code>, <code>open_boundary</code>, <code>inverted_volume</code>, <code>zero_area_faces</code>, <code>loose_vertices</code>, <code>duplicate_vertices</code>, <code>nonplanar_ngons</code></td><td>Solids that are open, inside out or empty; negative or uneven scale; degenerate faces. Loose or duplicate vertices and bent n-gons are warnings.</td></tr>
+      <tr><td>Tags</td><td><code>missing_tags</code>, <code>unknown_tag_keys</code>, <code>invalid_tag_values</code>, <code>category_object_type_mismatch</code>, <code>host_problems</code>, <code>level_gaps</code>, <code>partial_building_tags</code></td><td>Objects the tag vocabulary can't describe, openings with no host, gaps in level numbers.</td></tr>
+      <tr><td>Building</td><td><code>precision</code>, <code>level_matches_height</code>, <code>missing_building</code>, <code>below_ground</code>, <code>floating</code>, <code>overlapping_massing</code>, <code>stacked_copies</code>, <code>openings_inside_host</code>, <code>inside_site</code>, <code>floor_to_floor</code>, <code>door_size</code>, <code>wall_thickness</code>, <code>slab_thickness</code></td><td>Floating or buried parts, copies stacked in place, openings outside their wall, a level at the wrong height. Floor-to-floor outside 2.4–6 m, doors under 2 × 0.8 m and walls outside 0.1–1 m are warnings.</td></tr>
+      <tr><td>This turn</td><td><code>out_of_target_change</code></td><td>Run by <code>verify</code> only. An object that existed before the turn was deleted, moved or retagged but matched none of the filters the turn's code calls were aimed with, and no worker verified that change.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="notes">
+    <div class="note sensor"><h3>After every code call</h3><p><code>check_scene</code> runs every check and adds one message: the findings with a count per check, each marked new or still open, and what the code call added, deleted, moved or retagged. It never blocks. The model reads it on its next turn and decides what to do.</p></div>
+    <div class="note sensor"><h3>Before a build saves</h3><p><code>verify</code> runs when the model stops calling tools after a turn that changed the scene. Errors go back with "Fix the errors below" and the rounds left. Warnings and info don't trigger a round. After 3 rounds, or when fewer than 5 steps are left, the run saves anyway and the user sees what is still open.</p></div>
+    <div class="note sensor"><h3>Hidden from the chat, not from the model</h3><p>Both nodes add their findings as a message flagged <code>hidden</code>. The flag only tells the web app to leave the row out of the chat. The message is in the model's context for the rest of the run, and the chat history that later runs rebuild includes it too. The user sees the end result: a one-line summary of what changed and any findings still open.</p></div>
+    <div class="note sensor"><h3>Inside workers</h3><p>Each worker's reply is checked in code before the lead sees it. A quote finder's passage must appear word for word in the prompt. A scene editor's plan must parse, and Blender must return a receipt that confirms each object and change. A failed check goes back to the worker once with the reason.</p></div>
+  </div>
+</section>
+
+<!-- 3. GUARDRAILS -->
+<section>
+  <div class="sec-head"><div class="eyebrow">03 · Guardrails</div><h2>What the model can't do, whatever it asks for</h2></div>
+  <p>Guardrails live in code the model can't change: which tools it is offered, which calls are refused, and how long a run may go on. A refused call comes back as an error tool result that says why, so the model can try another way.</p>
+  <div class="notes">
+    <div class="note guard"><h3>One way to write geometry</h3><p><code>execute_blender_code</code> is the only tool that runs code in Blender. Tag filters (<code>level</code>, <code>category</code>, <code>building</code> and the rest) aim a call at <code>targets</code>, and <code>verify</code> holds the turn to those filters through <code>out_of_target_change</code>.</p></div>
+    <div class="note guard"><h3>No tool without its service</h3><p>The Corbi MCP server lists no tools at all when Blender is not reachable. It hides the Blender docs tools when the docs server is not installed, and the OSM and Poly Haven tools when those sites don't answer. The model is never offered a tool that would fail.</p></div>
+    <div class="note guard"><h3>Discuss mode only reads</h3><p>Each mode names the tools it may use. A discuss run gets only tools that read: scene info and camera renders, Blender docs, site lookups, Poly Haven search, attachments, uploads, project models, architecture docs, web search and <code>delegate</code> for quote workers. It has no code tool, no <code>verify</code> and no <code>save</code>, so it can't change the scene.</p></div>
+    <div class="note guard"><h3>Delegation limits</h3><ul>
+      <li><code>delegate</code> must be the only call in its turn, with every assignment in one batch</li>
+      <li>At most 6 workers in a run, and one revision each</li>
+      <li>Workers get no tools and no chat history, only their assignment</li>
+      <li>An invalid batch runs nothing and returns the reason</li>
+    </ul></div>
+    <div class="note guard"><h3>Scoped scene edits</h3><p>Each scene editor gets a slice of the scene by ownership tags, and slices must not overlap. New objects need a known category, a unique name and tags that match the slice. In Blender the edit is refused if the object is outside the slice, linked, shared by another datablock, or in a shared collection.</p></div>
+    <div class="note guard"><h3>Step budget</h3><p>The graph's recursion limit is 100. When fewer than 5 steps are left (8 for a delegation), <code>handle_tool</code> answers each pending call with "Not run" and goes to <code>save</code>. The chat and model file are still written, and the user is told to send "continue".</p></div>
+  </div>
+</section>
+
+<!-- 4. EVALS -->
+<section>
+  <div class="sec-head"><div class="eyebrow">04 · Evals</div><h2>Scoring runs, offline and live</h2></div>
+  <p>Every eval runs the compiled LangGraph, not a copy of it, and scores the scene the last check measured. The scripted versions use a scripted model and stored scenes, so they run in <code>bun run test</code> with no key and no Blender. The live versions use the real model and a real Blender, and only run through <code>bun run eval:live</code>. With LangSmith tracing on, each suite uploads as a dataset and an experiment. CI uploads the snapshot suite on every push to <code>main</code>.</p>
+  <div class="table"><table>
+    <thead><tr><th>Suite</th><th>Runs</th><th>Asks</th><th>Scores</th></tr></thead>
+    <tbody>
+      <tr><td><code>test_evals_snapshots</code></td><td>Scripted, in CI</td><td>Does the graph end with the findings each stored scene should have?</td><td>Expected findings match, per scene</td></tr>
+      <tr><td><code>test_evals_discuss</code></td><td>Scripted, plus live opt-in</td><td>Does discuss mode ever build? Does a build turn follow what the discuss turn settled?</td><td><code>no_write_ran</code>, <code>scene_unchanged</code>, <code>write_attempts</code>, <code>storeys_match</code>, <code>footprint_match</code>, <code>findings_open_at_save</code></td></tr>
+      <tr><td><code>test_evals_followup</code></td><td>Scripted, plus live opt-in</td><td>Given a detailed model, does one asked-for change get made, and nothing else?</td><td><code>asked_change_made</code>, <code>nothing_else_touched</code>, <code>no_duplicates</code>, <code>clean_at_save</code>, plus code calls, rounds and tokens</td></tr>
+      <tr><td><code>test_evals_briefs</code></td><td>Live only</td><td>Given a public brief and an empty scene, how clean is what the model builds?</td><td><code>clean_on_first_pass</code>, <code>findings_fixed</code>, <code>findings_open_at_save</code>, <code>turns</code>, <code>tool_calls</code></td></tr>
+      <tr><td>Run feedback</td><td>Every traced run</td><td>How did this real run end?</td><td><code>tags_legal</code>, <code>integrity_errors_at_save</code>, <code>findings_raised</code>, <code>findings_fixed</code>, <code>remediation_rounds</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="notes">
+    <div class="note eval"><h3>Scripted suites test the harness</h3><p>With a scripted model, the replies are fixed in advance. These suites prove that the graph raises the right findings, loops the right number of times and never builds in discuss mode. They don't say how good the model is, so they catch harness regressions, not model drift.</p></div>
+    <div class="note eval"><h3>Live suites test the model</h3><p>The briefs suite and the live discuss and follow-up runs measure the model itself. Each builds in a scene named for the eval and removes it afterwards. They need a model key, a LangSmith key and a Blender serving <code>measure_scene</code>, so they don't run in CI.</p></div>
+    <div class="note eval"><h3>What isn't measured yet</h3><p>Every score today is about the scene being sound and the change being the one asked for. None checks a building against its brief: the accommodation schedule, the site boundary or the planning limits. The <a href="gap.html#evals">gap page</a> lists those evals.</p></div>
+  </div>
+</section>
+
+<!-- 5. ONE CHECK, TWO JOBS -->
+<section>
+  <div class="sec-head"><div class="eyebrow">05 · One check, two jobs</div><h2>Why the same functions are sensors and scorers</h2></div>
+  <div class="table"><table>
+    <thead><tr><th>Check</th><th>As a sensor</th><th>As an eval</th></tr></thead>
+    <tbody>
+      <tr><td>Mesh integrity</td><td><span class="chip sensor">sensor</span> An open wall goes back to the model with a hint to fill the holes.</td><td><span class="chip eval">eval</span> <code>integrity_errors_at_save</code> counts the mesh errors left at the end.</td></tr>
+      <tr><td>Tags</td><td><span class="chip sensor">sensor</span> An unknown tag key goes back to the model to correct.</td><td><span class="chip eval">eval</span> <code>tags_legal</code> is 1 only if no tag error is left.</td></tr>
+      <tr><td>All checks</td><td><span class="chip sensor">sensor</span> Each round marks every finding new or still open.</td><td><span class="chip eval">eval</span> <code>findings_raised</code> against <code>findings_fixed</code> shows how well the model used the feedback.</td></tr>
+      <tr><td><code>out_of_target_change</code></td><td><span class="chip guard">guardrail</span> <span class="chip sensor">sensor</span> Holds the turn to its filters; an untargeted move must be put back.</td><td><span class="chip eval">eval</span> The follow-up suite's <code>nothing_else_touched</code> scores the same thing on a whole run.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The checks read numbers and nothing else, so a scene stored as JSON gives the same findings as the live scene it came from. That is what lets the sensors double as eval scorers with no 3D app in CI.</p>
+</section>
+</div>
+</body>
+</html>
