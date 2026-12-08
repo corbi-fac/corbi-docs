@@ -135,6 +135,9 @@ window.CorbiDeck.registerSlide({
     <text x="1056" y="306" class="s-tl">Evals</text>
     <text x="1056" y="328" class="s-ts">❌ Hand-off evals</text>
   </svg>
-  <a class="more corner-b" href="gap.html#harness">The plan in detail →</a>
-</figure>`,
+</figure>
+<div class="row" style="justify-content:space-between; align-items:center;">
+  <span class="muted" style="font:500 14px var(--mono);">✅ Implemented &nbsp;·&nbsp; ❌ Planned</span>
+  <a class="more" href="gap.html#harness">The plan in detail →</a>
+</div>`,
 });
