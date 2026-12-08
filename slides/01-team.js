@@ -34,22 +34,40 @@ window.CorbiDeck.registerSlide({
       </ul>
     </div>
   </div>
-  <div class="card" style="font-size:clamp(13.5px, 1.15vw, 17px); line-height:1.45; padding:16px 20px;">
-    <h3>Tools</h3>
-    <ul style="gap:6px;">
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">execute_blender_code</b> — run Python to build &amp; edit 3D geometry</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">get_scene_info / find_objects / measure_scene</b> — inspect &amp; measure scene</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">render_camera_view</b> — render camera views for self-reflection</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">save_file</b> — save the active <code>.blend</code> model</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">search_api_docs / get_python_api_docs / search_manual_docs</b> — Blender docs lookup</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">geocode_address / get_site_buildings</b> — site location &amp; OSM footprints</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">search_poly_haven_models / download_poly_haven_model</b> — 3D asset library</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">search_architecture_docs / list_* / render_*_page</b> — Building Regs RAG</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">read_attachment / list_project_uploads / read_project_upload</b> — briefs &amp; files</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">list_project_models / open_project_model / close_project_model</b> — model switcher</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">web_search</b> — live web lookup</li>
-      <li><b class="mono" style="font-size:1.14em; font-weight:700;">delegate</b> — dispatch subagent workers</li>
-    </ul>
+  <div class="card" style="font-size:clamp(13px, 1.1vw, 16px); line-height:1.4; padding:16px 20px; display:grid; gap:10px;">
+    <h3 style="margin:0;">Tools</h3>
+    <div>
+      <div class="eyebrow" style="margin-bottom:4px;">Blender</div>
+      <ul style="gap:4px;">
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">execute_blender_code</b> — run Python to build &amp; edit 3D geometry</li>
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">get_scene_info / find_objects / measure_scene</b> — inspect &amp; measure scene</li>
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">render_camera_view</b> — render camera views for self-reflection</li>
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">save_file</b> — save the active <code>.blend</code> model</li>
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">search_api_docs / get_python_api_docs / search_manual_docs</b> — Blender docs lookup</li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:4px;">Knowledge &amp; Files</div>
+      <ul style="gap:4px;">
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">search_architecture_docs / list_* / render_*_page</b> — Building Regs RAG</li>
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">read_attachment / list_project_uploads / read_project_upload</b> — briefs &amp; files</li>
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">list_project_models / open_project_model / close_project_model</b> — model switcher</li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:4px;">External</div>
+      <ul style="gap:4px;">
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">geocode_address / get_site_buildings</b> — site location &amp; OSM footprints</li>
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">search_poly_haven_models / download_poly_haven_model</b> — 3D asset library</li>
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">web_search</b> — live web lookup</li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:4px;">Harness</div>
+      <ul style="gap:4px;">
+        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">delegate</b> — dispatch subagent workers</li>
+      </ul>
+    </div>
   </div>
 </div>`,
 });
