@@ -4,7 +4,7 @@ window.CorbiDeck.registerSlide({
 <div class="eyebrow">2 / 3 · Architecture</div>
 <h2>The Harness</h2>
 <figure class="fig hero">
-  <svg viewBox="0 0 1220 560" role="img" aria-label="LangGraph state machine: Start run, then Gather context, which branches on the run's mode. In build mode Call LLM loops with Run tools; after a code call Run tools goes to Check scene, which runs scene sensors and returns findings to Call LLM. When Run tools has a delegate batch it goes to Dispatch, Workers, and Join workers. After delegated edits Join workers goes to Check scene. When Call LLM returns no tool calls, Verify scene runs the final sensor check and sends errors back to Call LLM for up to three rounds, then Save model, then END. If the step limit is hit, Run tools goes straight to Save model. In discuss mode Discuss LLM loops with Read tools and ends without Verify scene or Save model. After the graph returns, Persist chats saves the message history on both branches.">
+  <svg viewBox="0 0 1220 560" role="img" aria-label="LangGraph state machine: Start run, then Gather context, which branches on the run's mode. In build mode Builder LLM loops with Run tools; after a code call Run tools goes to Check scene, which runs scene sensors and returns findings to Builder LLM. When Run tools has a delegate batch it goes to Dispatch, Workers, and Join workers. After delegated edits Join workers goes to Check scene. When Builder LLM returns no tool calls, Verify scene runs the final sensor check and sends errors back to Builder LLM for up to three rounds, then Save model, then END. If the step limit is hit, Run tools goes straight to Save model. In discuss mode Discuss LLM loops with Read tools and ends without Verify scene or Save model. After the graph returns, Persist chats saves the message history on both branches.">
     <defs>
       <marker id="h-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
       <marker id="h-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk-a"/></marker>
@@ -26,7 +26,7 @@ window.CorbiDeck.registerSlide({
     <line x1="419" y1="59" x2="466" y2="59" class="e" marker-end="url(#h-a)"/>
     <text x="442" y="50" text-anchor="middle" class="ta">build</text>
     <rect x="468" y="24" width="160" height="70" rx="10" class="k-h"/>
-    <text x="548" y="53" text-anchor="middle" class="th">Call LLM</text>
+    <text x="548" y="53" text-anchor="middle" class="th">Builder LLM</text>
     <text x="548" y="73" text-anchor="middle" class="tx">Plan or reply</text>
 
     <line x1="628" y1="45" x2="722" y2="45" class="e" marker-end="url(#h-a)"/>
