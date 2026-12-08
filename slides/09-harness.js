@@ -28,78 +28,78 @@ window.CorbiDeck.registerSlide({
     <!-- row 1 -->
     <rect x="270" y="138" width="200" height="94" rx="10" class="k-h"/>
     <text x="370" y="164" text-anchor="middle" class="th">Sensors</text>
-    <text x="370" y="186" text-anchor="middle" class="tx">Check tags, mesh &amp; height</text>
-    <text x="370" y="204" text-anchor="middle" class="tx">After edits &amp; before save</text>
+    <text x="284" y="186" class="tx">• Check tags, mesh &amp; height</text>
+    <text x="284" y="204" class="tx">• After edits &amp; before save</text>
 
     <rect x="495" y="138" width="200" height="94" rx="10" class="k-api"/>
     <text x="595" y="164" text-anchor="middle" class="th">Run event stream</text>
-    <text x="595" y="186" text-anchor="middle" class="tx">Live progress &amp; tool status</text>
-    <text x="595" y="204" text-anchor="middle" class="tx">Streamed to the web UI</text>
+    <text x="509" y="186" class="tx">• Live progress &amp; tools</text>
+    <text x="509" y="204" class="tx">• Streamed to the web UI</text>
 
     <rect x="715" y="138" width="200" height="94" rx="10" class="k-h"/>
     <text x="815" y="164" text-anchor="middle" class="th">Context</text>
-    <text x="815" y="186" text-anchor="middle" class="tx">Chat history + scene outline</text>
-    <text x="815" y="204" text-anchor="middle" class="tx">Attached briefs &amp; images</text>
+    <text x="729" y="186" class="tx">• Chats + scene outline</text>
+    <text x="729" y="204" class="tx">• Attached briefs &amp; images</text>
 
     <!-- row 2 -->
     <rect x="270" y="272" width="200" height="94" rx="10" class="k-h"/>
     <text x="370" y="298" text-anchor="middle" class="th">Tools</text>
-    <text x="370" y="318" text-anchor="middle" class="tx">Blender, RAG, web &amp; map</text>
-    <text x="370" y="334" text-anchor="middle" class="tx">Subagent delegation</text>
-    <text x="370" y="350" text-anchor="middle" class="tx">(Read-only in discuss)</text>
+    <text x="284" y="318" class="tx">• Blender, RAG, web &amp; map</text>
+    <text x="284" y="334" class="tx">• Subagent delegation</text>
+    <text x="284" y="350" class="tx">• Read-only in discuss</text>
 
     <rect x="495" y="272" width="200" height="94" rx="10" class="k-h" style="stroke-width:2.6"/>
     <text x="595" y="298" text-anchor="middle" class="th">Agent loop ↻</text>
-    <text x="595" y="320" text-anchor="middle" class="tx">Plan → run tools → check</text>
-    <text x="595" y="338" text-anchor="middle" class="tx">Delegates parallel tasks</text>
+    <text x="509" y="320" class="tx">• Plan → run tools → check</text>
+    <text x="509" y="338" class="tx">• Delegates parallel tasks</text>
 
     <rect x="715" y="272" width="200" height="94" rx="10" class="k-h"/>
     <text x="815" y="298" text-anchor="middle" class="th">Guides</text>
-    <text x="815" y="320" text-anchor="middle" class="tx">Architecture &amp; tag rules</text>
-    <text x="815" y="338" text-anchor="middle" class="tx">Mode prompt &amp; tool docs</text>
+    <text x="729" y="320" class="tx">• Architecture &amp; tag rules</text>
+    <text x="729" y="338" class="tx">• Mode prompt &amp; tool docs</text>
 
     <!-- row 3 -->
     <rect x="282" y="396" width="200" height="94" rx="10" class="k-h" style="opacity:.45"/>
     <rect x="276" y="402" width="200" height="94" rx="10" class="k-h" style="opacity:.7"/>
     <rect x="270" y="408" width="200" height="94" rx="10" class="k-h" style="stroke-width:2.4"/>
     <text x="370" y="434" text-anchor="middle" class="th">MCP clients</text>
-    <text x="370" y="456" text-anchor="middle" class="tx">Connects 3D &amp; site tools</text>
-    <text x="370" y="474" text-anchor="middle" class="tx">Hides unavailable tools</text>
+    <text x="284" y="456" class="tx">• Connects 3D &amp; site tools</text>
+    <text x="284" y="474" class="tx">• Hides unavailable tools</text>
 
     <rect x="495" y="408" width="200" height="106" rx="10" class="k-h"/>
     <text x="595" y="434" text-anchor="middle" class="th">Termination</text>
-    <text x="595" y="456" text-anchor="middle" class="tx">Done when checks pass,</text>
-    <text x="595" y="474" text-anchor="middle" class="tx">after 3 fix rounds,</text>
-    <text x="595" y="492" text-anchor="middle" class="tx">or at 100-step limit</text>
+    <text x="509" y="456" class="tx">• Checks pass</text>
+    <text x="509" y="474" class="tx">• After 3 fix rounds</text>
+    <text x="509" y="492" class="tx">• Or at 100-step limit</text>
 
     <rect x="715" y="408" width="200" height="94" rx="10" class="k-api"/>
     <text x="815" y="434" text-anchor="middle" class="th">Save + persist</text>
-    <text x="815" y="456" text-anchor="middle" class="tx">Saves .blend model</text>
-    <text x="815" y="474" text-anchor="middle" class="tx">&amp; stores chat history</text>
+    <text x="729" y="456" class="tx">• Saves .blend model</text>
+    <text x="729" y="474" class="tx">• Stores chat history</text>
 
     <!-- outside left -->
     <rect x="20" y="210" width="180" height="94" rx="10" class="box" style="stroke-dasharray:5 4"/>
     <text x="110" y="240" text-anchor="middle" class="th">3D World (Blender)</text>
-    <text x="110" y="262" text-anchor="middle" class="tx">Live 3D scene</text>
-    <text x="110" y="280" text-anchor="middle" class="tx">Authored via Python</text>
+    <text x="34" y="262" class="tx">• Live 3D scene</text>
+    <text x="34" y="280" class="tx">• Authored via Python</text>
 
     <rect x="32" y="396" width="180" height="94" rx="10" class="k-mcp" style="opacity:.45"/>
     <rect x="26" y="402" width="180" height="94" rx="10" class="k-mcp" style="opacity:.7"/>
     <rect x="20" y="408" width="180" height="94" rx="10" class="k-mcp" style="stroke-width:2.4"/>
     <text x="110" y="438" text-anchor="middle" class="th">MCP servers</text>
-    <text x="110" y="460" text-anchor="middle" class="tx">Runs Blender &amp; OSM tools</text>
-    <text x="110" y="478" text-anchor="middle" class="tx">Local subprocesses</text>
+    <text x="34" y="460" class="tx">• Blender &amp; OSM tools</text>
+    <text x="34" y="478" class="tx">• Local subprocesses</text>
 
     <!-- outside right -->
     <rect x="980" y="272" width="240" height="94" rx="10" class="k-mcp"/>
     <text x="1100" y="302" text-anchor="middle" class="th">LLM</text>
-    <text x="1100" y="324" text-anchor="middle" class="tx">Anthropic · Gemini</text>
-    <text x="1100" y="342" text-anchor="middle" class="tx">Prompt caching enabled</text>
+    <text x="996" y="324" class="tx">• Anthropic · Gemini</text>
+    <text x="996" y="342" class="tx">• Prompt caching enabled</text>
 
     <rect x="980" y="408" width="240" height="94" rx="10" class="k-db"/>
     <text x="1100" y="438" text-anchor="middle" class="th">SQLite + projects/</text>
-    <text x="1100" y="460" text-anchor="middle" class="tx">Projects, chats &amp; sessions</text>
-    <text x="1100" y="478" text-anchor="middle" class="tx">Saved .blend versions</text>
+    <text x="996" y="460" class="tx">• Projects, chats &amp; sessions</text>
+    <text x="996" y="478" class="tx">• Saved .blend versions</text>
 
     <!-- edges -->
     <line x1="595" y1="270" x2="595" y2="234" class="e" marker-end="url(#m-a)"/>
