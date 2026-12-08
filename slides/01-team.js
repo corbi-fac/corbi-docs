@@ -34,38 +34,38 @@ window.CorbiDeck.registerSlide({
       </ul>
     </div>
   </div>
-  <div class="card" style="font-size:clamp(13px, 1.1vw, 16px); line-height:1.4; padding:16px 20px; display:grid; gap:10px;">
+  <div class="card" style="font-size:clamp(13.5px, 1.15vw, 17px); line-height:1.45; padding:16px 20px; display:grid; gap:10px;">
     <h3 style="margin:0;">Tools</h3>
     <div>
       <div class="eyebrow" style="margin-bottom:4px;">Harness</div>
       <ul style="gap:4px;">
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">get_scene_info / find_objects / measure_scene</b> — inspect &amp; measure active 3D scene</li>
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">render_camera_view</b> — render camera views for self-reflection</li>
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">save_file</b> — save the active 3D model</li>
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">delegate</b> — dispatch subagent workers</li>
+        <li><b style="color:var(--accent);">Inspect &amp; measure the 3D scene</b> — read objects, tags &amp; dimensions</li>
+        <li><b style="color:var(--accent);">Render camera views</b> — self-reflect on proportion &amp; lighting</li>
+        <li><b style="color:var(--accent);">Save the active 3D model</b> — persist progress per version</li>
+        <li><b style="color:var(--accent);">Delegate to subagents</b> — split tasks across parallel workers</li>
       </ul>
     </div>
     <div>
       <div class="eyebrow" style="margin-bottom:4px;">Knowledge &amp; Files</div>
       <ul style="gap:4px;">
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">search_architecture_docs / list_* / render_*_page</b> — Building Regs RAG</li>
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">read_attachment / list_project_uploads / read_project_upload</b> — briefs &amp; files</li>
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">list_project_models / open_project_model / close_project_model</b> — model switcher</li>
+        <li><b style="color:var(--accent);">Search UK Building Regulations (RAG)</b> — retrieve rules &amp; diagrams</li>
+        <li><b style="color:var(--accent);">Read briefs &amp; project files</b> — inspect uploaded PDFs &amp; images</li>
+        <li><b style="color:var(--accent);">Switch project models</b> — list, open &amp; close saved versions</li>
       </ul>
     </div>
     <div>
       <div class="eyebrow" style="margin-bottom:4px;">External</div>
       <ul style="gap:4px;">
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">geocode_address / get_site_buildings</b> — site location &amp; OSM footprints</li>
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">search_poly_haven_models / download_poly_haven_model</b> — 3D asset library</li>
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">web_search</b> — live web lookup</li>
+        <li><b style="color:var(--accent);">Look up site &amp; map footprints</b> — geocode addresses &amp; OSM buildings</li>
+        <li><b style="color:var(--accent);">Use Free 3D Models from PolyHaven</b> — search &amp; import assets</li>
+        <li><b style="color:var(--accent);">Search the web</b> — look up planning policy &amp; standards</li>
       </ul>
     </div>
     <div>
       <div class="eyebrow" style="margin-bottom:4px;">Blender</div>
       <ul style="gap:4px;">
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">execute_blender_code</b> — run Python to build &amp; edit Blender geometry</li>
-        <li><b class="mono" style="font-size:1.12em; font-weight:700; color:var(--accent);">search_api_docs</b> — Blender docs lookup</li>
+        <li><b style="color:var(--accent);">Run Blender Python code</b> — build &amp; edit 3D geometry</li>
+        <li><b style="color:var(--accent);">Search Blender API docs</b> — look up Blender Python syntax</li>
       </ul>
     </div>
   </div>
