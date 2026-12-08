@@ -113,7 +113,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 <section>
   <div class="sec-head"><div class="eyebrow">01 · The loop</div><h2>Where each step of the business case stands</h2></div>
   <figure><div class="scroll">
-  <svg viewBox="0 0 1130 330" role="img" aria-label="The brief-to-massing loop in eight steps with their status. Read the brief: partly built. Site and context: partly built. Planning limits: not started. Massing options: partly built. Validate against the brief: partly built. Refine in chat: built. Spatial layout: not started. Hand off as BIM: not started. Under the steps, the pieces that serve every step: building regulations search is built, architect checkpoints are not started, and evals are partly built.">
+  <svg viewBox="0 0 1258 390" role="img" aria-label="The brief-to-massing loop in nine steps grouped into three stages, with their status. Stage 1, massing: read the brief, partly built; site and context, partly built; planning limits, not started; massing options, partly built; validate against the brief, partly built; refine in chat, built. The architect approves the massing before stage 2. Stage 2, approach: materials, façade and architectural language, not started. The architect agrees the approach before stage 3. Stage 3, detailing: typical plans, light and adjacency, not started; hand off as BIM, not started. The two approvals are asked for in the prompt only; nothing in the code enforces them. Under the steps, the pieces that serve every step: building regulations search is built, architect checkpoints are not started, and evals are partly built.">
     <defs><marker id="g-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
 
     <rect x="16" y="40" width="122" height="96" rx="8" class="k-mcp"/>
@@ -153,16 +153,22 @@ figcaption b { color: var(--ink); font-weight: 600; }
     <text x="718" y="122" class="ta">works today</text>
 
     <rect x="844" y="40" width="122" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
-    <text x="905" y="64" text-anchor="middle" class="th">7 Spatial</text>
-    <text x="856" y="86" class="tx">rooms in plan,</text>
-    <text x="856" y="100" class="tx">adjacency, light</text>
+    <text x="905" y="64" text-anchor="middle" class="th">7 Approach</text>
+    <text x="856" y="86" class="tx">materials,</text>
+    <text x="856" y="100" class="tx">façade, language</text>
     <text x="856" y="122" class="tw">nothing yet</text>
 
-    <rect x="982" y="40" width="132" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
-    <text x="1048" y="64" text-anchor="middle" class="th">8 Hand off</text>
-    <text x="994" y="86" class="tx">IFC, Rhino, Revit</text>
-    <text x="994" y="100" class="tx">only .blend now</text>
+    <rect x="982" y="40" width="122" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
+    <text x="1043" y="64" text-anchor="middle" class="th">8 Detail</text>
+    <text x="994" y="86" class="tx">typical plans,</text>
+    <text x="994" y="100" class="tx">adjacency, light</text>
     <text x="994" y="122" class="tw">nothing yet</text>
+
+    <rect x="1120" y="40" width="122" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
+    <text x="1181" y="64" text-anchor="middle" class="th">9 Hand off</text>
+    <text x="1132" y="86" class="tx">IFC, Rhino, Revit</text>
+    <text x="1132" y="100" class="tx">only .blend now</text>
+    <text x="1132" y="122" class="tw">nothing yet</text>
 
     <line x1="138" y1="88" x2="152" y2="88" class="e" marker-end="url(#g-a)"/>
     <line x1="276" y1="88" x2="290" y2="88" class="e" marker-end="url(#g-a)"/>
@@ -171,25 +177,42 @@ figcaption b { color: var(--ink); font-weight: 600; }
     <line x1="690" y1="88" x2="704" y2="88" class="e" marker-end="url(#g-a)"/>
     <line x1="828" y1="88" x2="842" y2="88" class="e" marker-end="url(#g-a)"/>
     <line x1="966" y1="88" x2="980" y2="88" class="e" marker-end="url(#g-a)"/>
+    <line x1="1104" y1="88" x2="1118" y2="88" class="e" marker-end="url(#g-a)"/>
     <path d="M767 40 V20 H491 V38" class="e-a" marker-end="url(#g-a)"/>
     <text x="629" y="15" text-anchor="middle" class="ta">"make B two storeys lower" → rebuild, recheck</text>
 
-    <text x="16" y="174" class="th">Under every step</text>
-    <rect x="16" y="186" width="360" height="56" rx="8" class="k-db"/>
-    <text x="30" y="208" class="tl">Regulations search</text>
-    <text x="30" y="226" class="tx">Approved Documents, space standards, cited</text>
-    <rect x="392" y="186" width="360" height="56" rx="8" class="box" style="stroke-dasharray:5 4"/>
-    <text x="406" y="208" class="tl">Architect checkpoints</text>
-    <text x="406" y="226" class="tx">confirm brief data, site, building types</text>
-    <rect x="768" y="186" width="346" height="56" rx="8" class="k-mcp"/>
-    <text x="782" y="208" class="tl">Evals</text>
-    <text x="782" y="226" class="tx">scene checks scored; no brief or time evals</text>
+    <path d="M16 150 V156 H828 V150" class="e-m"/>
+    <text x="422" y="176" text-anchor="middle" class="th">Stage 1</text>
+    <text x="422" y="192" text-anchor="middle" class="tx">Massing: questions about massing only</text>
+    <path d="M844 150 V156 H966 V150" class="e-m"/>
+    <text x="905" y="176" text-anchor="middle" class="th">Stage 2</text>
+    <text x="905" y="192" text-anchor="middle" class="tx">Approach</text>
+    <path d="M982 150 V156 H1242 V150" class="e-m"/>
+    <text x="1112" y="176" text-anchor="middle" class="th">Stage 3</text>
+    <text x="1112" y="192" text-anchor="middle" class="tx">Detailing</text>
 
-    <text x="16" y="280" class="tx">The business case is won or lost on steps 3, 4, 5 and 8: an architect needs the numbers to be right against the brief and the planning</text>
-    <text x="16" y="296" class="tx">limits, and needs the result in a tool the office already uses. Step 6, the part that works best today, only pays off once those exist.</text>
+    <line x1="836" y1="144" x2="836" y2="204" stroke="var(--mcp)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="836" y="220" text-anchor="middle" class="tl" style="fill:var(--mcp)">approve massing</text>
+    <line x1="974" y1="144" x2="974" y2="204" stroke="var(--mcp)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="974" y="220" text-anchor="middle" class="tl" style="fill:var(--mcp)">agree approach</text>
+
+    <text x="16" y="256" class="th">Under every step</text>
+    <rect x="16" y="268" width="398" height="56" rx="8" class="k-db"/>
+    <text x="30" y="290" class="tl">Regulations search</text>
+    <text x="30" y="308" class="tx">Approved Documents, space standards, cited</text>
+    <rect x="430" y="268" width="398" height="56" rx="8" class="box" style="stroke-dasharray:5 4"/>
+    <text x="444" y="290" class="tl">Architect checkpoints</text>
+    <text x="444" y="308" class="tx">stage the questions; prompt only today</text>
+    <rect x="844" y="268" width="398" height="56" rx="8" class="k-mcp"/>
+    <text x="858" y="290" class="tl">Evals</text>
+    <text x="858" y="308" class="tx">scene checks scored; no brief or time evals</text>
+
+    <text x="16" y="362" class="tx">The business case is won or lost on steps 3, 4, 5 and 9: an architect needs the numbers to be right against the brief and the planning</text>
+    <text x="16" y="378" class="tx">limits, and needs the result in a tool the office already uses. Step 6, the part that works best today, only pays off once those exist.</text>
   </svg></div>
   <figcaption><b>The core loop runs, but on the wrong object.</b> Today the model writes Blender code and the scene checks make sure what it built is sound: tagged, closed, levelled, not floating. Nothing yet says whether the building meets the brief. The adopted proposal had Corbi own a massing model of volumes, floors and room areas, built by code from settings the model picks, and checked against the brief's schedule and limits. That model does not exist yet, and it is the biggest single gap.</figcaption>
   </figure>
+  <p>Corbi should ask the architect in three stages. It asks only about the massing first: site, limits, schedule and building type. Once the massing is approved, it asks about the architectural approach: materials, façade and architectural language. Once that approach is final, it adds detail: typical plans, light and adjacency. This order has only been tried through prompt engineering, and nothing in the code enforces it. The harness would need to hold the current stage and refuse to ask or build beyond it until the architect approves.</p>
 </section>
 
 <!-- 2. GAPS -->
@@ -235,8 +258,9 @@ figcaption b { color: var(--ink); font-weight: 600; }
     <div class="note"><h3>4 · Massing options</h3><p><b>Exists:</b> the model builds detailed, tagged massing in Blender and edits it in place; scene editors can build separate slices in parallel. <b>Missing:</b> a massing model Corbi owns, generators for building types, stacking room areas onto floors, and more than one option per run.</p></div>
     <div class="note"><h3>5 · Validate against the brief</h3><p><b>Exists:</b> mesh, tag and building checks after every edit, with errors sent back before saving. <b>Missing:</b> the three checks against the brief: area schedule, site fit, planning envelope. They are plain arithmetic on the snapshot once areas and limits exist.</p></div>
     <div class="note"><h3>6 · Refine in chat</h3><p><b>Exists:</b> follow-ups edit only the objects they aim at, out-of-target changes are caught, and the turn's changes are reported. Discuss mode talks a design through without building. This step is in good shape.</p></div>
-    <div class="note"><h3>7 · Spatial layout</h3><p><b>Exists:</b> nothing yet. <b>Missing:</b> see the spatial design column above.</p></div>
-    <div class="note"><h3>8 · Hand off</h3><p><b>Exists:</b> a saved <code>.blend</code> per model, with history. <b>Missing:</b> IFC, Rhino and Revit, and a schedule of areas exported with the model.</p></div>
+    <div class="note"><h3>7 · Architectural approach</h3><p><b>Exists:</b> nothing in the code. The order (massing first, then materials, façade and language) has only been tried through prompt engineering. <b>Missing:</b> the stage held by the harness, and the architect's approval of the massing before this step opens.</p></div>
+    <div class="note"><h3>8 · Detail</h3><p><b>Exists:</b> nothing yet. <b>Missing:</b> typical plans, light and adjacency, and the architect's agreement of the approach before this step opens. See the spatial design column above.</p></div>
+    <div class="note"><h3>9 · Hand off</h3><p><b>Exists:</b> a saved <code>.blend</code> per model, with history. <b>Missing:</b> IFC, Rhino and Revit, and a schedule of areas exported with the model.</p></div>
     <div class="note"><h3>Evals that prove the value</h3><p><b>Exists:</b> scene-check scores in LangSmith, and suites for discuss mode and follow-ups. <b>Missing:</b> the evals the business case rests on: brief reading against answer files, options passing the brief checks, and time from brief to options against an architect's own estimate. An architect to write the answer files is still needed.</p></div>
   </div>
 </section>
@@ -278,6 +302,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
   <p>Most of the gap is new nodes and new sensors in a graph that already works. The fix loop, the scene snapshot, the workers and the run stream stay as they are. Each piece below plugs into a part that exists today.</p>
   <div class="notes">
     <div class="note"><h3>Brief requirements as typed state</h3><p>A node reads the brief into a Pydantic model: room types with net areas and counts, limits with the page they came from. It goes into graph state, so every later node and check reads the same numbers. The architect confirms it at a LangGraph <code>interrupt</code>, which needs a checkpointer. Corbi has none yet.</p></div>
+    <div class="note"><h3>Staged questions</h3><p>The graph holds the current stage (massing, approach or detail) in state. Each stage has its own questions, and the next one opens only when the architect approves. Today the order lives in the prompt alone and nothing in the code enforces it.</p></div>
     <div class="note"><h3>A massing model Corbi owns</h3><p>Volumes, floors and room areas, held in state and drawn in Blender, not only in Blender. Generators for slab, courtyard and tower on podium become tools the model calls with settings. The model still writes <code>bpy</code> for the detail on top, through the same tagged, checked path as now.</p></div>
     <div class="note"><h3>Brief checks as sensors</h3><p>Area schedule, site fit and planning envelope take the same shape as the scene checks: snapshot in, findings out, plain arithmetic. They run in <code>check_scene</code> and <code>verify</code>, so a missing 200 m² goes back to the model the same way a floating slab does now.</p></div>
     <div class="note"><h3>Options as parallel workers</h3><p>One worker per option, each building its own building in its own tagged slice. Scene editors already own disjoint slices and Blender already verifies their edits. What's missing is a worker type that builds a whole option, and a way to keep options side by side.</p></div>
