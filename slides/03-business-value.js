@@ -111,6 +111,5 @@ window.CorbiDeck.registerSlide({
     <text x="996" y="238" class="ts">❌ Hand-off evals</text>
   </svg>
 </figure>
-<p class="cap"><b>Honest split:</b> Most runtime checks (tag, mesh, building checks, camera renders, worker check) are <b>sensors</b> feeding back into the loop; our true <b>evals</b> are the offline snapshot, follow-up, discuss, and opt-in brief test suites.</p>
 <a class="more" href="gap.html#harness">The plan in detail →</a>`,
 });
