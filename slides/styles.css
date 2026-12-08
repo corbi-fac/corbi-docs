@@ -1,10 +1,10 @@
-/* Corbi Blueprint Theme: racing-green drafting sheet with cream tracing-paper cards & diagrams. */
+/* Corbi Blueprint Theme: dark racing-green drafting sheet with lifted green tracing surfaces (no white boxes). */
 :root {
-  --sheet: #0b3a2f; --sheet-card: #0d3a2e; --sheet-ink: #f4f1e8; --draft: #cfe6df;
-  --bg: #f5f1e6; --surface: #fbf8ef; --ink: #2b3038; --muted: #5f6770; --line: #d5d2c6; --accent: #1a5144;
-  --web: #6d48c9; --web-t: #f1ecfc; --api: #1d6f9c; --api-t: #e6f1f8; --h: #1a5144; --h-t: #e3f0ec;
-  --mcp: #c2570c; --mcp-t: #fdf0e6; --db: #2f7d4f; --db-t: #e7f4ec; --llm: #a8306f; --llm-t: #fbeaf3;
-  --warn: #8a6d1f; --warn-t: #fff0d6;
+  --sheet: #082e24; --sheet-card: #0d3a2e; --sheet-ink: #f4f1e8; --draft: #cfe6df;
+  --bg: #082e24; --surface: #0f3f33; --ink: #f4f1e8; --muted: #b5cdc4; --line: rgba(207, 230, 223, 0.28); --accent: #7ee0c6;
+  --web: #b9a5f7; --web-t: #2c244b; --api: #7cc4f0; --api-t: #133f54; --h: #6ee7c8; --h-t: #134d3e;
+  --mcp: #f2b46d; --mcp-t: #473217; --db: #76d49b; --db-t: #164c34; --llm: #eb8fbd; --llm-t: #421d33;
+  --warn: #f5c97b; --warn-t: #453516;
   --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -65,7 +65,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .mk-m { fill: var(--muted); }
 .mk-a { fill: var(--accent); }
 .ghost { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
-.hframe { fill: var(--bg); stroke: var(--line); stroke-width: 1.4; }
+.hframe { fill: #0b3329; stroke: var(--line); stroke-width: 1.4; }
 .tag { fill: var(--h-t); stroke: var(--h); stroke-width: 1; }
 .tag-c { fill: var(--api-t); stroke: var(--api); stroke-width: 1; }
 .tapi { font: 600 11px var(--mono); fill: var(--api); }
@@ -105,7 +105,7 @@ html, body { height: 100%; margin: 0; overflow: hidden; }
 .story .chat { flex: none; width: min(470px, 40vw); display: flex; flex-direction: column; gap: 10px; overflow: auto; contain: size; align-self: stretch; margin-bottom: var(--caph); }
 .story .msg { display: none; flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 10px 14px; font-size: clamp(13px, 1.15vw, 17px); line-height: 1.4; opacity: .72; }
 .story .msg.seen { display: block; }
-.story .msg.now { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(26, 81, 68, 0.22); }
+.story .msg.now { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(126, 224, 198, 0.22); }
 .story .msg.corbi { border-style: dashed; }
 .story .msg .who { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 .story .msg .tag { margin-top: 6px; font: 500 12px var(--mono); color: var(--muted); }
@@ -119,11 +119,11 @@ html, body { height: 100%; margin: 0; overflow: hidden; }
 .story .shot figcaption { box-sizing: border-box; height: var(--caph); border: 0; padding: 8px 2px 0; font-size: clamp(12px, 1.05vw, 15px); color: var(--draft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.card { background: var(--surface); color: var(--ink); border: 1px solid var(--line); outline: 1px solid rgba(255, 255, 255, 0.18); outline-offset: 3px; border-radius: 10px; padding: 18px 22px; font-size: clamp(15px, 1.3vw, 19px); }
-.card h3 { font: 700 clamp(18px, 1.7vw, 24px) var(--display); letter-spacing: .02em; color: var(--accent); margin: 0 0 8px; }
+.card { background: var(--surface); color: var(--ink); border: 1px solid var(--line); outline: 1px solid rgba(207, 230, 223, 0.12); outline-offset: 3px; border-radius: 10px; padding: 18px 22px; font-size: clamp(15px, 1.3vw, 19px); }
+.card h3 { font: 700 clamp(18px, 1.7vw, 24px) var(--display); letter-spacing: .02em; color: var(--draft); margin: 0 0 8px; }
 .card ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .card p { margin: 0; }
-.fig { margin: 0; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line); outline: 1px solid rgba(255, 255, 255, 0.18); outline-offset: 3px; border-radius: 10px; padding: 12px; }
+.fig { margin: 0; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line); outline: 1px solid rgba(207, 230, 223, 0.12); outline-offset: 3px; border-radius: 10px; padding: 12px; }
 .fig svg { width: 100%; height: 100%; max-height: 62vh; min-width: 0; }
 .cap { font-size: clamp(14px, 1.3vw, 18px); color: var(--draft); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
