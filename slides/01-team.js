@@ -15,6 +15,7 @@ window.CorbiDeck.registerSlide({
     <rect x="57.65" y="4" width="4" height="4" fill="currentColor" />
   </svg>
 </h2>
+<p class="muted big" style="margin-top:-10px;">Architectural Design Partner</p>
 <div class="cols">
   <div class="stack">
     <p class="big">Give it an architectural competition brief, sketch or prompt. Corbi builds the massing (model) in Blender, checks it, and changes what you ask it to change.</p>
@@ -33,21 +34,21 @@ window.CorbiDeck.registerSlide({
       </ul>
     </div>
   </div>
-  <div class="card" style="font-size:clamp(12px, 1vw, 15px); padding:14px 18px;">
-    <h3>Tools we built</h3>
-    <ul style="gap:4px;">
-      <li><code>execute_blender_code</code> — run Python to build &amp; edit 3D geometry</li>
-      <li><code>get_scene_info</code> / <code>find_objects</code> / <code>measure_scene</code> — inspect &amp; measure scene</li>
-      <li><code>render_camera_view</code> — render camera views for self-reflection</li>
-      <li><code>save_file</code> — save the active <code>.blend</code> model</li>
-      <li><code>search_api_docs</code> / <code>get_python_api_docs</code> / <code>search_manual_docs</code> — Blender docs lookup</li>
-      <li><code>geocode_address</code> / <code>get_site_buildings</code> — site location &amp; OSM footprints</li>
-      <li><code>search_poly_haven_models</code> / <code>download_poly_haven_model</code> — 3D asset library</li>
-      <li><code>search_architecture_docs</code> / <code>list_*</code> / <code>render_*_page</code> — Building Regs RAG</li>
-      <li><code>read_attachment</code> / <code>list_project_uploads</code> / <code>read_project_upload</code> — briefs &amp; files</li>
-      <li><code>list_project_models</code> / <code>open_project_model</code> / <code>close_project_model</code> — model switcher</li>
-      <li><code>web_search</code> — live web lookup</li>
-      <li><code>delegate</code> — dispatch subagent workers</li>
+  <div class="card" style="font-size:clamp(13.5px, 1.15vw, 17px); line-height:1.4; padding:16px 20px;">
+    <h3>Tools</h3>
+    <ul style="gap:5px;">
+      <li><b style="font-size:1.06em;"><code>execute_blender_code</code></b> — run Python to build &amp; edit 3D geometry</li>
+      <li><b style="font-size:1.06em;"><code>get_scene_info</code> / <code>find_objects</code> / <code>measure_scene</code></b> — inspect &amp; measure scene</li>
+      <li><b style="font-size:1.06em;"><code>render_camera_view</code></b> — render camera views for self-reflection</li>
+      <li><b style="font-size:1.06em;"><code>save_file</code></b> — save the active <code>.blend</code> model</li>
+      <li><b style="font-size:1.06em;"><code>search_api_docs</code> / <code>get_python_api_docs</code> / <code>search_manual_docs</code></b> — Blender docs lookup</li>
+      <li><b style="font-size:1.06em;"><code>geocode_address</code> / <code>get_site_buildings</code></b> — site location &amp; OSM footprints</li>
+      <li><b style="font-size:1.06em;"><code>search_poly_haven_models</code> / <code>download_poly_haven_model</code></b> — 3D asset library</li>
+      <li><b style="font-size:1.06em;"><code>search_architecture_docs</code> / <code>list_*</code> / <code>render_*_page</code></b> — Building Regs RAG</li>
+      <li><b style="font-size:1.06em;"><code>read_attachment</code> / <code>list_project_uploads</code> / <code>read_project_upload</code></b> — briefs &amp; files</li>
+      <li><b style="font-size:1.06em;"><code>list_project_models</code> / <code>open_project_model</code> / <code>close_project_model</code></b> — model switcher</li>
+      <li><b style="font-size:1.06em;"><code>web_search</code></b> — live web lookup</li>
+      <li><b style="font-size:1.06em;"><code>delegate</code></b> — dispatch subagent workers</li>
     </ul>
   </div>
 </div>`,
