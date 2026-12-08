@@ -6,11 +6,11 @@ window.CorbiDeck.registerSlide({
 ${window.CorbiDeck.renderCardsGrid([
   {
     title: 'Models imagine well',
-    body: '…and count badly. Exact areas, heights and setbacks need code, not prompting.',
+    body: 'But count badly. Exact areas, heights and setbacks need computational checks.',
   },
   {
     title: 'Sensors beat instructions',
-    body: 'Telling the model "don\'t float slabs" helps a little. Measuring the scene and sending the error back works.',
+    body: 'Telling the model "don\'t float slabs" helps a little. Measuring the scene and sending the error back helps the model to iterate.',
   },
   {
     title: 'Iteration is the product',
@@ -21,12 +21,12 @@ ${window.CorbiDeck.renderCardsGrid([
     body: 'Three 3D apps was too wide. One app done properly taught us what the others will need.',
   },
   {
-    title: 'Runs cost real money',
-    body: '$28 to $40 per build on the strongest model, so cost belongs in the design.',
+    title: 'The cost is reasonable',
+    body: '$28 to $40 per build on the strongest model. This has scope to be improved, too.',
   },
   {
     title: 'Fantasy is the simpler case',
-    body: 'Game-style models came out well early because they are easier to model. Buildings need exact numbers, planning and hand-off.',
+    body: 'Game-style models came out well early because they don\'t have rigid restrictions.',
   },
 ])}`,
 });
