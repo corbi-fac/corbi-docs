@@ -20,9 +20,9 @@ window.CorbiDeck.registerSlide({
   <div class="stack">
     <p class="big">Give it an architectural competition brief, sketch or prompt. Corbi builds the massing (model) in Blender, checks it, and changes what you ask it to change.</p>
     <p class="muted big">Anuj · Charles · Helen · Max · Victoria</p>
-    <div class="card" style="font-size:clamp(13px, 1.05vw, 16px); padding:14px 18px;">
+    <div class="card" style="font-size:clamp(15px, 1.35vw, 20px); line-height:1.45; padding:16px 20px;">
       <h3>What it does</h3>
-      <ul style="gap:4px;">
+      <ul style="gap:6px;">
         <li>reads PDF briefs, images and prompts</li>
         <li>builds 3D models</li>
         <li>Takes camera images of the model and self-reflects on what it sees</li>
@@ -34,21 +34,21 @@ window.CorbiDeck.registerSlide({
       </ul>
     </div>
   </div>
-  <div class="card" style="font-size:clamp(13.5px, 1.15vw, 17px); line-height:1.4; padding:16px 20px;">
+  <div class="card" style="font-size:clamp(13.5px, 1.15vw, 17px); line-height:1.45; padding:16px 20px;">
     <h3>Tools</h3>
-    <ul style="gap:5px;">
-      <li><b style="font-size:1.06em;"><code>execute_blender_code</code></b> — run Python to build &amp; edit 3D geometry</li>
-      <li><b style="font-size:1.06em;"><code>get_scene_info</code> / <code>find_objects</code> / <code>measure_scene</code></b> — inspect &amp; measure scene</li>
-      <li><b style="font-size:1.06em;"><code>render_camera_view</code></b> — render camera views for self-reflection</li>
-      <li><b style="font-size:1.06em;"><code>save_file</code></b> — save the active <code>.blend</code> model</li>
-      <li><b style="font-size:1.06em;"><code>search_api_docs</code> / <code>get_python_api_docs</code> / <code>search_manual_docs</code></b> — Blender docs lookup</li>
-      <li><b style="font-size:1.06em;"><code>geocode_address</code> / <code>get_site_buildings</code></b> — site location &amp; OSM footprints</li>
-      <li><b style="font-size:1.06em;"><code>search_poly_haven_models</code> / <code>download_poly_haven_model</code></b> — 3D asset library</li>
-      <li><b style="font-size:1.06em;"><code>search_architecture_docs</code> / <code>list_*</code> / <code>render_*_page</code></b> — Building Regs RAG</li>
-      <li><b style="font-size:1.06em;"><code>read_attachment</code> / <code>list_project_uploads</code> / <code>read_project_upload</code></b> — briefs &amp; files</li>
-      <li><b style="font-size:1.06em;"><code>list_project_models</code> / <code>open_project_model</code> / <code>close_project_model</code></b> — model switcher</li>
-      <li><b style="font-size:1.06em;"><code>web_search</code></b> — live web lookup</li>
-      <li><b style="font-size:1.06em;"><code>delegate</code></b> — dispatch subagent workers</li>
+    <ul style="gap:6px;">
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">execute_blender_code</b> — run Python to build &amp; edit 3D geometry</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">get_scene_info / find_objects / measure_scene</b> — inspect &amp; measure scene</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">render_camera_view</b> — render camera views for self-reflection</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">save_file</b> — save the active <code>.blend</code> model</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">search_api_docs / get_python_api_docs / search_manual_docs</b> — Blender docs lookup</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">geocode_address / get_site_buildings</b> — site location &amp; OSM footprints</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">search_poly_haven_models / download_poly_haven_model</b> — 3D asset library</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">search_architecture_docs / list_* / render_*_page</b> — Building Regs RAG</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">read_attachment / list_project_uploads / read_project_upload</b> — briefs &amp; files</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">list_project_models / open_project_model / close_project_model</b> — model switcher</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">web_search</b> — live web lookup</li>
+      <li><b class="mono" style="font-size:1.14em; font-weight:700;">delegate</b> — dispatch subagent workers</li>
     </ul>
   </div>
 </div>`,
