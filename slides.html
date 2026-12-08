@@ -116,7 +116,25 @@ html,body{height:100%;margin:0;overflow:hidden}
 .corner-r{right:1.6%;top:4%;width:17%}
 .corner-b{position:absolute;left:1.6%;bottom:3%}
 .corner-gl{left:1.2%;top:37%;width:19%}
-.gallery img{max-width:100%;max-height:62vh;object-fit:contain}
+.story{gap:14px}
+.story .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;flex:1;min-height:0}
+.story .chat{display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:0}
+.story .msg{display:none;flex:none;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;font-size:clamp(13px,1.15vw,17px);line-height:1.4;opacity:.5}
+.story .msg.seen{display:block}
+.story .msg.now{opacity:1;border-color:var(--accent)}
+.story .msg.corbi{border-style:dashed}
+.story .msg .who{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.story .msg .tag{margin-top:6px;font:500 12px var(--mono);color:var(--muted)}
+.story .stage{min-width:0;min-height:0;display:flex}
+.story .shots{display:none;flex:1;min-width:0;flex-direction:column;justify-content:flex-start}
+.story .shots.now{display:flex}
+.story .shots .row{display:flex;gap:12px;align-items:flex-start}
+.story .shot{margin:0;flex:1 1 0;min-width:0;display:block;background:none;border:0}
+.story .shot img{display:block;width:100%;max-height:62vh;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#1b2028}
+.story .shot figcaption,.story .shots>.cap{border:0;padding:8px 2px 0;font-size:clamp(12px,1.05vw,15px);color:var(--muted)}
+.story .doc{display:grid;gap:4px;place-content:center;text-align:center;border:1px dashed var(--line);border-radius:12px;background:var(--surface);min-height:38vh;padding:20px}
+.story .doc b{font:600 clamp(15px,1.5vw,22px) var(--mono)}
+.story .doc span{color:var(--muted)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;font-size:clamp(15px,1.3vw,19px)}
 .card h3{font:600 clamp(16px,1.5vw,21px) var(--sans);margin:0 0 8px}
@@ -280,8 +298,8 @@ html,body{height:100%;margin:0;overflow:hidden}
 <section class="slide"><div class="eyebrow">3 / 3 · Business value</div><h2>The business case, and how far we are from it</h2><div class="grid3">
 <div class="card"><h3>The case</h3><p>A competition starts with days of reading the brief, finding the site and its limits, and testing massing by hand. That's the work Corbi takes on.</p></div>
 <div class="card"><h3>What a run costs</h3><table class="costs"><tr><td>Prompt</td><td>~$28</td></tr><tr><td>Image</td><td>~$36</td></tr><tr><td>PDF brief</td><td>~$40</td></tr></table><p class="muted" style="margin-top:6px">to a Blender model on Opus 5.5</p></div>
-<div class="card"><h3>Closing the gap</h3><ul><li>brief requirements as typed state</li><li>area, site and envelope checks in the fix loop</li><li>options built by parallel workers</li><li>Jev for the calls code can't make</li><li>evals on six real briefs</li></ul></div>
-</div><figure class="fig"><svg viewBox="0 0 1130 330" role="img" aria-label="The brief-to-massing loop in eight steps with their status. Read the brief: partly built. Site and context: partly built. Planning limits: not started. Massing options: partly built. Validate against the brief: partly built. Refine in chat: built. Spatial layout: not started. Hand off as BIM: not started. Under the steps, the pieces that serve every step: building regulations search is built, architect checkpoints are not started, and evals are partly built.">
+<div class="card"><h3>Closing the gap</h3><ul><li>brief requirements as typed state</li><li>stage the questions: massing, approach, detail (prompt only today)</li><li>area, site and envelope checks in the fix loop</li><li>options built by parallel workers</li><li>Jev for the calls code can't make</li><li>evals on six real briefs</li></ul></div>
+</div><figure class="fig"><svg viewBox="0 0 1258 390" role="img" aria-label="The brief-to-massing loop in nine steps grouped into three stages, with their status. Stage 1, massing: read the brief, partly built; site and context, partly built; planning limits, not started; massing options, partly built; validate against the brief, partly built; refine in chat, built. The architect approves the massing before stage 2. Stage 2, approach: materials, façade and architectural language, not started. The architect agrees the approach before stage 3. Stage 3, detailing: typical plans, light and adjacency, not started; hand off as BIM, not started. The two approvals are asked for in the prompt only; nothing in the code enforces them. Under the steps, the pieces that serve every step: building regulations search is built, architect checkpoints are not started, and evals are partly built.">
     <defs><marker id="g-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
 
     <rect x="16" y="40" width="122" height="96" rx="8" class="k-mcp"/>
@@ -321,16 +339,22 @@ html,body{height:100%;margin:0;overflow:hidden}
     <text x="718" y="122" class="ta">works today</text>
 
     <rect x="844" y="40" width="122" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
-    <text x="905" y="64" text-anchor="middle" class="th">7 Spatial</text>
-    <text x="856" y="86" class="tx">rooms in plan,</text>
-    <text x="856" y="100" class="tx">adjacency, light</text>
+    <text x="905" y="64" text-anchor="middle" class="th">7 Approach</text>
+    <text x="856" y="86" class="tx">materials,</text>
+    <text x="856" y="100" class="tx">façade, language</text>
     <text x="856" y="122" class="tw">nothing yet</text>
 
-    <rect x="982" y="40" width="132" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
-    <text x="1048" y="64" text-anchor="middle" class="th">8 Hand off</text>
-    <text x="994" y="86" class="tx">IFC, Rhino, Revit</text>
-    <text x="994" y="100" class="tx">only .blend now</text>
+    <rect x="982" y="40" width="122" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
+    <text x="1043" y="64" text-anchor="middle" class="th">8 Detail</text>
+    <text x="994" y="86" class="tx">typical plans,</text>
+    <text x="994" y="100" class="tx">adjacency, light</text>
     <text x="994" y="122" class="tw">nothing yet</text>
+
+    <rect x="1120" y="40" width="122" height="96" rx="8" class="box" style="stroke-dasharray:5 4"/>
+    <text x="1181" y="64" text-anchor="middle" class="th">9 Hand off</text>
+    <text x="1132" y="86" class="tx">IFC, Rhino, Revit</text>
+    <text x="1132" y="100" class="tx">only .blend now</text>
+    <text x="1132" y="122" class="tw">nothing yet</text>
 
     <line x1="138" y1="88" x2="152" y2="88" class="e" marker-end="url(#g-a)"/>
     <line x1="276" y1="88" x2="290" y2="88" class="e" marker-end="url(#g-a)"/>
@@ -339,25 +363,43 @@ html,body{height:100%;margin:0;overflow:hidden}
     <line x1="690" y1="88" x2="704" y2="88" class="e" marker-end="url(#g-a)"/>
     <line x1="828" y1="88" x2="842" y2="88" class="e" marker-end="url(#g-a)"/>
     <line x1="966" y1="88" x2="980" y2="88" class="e" marker-end="url(#g-a)"/>
+    <line x1="1104" y1="88" x2="1118" y2="88" class="e" marker-end="url(#g-a)"/>
     <path d="M767 40 V20 H491 V38" class="e-a" marker-end="url(#g-a)"/>
     <text x="629" y="15" text-anchor="middle" class="ta">"make B two storeys lower" → rebuild, recheck</text>
 
-    <text x="16" y="174" class="th">Under every step</text>
-    <rect x="16" y="186" width="360" height="56" rx="8" class="k-db"/>
-    <text x="30" y="208" class="tl">Regulations search</text>
-    <text x="30" y="226" class="tx">Approved Documents, space standards, cited</text>
-    <rect x="392" y="186" width="360" height="56" rx="8" class="box" style="stroke-dasharray:5 4"/>
-    <text x="406" y="208" class="tl">Architect checkpoints</text>
-    <text x="406" y="226" class="tx">confirm brief data, site, building types</text>
-    <rect x="768" y="186" width="346" height="56" rx="8" class="k-mcp"/>
-    <text x="782" y="208" class="tl">Evals</text>
-    <text x="782" y="226" class="tx">scene checks scored; no brief or time evals</text>
+    <path d="M16 150 V156 H828 V150" class="e-m"/>
+    <text x="422" y="176" text-anchor="middle" class="th">Stage 1</text>
+    <text x="422" y="192" text-anchor="middle" class="tx">Massing: questions about massing only</text>
+    <path d="M844 150 V156 H966 V150" class="e-m"/>
+    <text x="905" y="176" text-anchor="middle" class="th">Stage 2</text>
+    <text x="905" y="192" text-anchor="middle" class="tx">Approach</text>
+    <path d="M982 150 V156 H1242 V150" class="e-m"/>
+    <text x="1112" y="176" text-anchor="middle" class="th">Stage 3</text>
+    <text x="1112" y="192" text-anchor="middle" class="tx">Detailing</text>
 
-    <text x="16" y="280" class="tx">The business case is won or lost on steps 3, 4, 5 and 8: an architect needs the numbers to be right against the brief and the planning</text>
-    <text x="16" y="296" class="tx">limits, and needs the result in a tool the office already uses. Step 6, the part that works best today, only pays off once those exist.</text>
+    <line x1="836" y1="144" x2="836" y2="204" stroke="var(--mcp)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="836" y="220" text-anchor="middle" class="tl" style="fill:var(--mcp)">approve massing</text>
+    <line x1="974" y1="144" x2="974" y2="204" stroke="var(--mcp)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="974" y="220" text-anchor="middle" class="tl" style="fill:var(--mcp)">agree approach</text>
+
+    <text x="16" y="256" class="th">Under every step</text>
+    <rect x="16" y="268" width="398" height="56" rx="8" class="k-db"/>
+    <text x="30" y="290" class="tl">Regulations search</text>
+    <text x="30" y="308" class="tx">Approved Documents, space standards, cited</text>
+    <rect x="430" y="268" width="398" height="56" rx="8" class="box" style="stroke-dasharray:5 4"/>
+    <text x="444" y="290" class="tl">Architect checkpoints</text>
+    <text x="444" y="308" class="tx">stage the questions; prompt only today</text>
+    <rect x="844" y="268" width="398" height="56" rx="8" class="k-mcp"/>
+    <text x="858" y="290" class="tl">Evals</text>
+    <text x="858" y="308" class="tx">scene checks scored; no brief or time evals</text>
+
+    <text x="16" y="362" class="tx">The business case is won or lost on steps 3, 4, 5 and 9: an architect needs the numbers to be right against the brief and the planning</text>
+    <text x="16" y="378" class="tx">limits, and needs the result in a tool the office already uses. Step 6, the part that works best today, only pays off once those exist.</text>
   </svg></figure><a class="more" href="gap.html#harness">The plan in detail →</a></section>
 <section class="slide title divider"><div class="eyebrow">Back to the demo</div><h1>Backup</h1><p class="big muted">For questions, or if the demo is slow or breaks.</p></section>
-<section class="slide"><div class="eyebrow">Backup · Results</div><h2>What we have tried</h2><figure class="fig gallery" id="gallery"><p class="muted big">Drop screenshots into <code>results/</code> and list them in <code>RESULTS</code> at the bottom of this file. They change every 5 seconds.</p></figure><p class="cap" id="gallery-cap"></p></section>
+<section class="slide story" data-steps="4"><div class="eyebrow">Backup · Results · 1 of 3 · Prompt only</div><h2>Gingerbread Village: a sentence to a night scene with Santa</h2><div class="wrap"><div class="chat"><div class="msg you" data-s="0"><div class="who">You</div>can you make me a gingerbread village in a clearing in the middle of a forest. Put gingerbread people in the houses. Make sure there isn&#x27;t just houses, add some other kinds of buildings too. Make sure the streets are well populated</div><div class="msg you" data-s="1"><div class="who">You</div>i need a night view</div><div class="msg you" data-s="2"><div class="who">You</div>i need santa on a sleigh with rudolph flying in the sky with gifts</div><div class="msg you" data-s="3"><div class="who">You</div>can you animate the scene? i need a 10 sec video shot</div></div><div class="stage"><div class="shots" data-s="0"><div class="row"><figure class="shot"><img src="results/gingerbread/step1.jpg" alt="First saved model. Blender crashed on the first attempt, so it was retried."><figcaption>First saved model. Blender crashed on the first attempt, so it was retried.</figcaption></figure></div></div><div class="shots" data-s="1"><div class="row"><figure class="shot"><img src="results/gingerbread/step2.jpg" alt="Night lighting, lit windows, snow and stars."><figcaption>Night lighting, lit windows, snow and stars.</figcaption></figure></div></div><div class="shots" data-s="2"><div class="row"><figure class="shot"><img src="results/gingerbread/step3.jpg" alt="Santa, sleigh and reindeer over the rooftops."><figcaption>Santa, sleigh and reindeer over the rooftops.</figcaption></figure></div></div><div class="shots" data-s="3"><div class="row"><figure class="shot"><img src="results/gingerbread/step4.jpg" alt="One frame (frame 180 of 240) from the animated shot."><figcaption>One frame (frame 180 of 240) from the animated shot.</figcaption></figure></div></div></div></div></section>
+<section class="slide story" data-steps="5"><div class="eyebrow">Backup · Results · 2 of 3 · PDF brief</div><h2>University library brief: questions first, then five massing options</h2><div class="wrap"><div class="chat"><div class="msg you" data-s="0"><div class="who">You</div>this is the brief i have received. i want to develop a concept around this brief. can you understand the brief in detail and help me develop a concept.</div><div class="msg you" data-s="0"><div class="who">You</div>i want you to brainstorm with me before actually building anything. does that make sense? ask me any question that you may have. always ask me 1 question at a time. give me options and your recommendation<div class="tag">Attached: podgorica-central-university-library.pdf</div></div><div class="msg corbi" data-s="0"><div class="who">Corbi</div>Yes, that makes sense. We&#x27;ll brainstorm first and build nothing until we agree on a direction.</div><div class="msg you" data-s="1"><div class="who">You</div>i go with your recommendation<div class="tag">Ten answers like this, one question at a time</div></div><div class="msg you" data-s="2"><div class="who">You</div>i need 2 more alternate massing options which fulfil the brief. once i am happy with the option, i will tell you and then we develop the architectural language and detailing for that option</div><div class="msg you" data-s="3"><div class="who">You</div>give me 2 more options. 1 in the style of Foster + Partners and the other in the style of Bjarke Ingels Group</div><div class="msg you" data-s="4"><div class="who">You</div>no. i think i like the reading hill the best. lets develop it further<div class="tag">Then thirteen more answers, one question at a time</div></div><div class="msg corbi" data-s="4"><div class="who">Corbi</div>Good choice. The Reading Hill is the most public and memorable of the five options…</div></div><div class="stage"><div class="shots" data-s="0"><div class="doc"><b>podgorica-central-university-library.pdf</b><span>PDF brief</span></div><p class="cap">The brief. Nothing is built yet.</p></div><div class="shots" data-s="1"><div class="row"><figure class="shot"><img src="results/brief-check/step2.jpg" alt="The first massing, built after the ten questions."><figcaption>The first massing, built after the ten questions.</figcaption></figure></div></div><div class="shots" data-s="2"><div class="row"><figure class="shot"><img src="results/brief-check/step3.jpg" alt="Three massing options side by side."><figcaption>Three massing options side by side.</figcaption></figure></div></div><div class="shots" data-s="3"><div class="row"><figure class="shot"><img src="results/brief-check/step4.jpg" alt="Five options."><figcaption>Five options.</figcaption></figure></div></div><div class="shots" data-s="4"><div class="row"><figure class="shot"><img src="results/brief-check/step5.jpg" alt="Option 5, the Reading Hill, after it was developed."><figcaption>Option 5, the Reading Hill, after it was developed.</figcaption></figure></div></div></div></div></section>
+<section class="slide story" data-steps="5"><div class="eyebrow">Backup · Results · 3 of 3 · Image brief</div><h2>Glass tower from a reference image: massing approved before detail</h2><div class="wrap"><div class="chat"><div class="msg you" data-s="0"><div class="who">You</div>Using the reference image, create a conceptual 3D model of a modern glass high-rise tower, approximately 18 storeys tall. … Focus on capturing the overall massing, rounded corners, terrace cascade and podium proportions.</div><div class="msg you" data-s="0"><div class="who">You</div>ask questions relevant only for massing first. once the massing gets approved, we talk about detailing and architectural language including materials and façade etc. once the architectural approach is final, then we detail out<div class="tag">Attached: reference image</div></div><div class="msg corbi" data-s="0"><div class="who">Corbi</div>I&#x27;ve reviewed the reference image. Before I start building, here&#x27;s my first question.</div><div class="msg you" data-s="1"><div class="who">You</div>few things which are wrong. its a squarish building, not rectangle. the terrace cascade is wrong, check the image again. the building placement is wrong, it should be on the right corner. create a camera in approximately the same location as the reference image</div><div class="msg you" data-s="2"><div class="who">You</div>i think what you should do is follow the same logic but move them to different floors from different sides so the resultant floor plate is not too narrow</div><div class="msg you" data-s="3"><div class="who">You</div>from front and rear it looks good, maybe we can enhance slightly on the other 2 sides as well?</div><div class="msg you" data-s="3"><div class="who">You</div>approve</div><div class="msg corbi" data-s="3"><div class="who">Corbi</div>The massing is approved.</div><div class="msg you" data-s="4"><div class="who">You</div>all the vegetation that you modelled, maybe get it from polyhaven and also some humans for scale please</div><div class="msg you" data-s="4"><div class="who">You</div>give me a day view and a night view please</div></div><div class="stage"><div class="shots" data-s="0"><div class="row"><figure class="shot"><img src="results/image-brief/step1_reference.jpg" alt="The reference image."><figcaption>The reference image.</figcaption></figure><figure class="shot"><img src="results/image-brief/step1.jpg" alt="First massing, after the questions."><figcaption>First massing, after the questions.</figcaption></figure></div></div><div class="shots" data-s="1"><div class="row"><figure class="shot"><img src="results/image-brief/step2.jpg" alt="After the corrections."><figcaption>After the corrections.</figcaption></figure></div></div><div class="shots" data-s="2"><div class="row"><figure class="shot"><img src="results/image-brief/step3_side.jpg" alt="Side view: terraces on different floors on each side."><figcaption>Side view: terraces on different floors on each side.</figcaption></figure></div></div><div class="shots" data-s="3"><div class="row"><figure class="shot"><img src="results/image-brief/step4_side.jpg" alt="Side view after the change. Massing approved."><figcaption>Side view after the change. Massing approved.</figcaption></figure></div></div><div class="shots" data-s="4"><div class="row"><figure class="shot"><img src="results/image-brief/step5.jpg" alt="Final model, day view. The night view did not finish: Blender stopped responding."><figcaption>Final model, day view. The night view did not finish: Blender stopped responding.</figcaption></figure></div></div></div></div></section>
 <section class="slide"><div class="eyebrow">Backup · The gap</div><h2>What it takes to reach the business case</h2><div class="grid4">
 <div class="card"><h3>Planning links</h3><p>Limits from the brief, site designations from open planning data, local plan policy, and an envelope the massing must fit.</p></div>
 <div class="card"><h3>Useful massing</h3><p>Gross and net areas per floor, plot ratio, site coverage, several options, and the schedule checked room by room.</p></div>
@@ -582,14 +624,15 @@ html,body{height:100%;margin:0;overflow:hidden}
 <div class="count" id="count"></div>
 <script>
 const s=[...document.querySelectorAll('.slide')];let i=Math.max(0,Math.min(s.length-1,(parseInt(location.hash.slice(1))||1)-1));
-function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));document.getElementById('count').textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1))}
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}if(e.key==='Home')show(0);if(e.key==='End')show(s.length-1)});
-addEventListener('click',e=>{if(e.target.closest('a'))return;show(e.clientX>innerWidth/3?i+1:i-1)});
-show(i);
-const RESULTS=[];
-const g=document.getElementById('gallery'),gc=document.getElementById('gallery-cap');let r=0;
-function frame(){if(!RESULTS.length||!g.closest('.slide').classList.contains('on'))return;const [src,cap]=RESULTS[r%RESULTS.length];g.innerHTML='<img src="'+src+'" alt="">';gc.textContent=cap||'';r++}
-setInterval(frame,5000);addEventListener('keydown',frame);
+const sub=new Map();
+function setSub(e,k){sub.set(e,k);e.querySelectorAll('[data-s]').forEach(x=>{const n=+x.dataset.s;x.classList.toggle('seen',n<=k);x.classList.toggle('now',n===k)});const c=e.querySelector('.chat');if(c)c.scrollTop=c.scrollHeight}
+s.forEach(e=>{if(e.dataset.steps)setSub(e,0)});
+function label(){const e=s[i],n=+e.dataset.steps||0;document.getElementById('count').textContent=(i+1)+' / '+s.length+(n?' \u00b7 step '+(sub.get(e)+1)+'/'+n:'')}
+function show(n,d){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));const e=s[i];if(e.dataset.steps)setSub(e,d<0?+e.dataset.steps-1:0);label();history.replaceState(null,'','#'+(i+1))}
+function go(d){const e=s[i],n=+e.dataset.steps||0;if(n){const k=sub.get(e)+d;if(k>=0&&k<n){setSub(e,k);label();return}}show(i+d,d)}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1)}if(e.key==='Home')show(0,1);if(e.key==='End')show(s.length-1,1)});
+addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX>innerWidth/3?1:-1)});
+show(i,1);
 </script>
 </body>
 </html>
