@@ -35,8 +35,8 @@ window.CorbiDeck.registerSlide({
 
     <text x="26" y="346" class="s-tl">Evals</text>
     <text x="26" y="368" class="s-ta">✅ Discuss-mode evals</text>
-    <text x="26" y="388" class="s-ta">✅ Opt-in brief evals</text>
-    <text x="26" y="408" class="s-ts">❌ CI brief benchmarks</text>
+    <text x="26" y="388" class="s-ta">✅ Opt-in brief evals (live)</text>
+    <text x="26" y="408" class="s-ts">❌ Automated brief scoring</text>
 
     <!-- Stage 2 -->
     <rect x="256" y="42" width="238" height="444" rx="10" fill="rgba(234, 179, 8, 0.14)" stroke="rgba(202, 138, 4, 0.65)" stroke-width="1.4"/>
@@ -70,14 +70,12 @@ window.CorbiDeck.registerSlide({
     <text x="524" y="166" class="s-tl">Guardrails</text>
     <text x="524" y="188" class="s-ta">✅ Read-only discuss mode</text>
     <text x="542" y="204" class="s-tx">blocks all edits &amp; saves in chat</text>
-    <text x="524" y="226" class="s-ta">✅ Scoped worker guard</text>
-    <text x="542" y="242" class="s-tx">only move/delete matched objects</text>
+
+    <text x="524" y="242" class="s-tl">Sensors</text>
     <text x="524" y="264" class="s-ta">✅ Out-of-target diff check</text>
     <text x="542" y="280" class="s-tx">flags unrequested object changes</text>
-
-    <text x="524" y="318" class="s-tl">Sensors</text>
-    <text x="524" y="340" class="s-ta">✅ Verify loop (≤3 fixes)</text>
-    <text x="524" y="360" class="s-ta">✅ Worker eval (1 revision)</text>
+    <text x="524" y="302" class="s-ta">✅ Verify loop (≤3 fixes)</text>
+    <text x="524" y="322" class="s-ta">✅ Worker output sensor (1 retry)</text>
 
     <text x="524" y="398" class="s-tl">Evals</text>
     <text x="524" y="420" class="s-ta">✅ Follow-up edit evals</text>
