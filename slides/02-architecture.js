@@ -2,7 +2,7 @@ window.CorbiDeck.registerSlide({
   className: 'slide hero-slide',
   html: `
 <div class="eyebrow">2 / 3 · Architecture</div>
-<h2>The LangGraph graph, and where it checks itself</h2>
+<h2>The Harness</h2>
 <figure class="fig hero">
   <svg viewBox="0 0 1240 660" role="img" aria-label="LangGraph state machine: start_run, then gather_info, which branches on the run's mode. In build mode call_llm loops with handle_tool; after a code call handle_tool goes to check_scene, which measures the scene and returns findings to call_llm. When handle_tool has a valid delegate batch it goes to dispatch, which sends each assignment to a worker node; the workers run at most three at a time and join_workers collects their reports. After delegated edits join_workers goes to check_scene; otherwise it returns to call_llm, or to discuss_llm in discuss mode. When the LLM returns no tool calls, verify runs the checks again and sends errors back to call_llm for up to three rounds, then save, then END. If the step budget is spent, handle_tool goes straight to save. In discuss mode discuss_llm loops with discuss_tools, which hold only read-only tools and the delegate tool, and ends without verify or save. After the graph returns, the runner persists the new chat rows on both branches.">
     <defs>

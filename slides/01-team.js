@@ -9,7 +9,7 @@ window.CorbiDeck.registerSlide({
     <p class="muted big">Anuj · Charles · Helen · Max · Victoria</p>
   </div>
   <div class="card">
-    <h3>What it does today</h3>
+    <h3>What it does</h3>
     <ul>
       <li>reads PDF briefs, images and prompts</li>
       <li>builds 3D models</li>
@@ -17,7 +17,7 @@ window.CorbiDeck.registerSlide({
       <li>measures and checks itself computationally</li>
       <li>looks up building regulations, does internet searches and looks up the physical location, as appropriate</li>
       <li>Handles iteration, with the architect asking for changes and Corbi making them</li>
-      <li>Handles multiple projects, multiple chat sessions and models per project<li>
+      <li>Handles multiple projects, multiple chat sessions and models per project</li>
       <li>Saves and loads everything</li>
     </ul>
   </div>
