@@ -31,7 +31,7 @@ window.CorbiDeck.registerSlide({
     <text x="530" y="64" text-anchor="middle" class="th">3. Edit in chat</text>
     <text x="448" y="88" class="ta"><tspan font-size="13">✅</tspan> Harness check loop</text>
     <text x="448" y="108" class="ta"><tspan font-size="13">✅</tspan> Subagent workers</text>
-    <text x="448" y="134" class="ts"><tspan font-size="13">➡️</tspan> Parallel option subagents</text>
+    <text x="448" y="134" class="ts"><tspan font-size="13">➡️</tspan> Multi-option subagents</text>
 
     <line x1="206" y1="102" x2="222" y2="102" class="e" marker-end="url(#g-a)"/>
     <line x1="420" y1="102" x2="436" y2="102" class="e" marker-end="url(#g-a)"/>

@@ -69,10 +69,10 @@ window.CorbiDeck.registerSlide({
     <path d="M750 164 V142 H600 V96" class="e" marker-end="url(#h-a)"/>
     <text x="608" y="136" class="tx">findings</text>
 
-    <rect x="1000" y="164" width="200" height="70" rx="10" class="k-db" style="stroke-width:2.4"/>
-    <text x="1100" y="193" text-anchor="middle" class="th">Persist chats</text>
-    <text x="1100" y="213" text-anchor="middle" class="tx">Save message history</text>
-    <line x1="1180" y1="70" x2="1180" y2="162" class="e-a d" marker-end="url(#h-h)"/>
+    <rect x="964" y="164" width="160" height="70" rx="10" class="k-db" style="stroke-width:2.4"/>
+    <text x="1044" y="193" text-anchor="middle" class="th">Persist chats</text>
+    <text x="1044" y="213" text-anchor="middle" class="tx">Save message history</text>
+    <path d="M1180 70 V199 H1126" class="e-a d" marker-end="url(#h-h)"/>
 
     <!-- delegation row -->
     <line x1="518" y1="234" x2="518" y2="312" class="e" marker-end="url(#h-a)"/>
@@ -114,14 +114,10 @@ window.CorbiDeck.registerSlide({
 
     <path d="M750 456 V416 H575 V386" class="e" marker-end="url(#h-a)"/>
     <text x="660" y="410" text-anchor="middle" class="tx">delegate</text>
-    <line x1="884" y1="491" x2="962" y2="491" class="e" marker-end="url(#h-a)"/>
-    <text x="923" y="482" text-anchor="middle" class="tx">step limit</text>
-    <path d="M548 526 V548 H976 V504" class="e" marker-end="url(#h-a)"/>
+    <path d="M884 491 H1180 V72" class="e" marker-end="url(#h-a)"/>
+    <text x="955" y="482" text-anchor="middle" class="tx">step limit</text>
+    <path d="M548 526 V548 H1180 V491" class="e"/>
     <text x="762" y="542" text-anchor="middle" class="tx">no tool calls</text>
-
-    <circle cx="976" cy="491" r="11" class="box" style="stroke:var(--ink);stroke-width:2"/><circle cx="976" cy="491" r="5" class="k-ink"/>
-    <text x="976" y="471" text-anchor="middle" class="tx">END</text>
-    <path d="M987 491 H1145 V236" class="e-a d" marker-end="url(#h-h)"/>
   </svg>
   <a class="more corner-b" href="architecture.html#graph">Full architecture →</a>
 </figure>`,

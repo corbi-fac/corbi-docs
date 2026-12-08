@@ -59,8 +59,10 @@ window.CorbiDeck.registerSlide({
     <text x="815" y="338" text-anchor="middle" class="tx">Mode prompt &amp; tool docs</text>
 
     <!-- row 3 -->
-    <rect x="270" y="408" width="200" height="94" rx="10" class="k-h"/>
-    <text x="370" y="434" text-anchor="middle" class="th">MCP client</text>
+    <rect x="282" y="396" width="200" height="94" rx="10" class="k-h" style="opacity:.45"/>
+    <rect x="276" y="402" width="200" height="94" rx="10" class="k-h" style="opacity:.7"/>
+    <rect x="270" y="408" width="200" height="94" rx="10" class="k-h" style="stroke-width:2.4"/>
+    <text x="370" y="434" text-anchor="middle" class="th">MCP clients</text>
     <text x="370" y="456" text-anchor="middle" class="tx">Connects 3D &amp; site tools</text>
     <text x="370" y="474" text-anchor="middle" class="tx">Hides unavailable tools</text>
 
@@ -81,10 +83,12 @@ window.CorbiDeck.registerSlide({
     <text x="110" y="262" text-anchor="middle" class="tx">Live 3D scene</text>
     <text x="110" y="280" text-anchor="middle" class="tx">Authored via Python</text>
 
-    <rect x="20" y="408" width="180" height="94" rx="10" class="k-mcp"/>
-    <text x="110" y="438" text-anchor="middle" class="th">MCP server</text>
+    <rect x="32" y="396" width="180" height="94" rx="10" class="k-mcp" style="opacity:.45"/>
+    <rect x="26" y="402" width="180" height="94" rx="10" class="k-mcp" style="opacity:.7"/>
+    <rect x="20" y="408" width="180" height="94" rx="10" class="k-mcp" style="stroke-width:2.4"/>
+    <text x="110" y="438" text-anchor="middle" class="th">MCP servers</text>
     <text x="110" y="460" text-anchor="middle" class="tx">Runs Blender &amp; OSM tools</text>
-    <text x="110" y="478" text-anchor="middle" class="tx">Local subprocess</text>
+    <text x="110" y="478" text-anchor="middle" class="tx">Local subprocesses</text>
 
     <!-- outside right -->
     <rect x="980" y="272" width="240" height="94" rx="10" class="k-mcp"/>
@@ -101,8 +105,8 @@ window.CorbiDeck.registerSlide({
     <line x1="595" y1="270" x2="595" y2="234" class="e" marker-end="url(#m-a)"/>
     <line x1="370" y1="270" x2="370" y2="234" class="e-m d" marker-end="url(#m-m)"/>
     <line x1="470" y1="185" x2="493" y2="185" class="e-m d"/>
-    <path d="M370 138 V128 H815 V136" class="e-m d" marker-end="url(#m-m)"/>
-    <text x="720" y="122" class="tx">findings</text>
+    <path d="M370 232 V252 H775 V234" class="e-m d" marker-end="url(#m-m)"/>
+    <text x="480" y="246" class="tx">findings</text>
 
     <line x1="370" y1="368" x2="370" y2="406" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
     <text x="380" y="392" class="tx">calls</text>
@@ -111,21 +115,21 @@ window.CorbiDeck.registerSlide({
     <line x1="695" y1="455" x2="713" y2="455" class="e" marker-end="url(#m-a)"/>
     <line x1="815" y1="272" x2="815" y2="234" class="e" marker-end="url(#m-a)"/>
     <text x="823" y="256" class="tx">rules</text>
-    <path d="M695 304 H706 V185 H713" class="e" marker-end="url(#m-a)"/>
+    <path d="M695 296 H705 V208 H713" class="e" marker-end="url(#m-a)"/>
 
     <line x1="695" y1="335" x2="978" y2="335" class="e" marker-end="url(#m-a)"/>
     <line x1="978" y1="305" x2="697" y2="305" class="e" marker-end="url(#m-a)"/>
 
-    <path d="M1100 408 V200 H917" class="e" marker-end="url(#m-a)"/>
+    <path d="M1100 408 V185 H917" class="e" marker-end="url(#m-a)"/>
     <text x="1108" y="248" class="tx">chat history</text>
     <line x1="915" y1="455" x2="978" y2="455" class="e" marker-end="url(#m-a)"/>
     <text x="946" y="447" text-anchor="middle" class="tx">writes</text>
 
-    <line x1="268" y1="455" x2="202" y2="455" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
-    <line x1="110" y1="406" x2="110" y2="306" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
+    <line x1="268" y1="455" x2="214" y2="455" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
+    <line x1="110" y1="394" x2="110" y2="306" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
 
-    <path d="M815 502 V546 H50 V257 H18" class="e-a d" marker-end="url(#m-h)"/>
-    <text x="420" y="538" text-anchor="middle" class="ta">Auto-saves .blend on finish</text>
+    <path d="M815 502 V546 H224 V257 H202" class="e-a d" marker-end="url(#m-h)"/>
+    <text x="520" y="538" text-anchor="middle" class="ta">Auto-saves .blend into 3D World on finish</text>
   </svg>
   <a class="more corner-b" href="architecture.html#harness">The harness in detail →</a>
 </figure>`,
