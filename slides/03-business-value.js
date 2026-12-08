@@ -15,23 +15,23 @@ window.CorbiDeck.registerSlide({
   <svg viewBox="0 0 1120 205" role="img" aria-label="Limitations and future scope flow. 1. Read brief and site: Web, OSM and PDF tools; Building regs RAG; next: Planning policy RAG. 2. Build and check model: Blender and camera tools; Harness mesh evals; next: Brief and area evals. 3. Edit in chat: Harness check loop; Subagent workers; next: Parallel option subagents. Gate: approve shape gate, next: enforce in harness. 4. Materials and look: Massing material tools; next: Facade and style subagent, Visual quality evals. Gate: approve look gate, next: enforce in harness. 5. Plans and export: .blend scene tools; next: Floor plan subagent, CAD/BIM export tools.">
     <defs><marker id="g-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
 
-    <rect x="14" y="42" width="192" height="122" rx="8" fill="var(--h-t)" stroke="var(--accent)" stroke-opacity=".55" stroke-width="1.3"/>
+    <rect x="14" y="42" width="192" height="122" rx="8" fill="rgba(234, 179, 8, 0.14)" stroke="rgba(202, 138, 4, 0.65)" stroke-width="1.3"/>
     <text x="110" y="64" text-anchor="middle" class="th">1. Read brief &amp; site</text>
-    <text x="26" y="88" class="ta">✓ Web, OSM &amp; PDF tools</text>
-    <text x="26" y="106" class="ta">✓ Building regs RAG</text>
-    <text x="26" y="132" class="ts">→ Planning policy RAG</text>
+    <text x="24" y="88" class="ta"><tspan font-size="13">✅</tspan> Web, OSM &amp; PDF tools</text>
+    <text x="24" y="108" class="ta"><tspan font-size="13">✅</tspan> Building regs RAG</text>
+    <text x="24" y="134" class="ts"><tspan font-size="13">➡️</tspan> Planning policy RAG</text>
 
-    <rect x="224" y="42" width="196" height="122" rx="8" fill="var(--h-t)" stroke="var(--accent)" stroke-opacity=".55" stroke-width="1.3"/>
+    <rect x="224" y="42" width="196" height="122" rx="8" fill="rgba(234, 179, 8, 0.14)" stroke="rgba(202, 138, 4, 0.65)" stroke-width="1.3"/>
     <text x="322" y="64" text-anchor="middle" class="th">2. Build &amp; check model</text>
-    <text x="236" y="88" class="ta">✓ Blender &amp; camera tools</text>
-    <text x="236" y="106" class="ta">✓ Harness mesh evals</text>
-    <text x="236" y="132" class="ts">→ Brief &amp; area evals</text>
+    <text x="234" y="88" class="ta"><tspan font-size="13">✅</tspan> Blender &amp; camera tools</text>
+    <text x="234" y="108" class="ta"><tspan font-size="13">✅</tspan> Harness mesh evals</text>
+    <text x="234" y="134" class="ts"><tspan font-size="13">➡️</tspan> Brief &amp; area evals</text>
 
     <rect x="438" y="42" width="184" height="122" rx="8" class="k-db"/>
     <text x="530" y="64" text-anchor="middle" class="th">3. Edit in chat</text>
-    <text x="450" y="88" class="ta">✓ Harness check loop</text>
-    <text x="450" y="106" class="ta">✓ Subagent workers</text>
-    <text x="450" y="132" class="ts">→ Parallel option subagents</text>
+    <text x="448" y="88" class="ta"><tspan font-size="13">✅</tspan> Harness check loop</text>
+    <text x="448" y="108" class="ta"><tspan font-size="13">✅</tspan> Subagent workers</text>
+    <text x="448" y="134" class="ts"><tspan font-size="13">➡️</tspan> Parallel option subagents</text>
 
     <line x1="206" y1="102" x2="222" y2="102" class="e" marker-end="url(#g-a)"/>
     <line x1="420" y1="102" x2="436" y2="102" class="e" marker-end="url(#g-a)"/>
@@ -47,9 +47,9 @@ window.CorbiDeck.registerSlide({
 
     <rect x="660" y="42" width="182" height="122" rx="8" class="box" style="stroke-dasharray:5 4"/>
     <text x="751" y="64" text-anchor="middle" class="th">4. Materials &amp; look</text>
-    <text x="672" y="88" class="ta">✓ Massing material tools</text>
-    <text x="672" y="114" class="ts">→ Façade &amp; style subagent</text>
-    <text x="672" y="132" class="ts">→ Visual quality evals</text>
+    <text x="670" y="88" class="ta"><tspan font-size="13">✅</tspan> Massing material tools</text>
+    <text x="670" y="114" class="ts"><tspan font-size="13">➡️</tspan> Façade &amp; style subagent</text>
+    <text x="670" y="134" class="ts"><tspan font-size="13">➡️</tspan> Visual quality evals</text>
 
     <line x1="860" y1="42" x2="860" y2="174" stroke="var(--accent)" stroke-opacity=".7" stroke-width="2" stroke-dasharray="5 4"/>
     <text x="860" y="188" text-anchor="middle" class="ta">approve look gate</text>
@@ -57,9 +57,9 @@ window.CorbiDeck.registerSlide({
 
     <rect x="880" y="42" width="226" height="122" rx="8" class="box" style="stroke-dasharray:5 4"/>
     <text x="993" y="64" text-anchor="middle" class="th">5. Plans &amp; export</text>
-    <text x="892" y="88" class="ta">✓ .blend scene tools</text>
-    <text x="892" y="114" class="ts">→ Floor plan subagent</text>
-    <text x="892" y="132" class="ts">→ CAD / BIM export tools</text>
+    <text x="890" y="88" class="ta"><tspan font-size="13">✅</tspan> .blend scene tools</text>
+    <text x="890" y="114" class="ts"><tspan font-size="13">➡️</tspan> Floor plan subagent</text>
+    <text x="890" y="134" class="ts"><tspan font-size="13">➡️</tspan> CAD / BIM export tools</text>
   </svg>
 </figure>
 <a class="more" href="gap.html#harness">The plan in detail →</a>`,
