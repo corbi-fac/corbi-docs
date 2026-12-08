@@ -14,93 +14,88 @@ window.CorbiDeck.registerSlide({
     <!-- user -->
     <rect x="495" y="10" width="200" height="60" rx="10" class="k-mcp"/>
     <text x="595" y="34" text-anchor="middle" class="th">User</text>
-    <text x="595" y="54" text-anchor="middle" class="tx">web app · drives the agent</text>
+    <text x="595" y="54" text-anchor="middle" class="tx">Web app · prompts &amp; reviews</text>
     <line x1="560" y1="70" x2="560" y2="96" class="e" marker-end="url(#m-a)"/>
-    <text x="550" y="88" text-anchor="end" class="tx">POST /agent/run/stream</text>
+    <text x="550" y="88" text-anchor="end" class="tx">Start run</text>
     <line x1="630" y1="130" x2="630" y2="72" class="e" marker-end="url(#m-a)"/>
-    <text x="640" y="88" class="tx">SSE events</text>
+    <text x="640" y="88" class="tx">Live updates</text>
 
     <!-- harness frame -->
     <rect x="245" y="98" width="690" height="466" rx="16" class="hframe"/>
     <text x="265" y="120" class="th">Harness</text>
-    <text x="330" y="120" class="tx">harness/, inside the API process</text>
+    <text x="330" y="120" class="tx">Backend orchestration loop</text>
 
     <!-- row 1 -->
     <rect x="270" y="138" width="200" height="94" rx="10" class="k-h"/>
     <text x="370" y="164" text-anchor="middle" class="th">Sensors</text>
-    <text x="370" y="184" text-anchor="middle" class="tx">scene checks after code</text>
-    <text x="370" y="200" text-anchor="middle" class="tx">&amp; worker edits · verify</text>
-    <text x="370" y="216" text-anchor="middle" class="tx">before save · evaluators</text>
+    <text x="370" y="186" text-anchor="middle" class="tx">Check tags, mesh &amp; height</text>
+    <text x="370" y="204" text-anchor="middle" class="tx">After edits &amp; before save</text>
 
     <rect x="495" y="138" width="200" height="94" rx="10" class="k-api"/>
     <text x="595" y="164" text-anchor="middle" class="th">Run event stream</text>
-    <text x="595" y="186" text-anchor="middle" class="tx">LangGraph events</text>
-    <text x="595" y="204" text-anchor="middle" class="tx">+ progress → SSE</text>
+    <text x="595" y="186" text-anchor="middle" class="tx">Live progress &amp; tool status</text>
+    <text x="595" y="204" text-anchor="middle" class="tx">Streamed to the web UI</text>
 
     <rect x="715" y="138" width="200" height="94" rx="10" class="k-h"/>
     <text x="815" y="164" text-anchor="middle" class="th">Context</text>
-    <text x="815" y="184" text-anchor="middle" class="tx">mode prompt + scene</text>
-    <text x="815" y="200" text-anchor="middle" class="tx">outline + files list</text>
-    <text x="815" y="216" text-anchor="middle" class="tx">+ chats + prompt</text>
+    <text x="815" y="186" text-anchor="middle" class="tx">Chat history + scene outline</text>
+    <text x="815" y="204" text-anchor="middle" class="tx">Attached briefs &amp; images</text>
 
     <!-- row 2 -->
     <rect x="270" y="272" width="200" height="94" rx="10" class="k-h"/>
     <text x="370" y="298" text-anchor="middle" class="th">Tools</text>
-    <text x="370" y="318" text-anchor="middle" class="tx">MCP + local tools</text>
-    <text x="370" y="334" text-anchor="middle" class="tx">ToolNode · delegate</text>
-    <text x="370" y="350" text-anchor="middle" class="tx">filtered by mode</text>
+    <text x="370" y="318" text-anchor="middle" class="tx">Blender, RAG, web &amp; map</text>
+    <text x="370" y="334" text-anchor="middle" class="tx">Subagent delegation</text>
+    <text x="370" y="350" text-anchor="middle" class="tx">(Read-only in discuss)</text>
 
     <rect x="495" y="272" width="200" height="94" rx="10" class="k-h" style="stroke-width:2.6"/>
     <text x="595" y="298" text-anchor="middle" class="th">Agent loop ↻</text>
-    <text x="595" y="318" text-anchor="middle" class="tx">LangGraph StateGraph</text>
-    <text x="595" y="334" text-anchor="middle" class="tx">call_llm ⇄ handle_tool</text>
-    <text x="595" y="350" text-anchor="middle" class="tx">lead ⇢ workers</text>
+    <text x="595" y="320" text-anchor="middle" class="tx">Plan → run tools → check</text>
+    <text x="595" y="338" text-anchor="middle" class="tx">Delegates parallel tasks</text>
 
     <rect x="715" y="272" width="200" height="94" rx="10" class="k-h"/>
     <text x="815" y="298" text-anchor="middle" class="th">Guides</text>
-    <text x="815" y="318" text-anchor="middle" class="tx">system_prompt.py</text>
-    <text x="815" y="334" text-anchor="middle" class="tx">mode · tags · edits · regs</text>
-    <text x="815" y="350" text-anchor="middle" class="tx">+ tool docstrings</text>
+    <text x="815" y="320" text-anchor="middle" class="tx">Architecture &amp; tag rules</text>
+    <text x="815" y="338" text-anchor="middle" class="tx">Mode prompt &amp; tool docs</text>
 
     <!-- row 3 -->
     <rect x="270" y="408" width="200" height="94" rx="10" class="k-h"/>
     <text x="370" y="434" text-anchor="middle" class="th">MCP client</text>
-    <text x="370" y="456" text-anchor="middle" class="tx">MultiServerMCPClient</text>
-    <text x="370" y="474" text-anchor="middle" class="tx">tools loaded each run</text>
+    <text x="370" y="456" text-anchor="middle" class="tx">Connects 3D &amp; site tools</text>
+    <text x="370" y="474" text-anchor="middle" class="tx">Hides unavailable tools</text>
 
     <rect x="495" y="408" width="200" height="106" rx="10" class="k-h"/>
     <text x="595" y="434" text-anchor="middle" class="th">Termination</text>
-    <text x="595" y="454" text-anchor="middle" class="tx">no tool_calls &amp; no errors,</text>
-    <text x="595" y="470" text-anchor="middle" class="tx">or 3 fix rounds,</text>
-    <text x="595" y="486" text-anchor="middle" class="tx">or 100 steps</text>
-    <text x="595" y="502" text-anchor="middle" class="tx" style="font-size:9.5px">workers: 1 revision</text>
+    <text x="595" y="456" text-anchor="middle" class="tx">Done when checks pass,</text>
+    <text x="595" y="474" text-anchor="middle" class="tx">after 3 fix rounds,</text>
+    <text x="595" y="492" text-anchor="middle" class="tx">or at 100-step limit</text>
 
     <rect x="715" y="408" width="200" height="94" rx="10" class="k-api"/>
     <text x="815" y="434" text-anchor="middle" class="th">Save + persist</text>
-    <text x="815" y="456" text-anchor="middle" class="tx">build: .blend + models row</text>
-    <text x="815" y="474" text-anchor="middle" class="tx">then the chat rows</text>
+    <text x="815" y="456" text-anchor="middle" class="tx">Saves .blend model</text>
+    <text x="815" y="474" text-anchor="middle" class="tx">&amp; stores chat history</text>
 
     <!-- outside left -->
     <rect x="20" y="210" width="180" height="94" rx="10" class="box" style="stroke-dasharray:5 4"/>
-    <text x="110" y="240" text-anchor="middle" class="th">the world</text>
-    <text x="110" y="262" text-anchor="middle" class="tx">Blender scene</text>
-    <text x="110" y="280" text-anchor="middle" class="tx">bpy over TCP</text>
+    <text x="110" y="240" text-anchor="middle" class="th">3D World (Blender)</text>
+    <text x="110" y="262" text-anchor="middle" class="tx">Live 3D scene</text>
+    <text x="110" y="280" text-anchor="middle" class="tx">Authored via Python</text>
 
     <rect x="20" y="408" width="180" height="94" rx="10" class="k-mcp"/>
     <text x="110" y="438" text-anchor="middle" class="th">MCP server</text>
-    <text x="110" y="460" text-anchor="middle" class="tx">corbi_server</text>
-    <text x="110" y="478" text-anchor="middle" class="tx">stdio subprocess</text>
+    <text x="110" y="460" text-anchor="middle" class="tx">Runs Blender &amp; OSM tools</text>
+    <text x="110" y="478" text-anchor="middle" class="tx">Local subprocess</text>
 
     <!-- outside right -->
     <rect x="980" y="272" width="240" height="94" rx="10" class="k-mcp"/>
     <text x="1100" y="302" text-anchor="middle" class="th">LLM</text>
     <text x="1100" y="324" text-anchor="middle" class="tx">Anthropic · Gemini</text>
-    <text x="1100" y="342" text-anchor="middle" class="tx">bound to the tools</text>
+    <text x="1100" y="342" text-anchor="middle" class="tx">Prompt caching enabled</text>
 
     <rect x="980" y="408" width="240" height="94" rx="10" class="k-db"/>
     <text x="1100" y="438" text-anchor="middle" class="th">SQLite + projects/</text>
-    <text x="1100" y="460" text-anchor="middle" class="tx">chats = memory</text>
-    <text x="1100" y="478" text-anchor="middle" class="tx">models = saves · files</text>
+    <text x="1100" y="460" text-anchor="middle" class="tx">Projects, chats &amp; sessions</text>
+    <text x="1100" y="478" text-anchor="middle" class="tx">Saved .blend versions</text>
 
     <!-- edges -->
     <line x1="595" y1="270" x2="595" y2="234" class="e" marker-end="url(#m-a)"/>
@@ -115,7 +110,7 @@ window.CorbiDeck.registerSlide({
     <line x1="595" y1="366" x2="595" y2="406" class="e" marker-end="url(#m-a)"/>
     <line x1="695" y1="455" x2="713" y2="455" class="e" marker-end="url(#m-a)"/>
     <line x1="815" y1="272" x2="815" y2="234" class="e" marker-end="url(#m-a)"/>
-    <text x="823" y="256" class="tx">feedforward</text>
+    <text x="823" y="256" class="tx">rules</text>
     <path d="M695 304 H706 V185 H713" class="e" marker-end="url(#m-a)"/>
 
     <line x1="695" y1="335" x2="978" y2="335" class="e" marker-end="url(#m-a)"/>
@@ -130,7 +125,7 @@ window.CorbiDeck.registerSlide({
     <line x1="110" y1="406" x2="110" y2="306" class="e" marker-start="url(#m-a)" marker-end="url(#m-a)"/>
 
     <path d="M815 502 V546 H50 V257 H18" class="e-a d" marker-end="url(#m-h)"/>
-    <text x="420" y="538" text-anchor="middle" class="ta">save_file() called directly, not as a tool</text>
+    <text x="420" y="538" text-anchor="middle" class="ta">Auto-saves .blend on finish</text>
   </svg>
   <a class="more corner-b" href="architecture.html#harness">The harness in detail →</a>
 </figure>`,
